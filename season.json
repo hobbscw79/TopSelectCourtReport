@@ -27,13 +27,14 @@
    "division": "",
    "start": "2027-01-09",
    "end": "2027-01-10",
-   "venue": "",
-   "address": "",
+   "venue": "Ocean Center",
+   "address": "101 North Atlantic Avenue",
    "city": "Daytona Beach",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts."
   },
   {
    "slug": "nike-first-show-2027-01-16",
@@ -42,13 +43,14 @@
    "division": "",
    "start": "2027-01-16",
    "end": "2027-01-17",
-   "venue": "",
-   "address": "",
+   "venue": "World Equestrian Center",
+   "address": "1390 NW 80th Avenue",
    "city": "Ocala",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season: NIKE First in Show)"
   },
   {
    "slug": "united-league-2027-01-23",
@@ -57,13 +59,14 @@
    "division": "",
    "start": "2027-01-23",
    "end": "2027-01-23",
-   "venue": "",
-   "address": "",
-   "city": "TBD",
-   "state": "",
+   "venue": "Top Select Volleyball Academy",
+   "address": "1101 N Keller Rd, Suite D",
+   "city": "Orlando",
+   "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season's United League weeks)"
   },
   {
    "slug": "central-florida-classico-2027-01-30",
@@ -73,12 +76,13 @@
    "start": "2027-01-30",
    "end": "2027-01-31",
    "venue": "",
-   "address": "",
+   "address": "2210 Dr. Randy McDaniel Way",
    "city": "The Villages",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts."
   },
   {
    "slug": "aau-president-day-2027-02-13",
@@ -87,13 +91,14 @@
    "division": "",
    "start": "2027-02-13",
    "end": "2027-02-14",
-   "venue": "",
-   "address": "",
+   "venue": "Top Select Volleyball Academy",
+   "address": "1101 N Keller Rd, Suite D",
    "city": "Orlando",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season's Orlando Presidents' Day Challenge)"
   },
   {
    "slug": "nike-boston-q-2027-02-19",
@@ -102,13 +107,14 @@
    "division": "",
    "start": "2027-02-19",
    "end": "2027-02-21",
-   "venue": "",
-   "address": "",
+   "venue": "Boston Convention & Exhibition Center",
+   "address": "415 Summer Street",
    "city": "Boston",
    "state": "MA",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season: NIKE Boston National Qualifier)"
   },
   {
    "slug": "united-league-2027-02-27",
@@ -117,13 +123,14 @@
    "division": "",
    "start": "2027-02-27",
    "end": "2027-02-27",
-   "venue": "",
-   "address": "",
-   "city": "TBD",
-   "state": "",
+   "venue": "Top Select Volleyball Academy",
+   "address": "1101 N Keller Rd, Suite D",
+   "city": "Orlando",
+   "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season's United League weeks)"
   },
   {
    "slug": "sunshine-2027-03-19",
@@ -132,13 +139,14 @@
    "division": "",
    "start": "2027-03-19",
    "end": "2027-03-21",
-   "venue": "",
-   "address": "",
+   "venue": "Orange County Convention Center",
+   "address": "9800 International Drive",
    "city": "Orlando",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season's Sunshine Classic, Feb 27\u2013Mar 1)"
   },
   {
    "slug": "asics-florida-volleyball-2027-03-26",
@@ -147,13 +155,14 @@
    "division": "",
    "start": "2027-03-26",
    "end": "2027-03-28",
-   "venue": "",
-   "address": "",
+   "venue": "Orange County Convention Center",
+   "address": "9800 International Drive",
    "city": "Orlando",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season: ASICS Florida Volleyball Challenge)"
   },
   {
    "slug": "united-league-2027-04-03",
@@ -162,13 +171,14 @@
    "division": "",
    "start": "2027-04-03",
    "end": "2027-04-03",
-   "venue": "",
-   "address": "",
-   "city": "TBD",
-   "state": "",
+   "venue": "Top Select Volleyball Academy",
+   "address": "1101 N Keller Rd, Suite D",
+   "city": "Orlando",
+   "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season's United League weeks)"
   },
   {
    "slug": "winners-circle-2027-04-10",
@@ -177,13 +187,14 @@
    "division": "",
    "start": "2027-04-10",
    "end": "2027-04-11",
-   "venue": "",
-   "address": "",
+   "venue": "World Equestrian Center",
+   "address": "1390 NW 80th Avenue",
    "city": "Ocala",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts."
   },
   {
    "slug": "aau-game-point-classic-2027-04-24",
@@ -192,13 +203,14 @@
    "division": "",
    "start": "2027-04-24",
    "end": "2027-04-25",
-   "venue": "",
-   "address": "",
+   "venue": "Game Point Events Center",
+   "address": "6700 Kingspointe Parkway",
    "city": "Orlando",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (Game Point's home venue for its AAU events)"
   },
   {
    "slug": "united-league-championships-2027-05-08",
@@ -208,12 +220,13 @@
    "start": "2027-05-08",
    "end": "2027-05-08",
    "venue": "",
-   "address": "",
+   "address": "2210 Dr. Randy McDaniel Way",
    "city": "The Villages",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts."
   },
   {
    "slug": "fc-power-2027-05-29",
@@ -222,13 +235,14 @@
    "division": "",
    "start": "2027-05-29",
    "end": "2027-05-31",
-   "venue": "",
-   "address": "",
+   "venue": "Ocean Center",
+   "address": "101 North Atlantic Avenue",
    "city": "Daytona Beach",
    "state": "FL",
    "event_url": "",
    "page": false,
-   "source": "coach schedule PDF"
+   "source": "coach schedule PDF",
+   "loc_note": "Based on last season's location; confirm when the event posts. (last season: NIKE FC Power Championships)"
   },
   {
    "slug": "aau-nationals-2027-06-01",
@@ -237,14 +251,15 @@
    "division": "",
    "start": "2027-06-01",
    "end": "2027-06-30",
-   "venue": "",
-   "address": "",
+   "venue": "Orange County Convention Center",
+   "address": "9400 Universal Blvd",
    "city": "Orlando",
    "state": "FL",
    "event_url": "",
    "page": false,
    "source": "coach schedule PDF",
-   "date_label": "June 2027 \u00b7 waves announced later"
+   "date_label": "June 2027 \u00b7 waves announced later",
+   "loc_note": "Based on last season's location; confirm when the event posts. Last season all 11U played Wave 1, June 16\u201319."
   }
  ],
  "schedule_note": "From the coaches' 2026\u201327 schedule. Dates are tentative and may change.",
