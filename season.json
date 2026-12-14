@@ -1,0 +1,24 @@
+{
+ "team": "Top Select 11 Elite",
+ "season": "2026\u201327",
+ "tournaments": [
+  {
+   "slug": "26fhc-11-usa",
+   "name": "2026 NIKE Florida Holiday Challenge",
+   "short": "26FHC",
+   "division": "11 USA",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "venue": "Daytona Beach Ocean Center",
+   "address": "101 North Atlantic Avenue",
+   "city": "Daytona Beach",
+   "state": "FL",
+   "event_url": "https://eventslegacy.ottoevent.ai/#/events/a16fe5806/divisions/29884",
+   "event": "a16fe5806",
+   "division_id": "29884",
+   "page": true,
+   "result": "Champions",
+   "record": "6-0"
+  }
+ ]
+}
