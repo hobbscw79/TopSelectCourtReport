@@ -1,0 +1,12 @@
+{
+ "^Top Select\\b": "topselect.png",
+ "^OVA\\b": "ova.png",
+ "^WPVC\\b": "wpvc.png",
+ "^407\\b": "407.png",
+ "^Driven\\b": "driven.png",
+ "^SJVC\\b": "sjvc.png",
+ "\\bNONA\\b": "nona.png",
+ "^AVA\\b": "ava.png",
+ "^Buffalo Stampeders\\b": "buffalo.png",
+ "^OPU\\b": "opu.png"
+}

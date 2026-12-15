@@ -1,0 +1,593 @@
+#!/usr/bin/env python3
+"""
+Club-wide tournament site (any club): every team's schedule, live results and brackets.
+
+  python3 clubsite.py scan  [config]          # read every event's registration list -> data/registrations.json
+  python3 clubsite.py build [config] <out>    # write the whole static site into <out> (GitHub Pages root)
+
+Config (club.json) holds everything club-specific: name match, titles, logo, colors, extra coach schedules.
+Results pages reuse tournament.py (fetch / render_phone / render_bracket).
+Data source: OTTO EVENT / SportWrench public API (eventslegacy.ottoevent.ai/api/esw).
+"""
+import concurrent.futures as cf, datetime, html, json, os, re, shutil, sys, urllib.parse, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import tournament as T  # noqa: E402
+
+API = "https://eventslegacy.ottoevent.ai/api/esw"
+esc = T.esc
+
+
+def get(path, timeout=30):
+    with urllib.request.urlopen(API + path, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+
+def load_cfg(path=None):
+    p = path or os.path.join(HERE, "club.json")
+    c = json.load(open(p))
+    c["_dir"] = os.path.dirname(os.path.abspath(p))
+    return c
+
+
+def data_dir(cfg):
+    d = os.path.join(cfg["_dir"], "data"); os.makedirs(d, exist_ok=True)
+    return d
+
+
+def today(cfg):
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=cfg.get("timezone_offset_hours", -5)))).date()
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+
+
+def iso(s):
+    s = s or ""
+    if re.match(r"\d{2}/\d{2}/\d{4}", s):
+        return datetime.datetime.strptime(s[:10], "%m/%d/%Y").date().isoformat()
+    return s[:10]
+
+
+def is_club(cfg, team, club):
+    n = f"{team or ''} | {club or ''}".lower()
+    return any(m.lower() in n for m in cfg["club_match"])
+
+
+# ------------------------------------------------------------------ scan registrations
+def scan(cfg):
+    events = get("/events", timeout=60)
+    lo, hi = cfg["season_start"], cfg["season_end"]
+    evs = [e for e in events if lo <= iso(e.get("date_start")) <= hi]
+
+    def one(e):
+        try:
+            return e, get(f"/club/event/{e['event_id']}/divisions_list")
+        except Exception:
+            return e, None
+    found, ev_meta = [], {}
+    with cf.ThreadPoolExecutor(12) as ex:
+        for e, d in ex.map(one, evs):
+            if not isinstance(d, dict):
+                continue
+            for dv in d.get("divisions", []):
+                for t in dv.get("teams", []):
+                    if is_club(cfg, t.get("team_name"), t.get("club_name")):
+                        found.append({"eid": e["event_id"], "division_id": dv["division_id"], "division": dv["division_name"],
+                                      "team": T.clean(t["team_name"]), "status": t.get("accepted_status_icon") or ""})
+                        ev_meta[e["event_id"]] = e
+
+    def info(eid):
+        try:
+            return eid, get(f"/{eid}")
+        except Exception:
+            return eid, {}
+    with cf.ThreadPoolExecutor(8) as ex:
+        infos = dict(ex.map(info, list(ev_meta)))
+    out_events = {}
+    for eid, e in ev_meta.items():
+        inf = infos.get(eid) or {}
+        locs = inf.get("locations") or []
+        if isinstance(locs, str):
+            try:
+                locs = json.loads(locs.replace("'", '"'))
+            except Exception:
+                locs = []
+        key = str(inf.get("id") or eid)
+        out_events[key] = {"key": key, "api_id": None if str(eid).isdigit() else eid, "list_id": eid,
+                           "short": e.get("name"), "name": e.get("long_name") or e.get("name"),
+                           "start": iso(e.get("date_start")), "end": iso(e.get("date_end")),
+                           "city": e.get("city") or "", "state": e.get("state") or "", "address": e.get("address") or "",
+                           "venue": (locs[0].get("location_name") if locs else "") or "", "website": e.get("website") or "",
+                           "published": bool(e.get("schedule_published"))}
+    entries = []
+    for f in found:
+        e = ev_meta[f["eid"]]; inf = infos.get(f["eid"]) or {}
+        f["event"] = str(inf.get("id") or f.pop("eid")); f.pop("eid", None)
+        entries.append(f)
+    p = os.path.join(data_dir(cfg), "registrations.json")
+    old = json.load(open(p)) if os.path.exists(p) else {"events": {}, "entries": []}
+    # keep finished events that dropped off the list; replace everything we just saw
+    seen = set(out_events)
+    keep_e = {k: v for k, v in old["events"].items() if k not in seen and v["end"] < today(cfg).isoformat()}
+    keep_n = [x for x in old["entries"] if x["event"] in keep_e]
+    data = {"scanned": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "events": {**keep_e, **out_events},
+            "entries": keep_n + sorted(entries, key=lambda x: (x["event"], x["team"]))}
+    json.dump(data, open(p, "w"), indent=1, sort_keys=True)
+    print(f"scanned {len(evs)} events: {len(entries)} {cfg['short_name']} entries in {len(out_events)} events, {len({x['team'] for x in entries})} teams")
+
+
+# ------------------------------------------------------------------ model
+def team_short(cfg, name):
+    s = name
+    for m in cfg["club_match"]:
+        s = re.sub(re.escape(m), "", s, flags=re.I)
+    return s.strip(" -") or name
+
+
+def team_age(name):
+    m = re.search(r"\b(\d{1,2})(?:U)?\b", name)
+    return int(m.group(1)) if m else 99
+
+
+def model(cfg):
+    reg = json.load(open(os.path.join(data_dir(cfg), "registrations.json")))
+    ev = reg["events"]
+    teams = {}
+    for x in reg["entries"]:
+        e = ev.get(x["event"])
+        if not e:
+            continue
+        t = {"key": f'{e["key"]}-{x["division_id"]}', "event": e["key"], "api_id": e.get("api_id"), "division_id": str(x["division_id"]),
+             "division": x["division"], "status": x["status"], "name": e["name"], "short": e["short"], "start": e["start"], "end": e["end"],
+             "venue": e["venue"], "address": e["address"], "city": e["city"], "state": e["state"], "website": e["website"],
+             "slug": slugify(f'{e["short"]}-{x["division"]}')}
+        teams.setdefault(x["team"], []).append(t)
+    # coach schedules (PDF) fill in events that aren't on the registration lists yet
+    for team, fn in (cfg.get("coach_schedules") or {}).items():
+        p = os.path.join(cfg["_dir"], fn)
+        if not os.path.exists(p):
+            continue
+        cs = json.load(open(p))
+        lst = teams.setdefault(team, [])
+        for c in cs["tournaments"]:
+            match = None
+            for t in lst:
+                d = abs((datetime.date.fromisoformat(t["start"]) - datetime.date.fromisoformat(c["start"])).days)
+                if d <= 1 or ("national" in c["name"].lower() and ("national" in t["name"].lower() or "wave" in t["short"].lower())):
+                    match = t; break
+            if match:
+                match["legacy_slug"] = c["slug"]
+                for k in ("result", "record"):
+                    if c.get(k):
+                        match[k] = c[k]
+                continue
+            lst.append({"key": "coach-" + c["slug"], "event": None, "api_id": None, "division_id": None, "division": c.get("division") or "",
+                        "status": "coach", "name": c["name"], "short": c.get("short") or c["name"], "start": c["start"], "end": c["end"],
+                        "venue": c.get("venue") or "", "address": c.get("address") or "", "city": c.get("city") or "", "state": c.get("state") or "",
+                        "website": "", "slug": c["slug"], "legacy_slug": c["slug"], "date_label": c.get("date_label"), "loc_note": c.get("loc_note"),
+                        "result": c.get("result"), "record": c.get("record")})
+    out = []
+    for name, ts in teams.items():
+        ts.sort(key=lambda t: (t["start"], t["name"]))
+        seen = set()
+        for t in ts:  # unique slugs per team
+            while t["slug"] in seen:
+                t["slug"] += "-2"
+            seen.add(t["slug"])
+        out.append({"name": name, "short": team_short(cfg, name), "slug": slugify(team_short(cfg, name)), "age": team_age(name), "tournaments": ts})
+    out.sort(key=lambda t: (t["age"], t["short"]))
+    return out, reg
+
+
+def status(cfg, t):
+    d = today(cfg).isoformat()
+    return "live" if t["start"] <= d <= t["end"] else ("upcoming" if d < t["start"] else "past")
+
+
+def dates(t):
+    if t.get("date_label"):
+        return t["date_label"]
+    s, e = datetime.date.fromisoformat(t["start"]), datetime.date.fromisoformat(t["end"])
+    if s == e:
+        return s.strftime("%a, %b %-d, %Y")
+    if s.month == e.month:
+        return f'{s.strftime("%b %-d")}–{e.strftime("%-d, %Y")}'
+    return f'{s.strftime("%b %-d")}–{e.strftime("%b %-d, %Y")}'
+
+
+def nice(name):
+    """Event name for tight spaces: no year, no sponsor/sanction tags."""
+    n = re.sub(r"^\d{4}\s+", "", name or "")
+    n = re.sub(r"\s+-\s+(AAU|USAV)\b.*$", "", n)
+    return n
+
+
+def maps(t):
+    q = ", ".join(x for x in (t.get("venue"), t.get("address"), t.get("city"), t.get("state")) if x)
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
+
+
+def place(t):
+    return ", ".join(x for x in (t.get("venue"), t.get("city"), t.get("state")) if x)
+
+
+# ------------------------------------------------------------------ live results (only near game days)
+def resolve_api_ids(cfg, reg):
+    """Unpublished events are listed by number; once published they get a 9-character id. Map them by name + date."""
+    need = {k: e for k, e in reg["events"].items() if not e.get("api_id")}
+    if not need:
+        return
+    try:
+        events = get("/events", timeout=60)
+    except Exception:
+        return
+    for k, e in need.items():
+        for x in events:
+            if not str(x["event_id"]).isdigit() and x.get("name") == e["short"] and iso(x.get("date_start")) == e["start"]:
+                e["api_id"] = x["event_id"]; break
+
+
+def result_text(rank):
+    if not rank:
+        return ""
+    if rank == 1:
+        return "Champions"
+    suf = "th" if 10 <= rank % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(rank % 10, "th")
+    return f"{rank}{suf} place"
+
+
+# ------------------------------------------------------------------ page parts
+def css(cfg):
+    th = cfg["theme"]
+    return (":root{color-scheme:dark;--bg:%(bg)s;--card:%(card)s;--line:%(line)s;--ink:%(ink)s;--mut:%(mut)s;--gold:%(accent)s;--live:%(live)s}" % th) + """
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}a{color:var(--gold)}main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{background:var(--card);border-bottom:3px solid var(--gold);padding:22px 16px;padding-top:max(22px,env(safe-area-inset-top))}header>div{max-width:640px;margin:0 auto}
+header p{margin:0;color:var(--gold);font-weight:700;font-size:13px}header h1{font-size:30px;margin:4px 0 6px}
+.brand{display:flex;gap:14px;align-items:center}.clogo{width:68px;height:68px;flex:none;border-radius:14px;background:#fff;object-fit:contain;padding:4px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:10px}.stats b{color:var(--ink);font-size:20px;font-family:'Space Grotesk',sans-serif;display:block}
+section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--mut)}
+.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.t.big{border:2px solid var(--gold)}
+.t.tap{position:relative;cursor:pointer}.t.tap:active{border-color:var(--gold)}.t .main::after{content:"";position:absolute;inset:0;border-radius:16px}.acts a:not(.main){position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}h3{font-size:19px}.when{margin:6px 0 0;font-weight:700}.where{margin:4px 0 0;color:var(--mut);font-size:14px}
+.b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
+.res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
+.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}
+.btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
+select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+.pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
+.age{margin-top:18px}.age h3{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.chip b{font-family:'Space Grotesk',sans-serif;font-size:17px}.chip small{color:var(--mut);font-size:12px}.chip.mine{border-color:var(--gold)}.chip.live{border-color:var(--live)}
+.mine-card{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;background:var(--gold);color:#0E1A2B;border-radius:18px;text-decoration:none}.mine-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}.mine-card small{display:block;font-size:14px}.mine-card .go{margin-left:auto;font-size:28px;font-weight:700}
+.wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
+.star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
+.inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
+.foot{margin-top:28px;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"""
+
+
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">'
+
+
+def app_head(cfg, prefix):
+    return (f'<link rel="manifest" href="{prefix}manifest.webmanifest"><meta name="theme-color" content="{cfg["theme"]["bg"]}">'
+            f'<link rel="apple-touch-icon" href="{prefix}icons/icon-180.png"><link rel="icon" href="{prefix}icons/icon-192.png">'
+            f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+            f'<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="{esc(cfg["short_name"])}">'
+            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{prefix}sw.js").catch(()=>{{}}))</script>')
+
+
+INSTALL = """<div class="inst" id="inst" hidden><b>Get the app</b><p id="instmsg">Add this to your home screen for one-tap access to schedules and live results.</p><button id="instbtn" hidden>Install</button></div>
+<script>{const box=document.getElementById('inst'),msg=document.getElementById('instmsg'),btn=document.getElementById('instbtn');
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!sa){if(/iphone|ipad|ipod/i.test(navigator.userAgent)){msg.textContent='On iPhone: tap the Share button in Safari, then "Add to Home Screen".';box.hidden=false}
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hidden=false;box.hidden=false});
+btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;box.hidden=true})}}</script>"""
+
+
+def page(cfg, title, prefix, body, desc="", extra_head=""):
+    return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}">'
+            + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
+            + f'{app_head(cfg, prefix)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n</body></html>')
+
+
+def card(cfg, t, href, big=False):
+    st = status(cfg, t)
+    badge = {"live": '<span class="b live">Live now</span>', "upcoming": '<span class="b up">Upcoming</span>', "past": ""}[st]
+    if t.get("status") == "pending" and st == "upcoming":
+        badge = '<span class="b pend">Entry pending</span>'
+    res = ""
+    if st == "past" and t.get("result"):
+        res = f'<p class="res"><span class="b {"gold" if t["result"].lower().startswith("champion") else "done"}">{esc(t["result"])}</span> {esc(t.get("record", ""))}</p>'
+    label = ("Live results" if st == "live" else "Results & bracket") if t.get("page") else "Details"
+    link = f'<a class="btn main" href="{esc(href)}">{label}</a>'
+    where = place(t)
+    mp = f'<a href="{esc(maps(t))}">Map</a>' if where and "TBD" not in where else ""
+    return (f'<article id="{esc(t["slug"])}" class="t tap{" big" if big else ""}"><div class="top"><h3>{esc(t["name"])}</h3>{badge}</div>'
+            f'<p class="when">{esc(" · ".join(x for x in (dates(t), t.get("division")) if x))}</p>'
+            f'<p class="where">{esc(where)}{("<br>" + esc(t["address"])) if t.get("address") else ""}</p>'
+            f'{("<p class=note>" + esc(t["loc_note"]) + "</p>") if t.get("loc_note") and st != "past" else ""}{res}<p class="acts">{link}{mp}</p></article>')
+
+
+# ------------------------------------------------------------------ club home
+def club_hub(cfg, teams):
+    d = today(cfg); wk = (d + datetime.timedelta(days=6)).isoformat(); di = d.isoformat()
+    # this weekend: every event a team plays in during the next 7 days (or now)
+    groups = {}
+    for tm in teams:
+        for t in tm["tournaments"]:
+            if t["end"] >= di and t["start"] <= wk:
+                g = groups.setdefault(t.get("event") or t["slug"], {"t": t, "teams": []})
+                g["teams"].append((tm, t))
+    wk_html = ""
+    for g in sorted(groups.values(), key=lambda g: g["t"]["start"]):
+        t = g["t"]; st = status(cfg, t)
+        chips = "".join(f'<a href="teams/{esc(tm["slug"])}/{esc(tt["slug"])}/">{esc(tm["short"])}</a>' for tm, tt in sorted(g["teams"], key=lambda x: (x[0]["age"], x[0]["short"])))
+        wk_html += (f'<article class="t wk"><div class="top"><h3>{esc(t["name"])}</h3>{"<span class=\"b live\">Live now</span>" if st == "live" else ""}</div>'
+                    f'<p class="when">{esc(dates(t))} · {len(g["teams"])} team{"s" if len(g["teams"]) != 1 else ""}</p><p class="where">{esc(place(t))}</p><div class="tm">{chips}</div></article>')
+    wk_sec = f'<section><h2>{"Playing this week" if groups else "This week"}</h2>{wk_html or "<p class=empty>No tournaments in the next 7 days.</p>"}</section>'
+    ages = {}
+    summary = {}
+    for tm in teams:
+        ages.setdefault(tm["age"], []).append(tm)
+        nxt = next((t for t in tm["tournaments"] if t["end"] >= di), None)
+        live = nxt and status(cfg, nxt) == "live"
+        summary[tm["slug"]] = {"n": tm["short"], "s": ("Live now: " if live else "Next: ") + f'{nice(nxt["name"])} · {dates(nxt)}' if nxt else "Season complete"}
+        tm["_next"] = summary[tm["slug"]]["s"]; tm["_live"] = live
+    agesec = "".join(f'<div class="age"><h3>{a}U</h3><div class="chips">'
+                     + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small>{esc(tm["_next"])}</small></a>' for tm in lst)
+                     + '</div></div>' for a, lst in sorted(ages.items()))
+    n_ev = len({t.get("event") or t["slug"] for tm in teams for t in tm["tournaments"]})
+    body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(cfg['site_title'])}</h1></div></div>
+<div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
+<main>
+<a class="mine-card" id="mine" href="#" hidden><div><small>My team</small><b id="minen"></b><small id="mines"></small></div><span class="go" aria-hidden="true">&#8250;</span></a>
+{INSTALL}
+{wk_sec}
+<section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on the team page to pin it here.</p>{agesec}</section>
+<p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
+</main>
+<script>{{const S={json.dumps(summary)};let m=null;try{{m=localStorage.getItem('myTeam')}}catch(e){{}}
+if(m&&S[m]){{const c=document.getElementById('mine');c.href='teams/'+m+'/';document.getElementById('minen').textContent=S[m].n;document.getElementById('mines').textContent=S[m].s;c.hidden=false;
+document.getElementById('pickhint').hidden=true;document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}}}}</script>"""
+    return page(cfg, cfg["site_title"], "", body, f'{cfg["season"]} schedules, locations and live tournament results for every {cfg["short_name"]} team.')
+
+
+# ------------------------------------------------------------------ team home
+def team_options(cfg, tm, current, prefix):
+    groups = {"live": [], "past": [], "upcoming": []}
+    for t in tm["tournaments"]:
+        groups[status(cfg, t)].append(t)
+    groups["past"].reverse()
+    out = [f'<option value="{prefix or "./"}"{" selected" if current is None else ""}>{esc(tm["short"])} home</option>']
+    for key, label in (("live", "Live"), ("past", "Completed"), ("upcoming", "Upcoming")):
+        if groups[key]:
+            out.append(f'<optgroup label="{label}">')
+            for t in groups[key]:
+                lab = " · ".join(x for x in (t.get("short"), t.get("division"), dates(t)) if x)
+                out.append(f'<option value="{esc(prefix + t["slug"])}/"{" selected" if current == t["slug"] else ""}>{esc(lab)}</option>')
+            out.append("</optgroup>")
+    return "".join(out)
+
+
+def team_hub(cfg, tm, all_teams):
+    ts = tm["tournaments"]
+    live = [t for t in ts if status(cfg, t) == "live"]; up = [t for t in ts if status(cfg, t) == "upcoming"]; past = [t for t in ts if status(cfg, t) == "past"][::-1]
+    w = l = 0
+    for t in past + live:
+        r = re.match(r"(\d+)-(\d+)", t.get("record") or "")
+        if r:
+            w += int(r.group(1)); l += int(r.group(2))
+    titles = sum(1 for t in past if (t.get("result") or "").lower().startswith("champion"))
+    feature = live[0] if live else (up[0] if up else None)
+    fsec = f'<section><h2>{"Live" if live else "Next up"}</h2>{card(cfg, feature, feature["slug"] + "/", True)}</section>' if feature else ""
+    pastsec = f'<section><h2>Completed</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in past)}</section>' if past else ""
+    rest = [t for t in up if t is not feature]
+    upsec = f'<section><h2>Upcoming</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in rest)}</section>' if rest else ("" if feature else '<section><h2>Upcoming</h2><p class="empty">Nothing on the schedule yet.</p></section>')
+    tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams)
+    body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
+<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
+<div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>
+<button class="star" id="star" aria-pressed="false">☆ Make this my team</button></div></header>
+<main>
+<div class="pick"><label for="tsel">Pick a tournament</label><select id="tsel">{team_options(cfg, tm, None, "")}</select></div>
+{fsec}{pastsec}{upsec}
+<p class="foot">Schedules come from each tournament's registration list; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
+</main>
+<script>{{const go=s=>s.addEventListener('change',()=>location.href=s.value);go(document.getElementById('tsel'));go(document.getElementById('tm'));
+const b=document.getElementById('star'),me={json.dumps(tm['slug'])};let m=null;try{{m=localStorage.getItem('myTeam')}}catch(e){{}}
+const show=()=>{{const on=m===me;b.setAttribute('aria-pressed',on);b.textContent=on?'★ My team':'☆ Make this my team'}};show();
+b.addEventListener('click',()=>{{m=m===me?null:me;try{{m?localStorage.setItem('myTeam',m):localStorage.removeItem('myTeam')}}catch(e){{}}show()}})}}</script>"""
+    return page(cfg, f'{tm["name"]} · {cfg["season"]}', "../../", body, f'{tm["name"]}: schedule, locations and live tournament results.')
+
+
+NAV_CSS = (".sn{position:sticky;top:0;z-index:50;background:#0B1524;border-bottom:1px solid #253B5C;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}.sn>div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}"
+           ".sn a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:#F2C14E;color:#0E1A2B;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none}.sn label{position:absolute;left:-9999px}"
+           ".sn select{flex:1;width:auto;min-height:44px;font:16px Inter,system-ui,sans-serif;color:#F3F0E8;background:#16263D;border:1px solid #253B5C;border-radius:10px;padding:0 10px}")
+
+
+def nav(cfg, home_href, home_label, extra=""):
+    return f'<!--season-nav--><style>{NAV_CSS}</style><nav class="sn" aria-label="Navigation"><div><a href="{home_href}">&#8592; {esc(home_label)}</a>{extra}</div></nav><!--/season-nav-->'
+
+
+def inject_nav(cfg, html_page, tm, t):
+    html_page = re.sub(r"<!--season-nav-->.*?<!--/season-nav-->", "", html_page, flags=re.S)
+    html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
+    ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
+    html_page = re.sub(r"<title>.*?</title>", f"<title>{esc(ttl)}</title>", html_page, count=1, flags=re.S)
+    html_page = html_page.replace("</head>", f'<!--app-head-->{app_head(cfg, "../../../")}<meta property="og:title" content="{esc(ttl)}"><!--/app-head--></head>', 1)
+    sel = f'<label for="tsel">Tournament</label><select id="tsel">{team_options(cfg, tm, t["slug"], "../")}</select>'
+    js = "<script>{const s=document.getElementById('tsel');if(s)s.addEventListener('change',()=>{location.href=s.value})}</script>"
+    return html_page.replace("<body>", "<body>" + nav(cfg, "../", tm["short"], sel).replace("<!--/season-nav-->", js + "<!--/season-nav-->"), 1)
+
+
+def pending_page(cfg, tm, t):
+    st = status(cfg, t)
+    where = place(t)
+    rows = [("Dates", dates(t)), ("Division", t.get("division") or "Posted with the schedule"), ("Venue", where or "To be announced")]
+    if t.get("address"):
+        rows.append(("Address", t["address"]))
+    if t.get("status") == "pending":
+        rows.append(("Entry", "Pending acceptance"))
+    info = "".join(f'<div class="r"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
+    note = f'<p class="note">{esc(t["loc_note"])}</p>' if t.get("loc_note") else ""
+    btns = (f'<a class="btn" href="{esc(maps(t))}">Directions</a>' if where and "TBD" not in where else "") + (f'<a class="lnk" href="{esc(t["website"])}">Event website</a>' if t.get("website") else "")
+    badge = "" if t.get("date_label") else (f'<span class="b up" id="cd" hidden></span><script>{{const s=new Date("{t["start"]}T00:00"),e=new Date("{t["end"]}T23:59"),n=new Date(),'
+                                            f'd=Math.ceil((s-new Date(n.toDateString()))/864e5),b=document.getElementById("cd");'
+                                            f'b.textContent=n>e?"Finished":n>=s?"Today":d===1?"Tomorrow":"In "+d+" days";b.hidden=false}}</script>')
+    if st == "past":
+        head, msg = "No results here", "This tournament's results weren't available from the tournament site."
+    else:
+        head, msg = "Schedule pending", ("Pools, courts and match times haven't been posted yet. They usually come out a few days before the tournament, "
+                                         "and this page switches to live results as soon as they do, with our first match time and court at the top.")
+    steps = "".join(f'<li><span>{a}</span><span class="p">Pending</span></li>' for a in ("Schedule", "Pools & courts", "Match times", "Results")) if st != "past" else ""
+    body = f"""<header><div><p>{esc(tm['name'])}</p><h1>{esc(t['name'])}</h1><small style="color:var(--mut)">{esc(dates(t))}</small><br>{badge}</div></header>
+<style>.pendbox{{border:2px dashed var(--gold)!important}}.pendbox p{{margin:0;color:var(--mut)}}.c{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}}
+dl{{margin:0}}.r{{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}}.r:first-child{{border-top:0}}dt{{width:90px;flex:none;color:var(--mut);font-size:14px}}dd{{margin:0;font-weight:600}}
+.lnk{{min-height:44px;display:inline-flex;align-items:center}}ul{{list-style:none;margin:0;padding:0}}li{{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}}li:first-child{{border-top:0}}
+.p{{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut)}}.c .btn{{display:inline-flex;align-items:center;min-height:44px}}#cd{{display:inline-block;margin-top:8px}}</style>
+<main>
+<section class="c pendbox"><h2>{head}</h2><p>{msg}</p></section>
+<section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
+{"<section class=c><h2>What's posted</h2><ul>" + steps + "</ul></section>" if steps else ""}
+</main>"""
+    return page(cfg, t["name"], "../../../", "<body>".join([""]) + body)
+
+
+def redirect(to):
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={esc(to)}">'
+            f'<link rel="canonical" href="{esc(to)}"><title>Moved</title></head><body><a href="{esc(to)}">This page moved. Tap here.</a>'
+            f'<script>location.replace({json.dumps(to)}+location.hash)</script></body></html>')
+
+
+# ------------------------------------------------------------------ app files
+def app_files(cfg, out):
+    os.makedirs(os.path.join(out, "icons"), exist_ok=True)
+    logo = os.path.join(cfg["_dir"], cfg["logo"])
+    shutil.copy(logo, os.path.join(out, "icons", "club-logo.png"))
+    try:
+        from PIL import Image
+        src = Image.open(logo).convert("RGBA")
+        for size, pad, name in ((180, 0.08, "icon-180.png"), (192, 0.08, "icon-192.png"), (512, 0.08, "icon-512.png"), (512, 0.2, "maskable-512.png")):
+            im = Image.new("RGB", (size, size), "white")
+            s = src.copy(); s.thumbnail((int(size * (1 - 2 * pad)),) * 2)
+            im.paste(s, ((size - s.width) // 2, (size - s.height) // 2), s)
+            im.save(os.path.join(out, "icons", name))
+    except Exception as e:
+        print("icon build skipped:", e)
+    th = cfg["theme"]
+    json.dump({"name": cfg["site_title"], "short_name": cfg["short_name"], "description": f'{cfg["season"]} schedules and live tournament results',
+               "start_url": "./", "scope": "./", "display": "standalone", "background_color": th["bg"], "theme_color": th["bg"],
+               "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                         {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+              open(os.path.join(out, "manifest.webmanifest"), "w"), indent=1)
+    open(os.path.join(out, "sw.js"), "w").write("""const C='club-v2';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icons/icon-192.png'])))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./'))))});
+""")
+    open(os.path.join(out, ".nojekyll"), "w").write("")
+
+
+# ------------------------------------------------------------------ build
+STAMP = re.compile(r"Updated [A-Z][a-z]{2}[^<]*?(?:am|pm)")
+
+
+def write(path, text):
+    """Write only when something other than the 'Updated …' stamp changed (keeps commits quiet)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path):
+        old = open(path).read()
+        if STAMP.sub("", old) == STAMP.sub("", text) and old.replace("{UPDATED}", "") == old:
+            return False
+    open(path, "w").write(text)
+    return True
+
+
+def build(cfg, out, force_results=False):
+    teams, reg = model(cfg)
+    resolve_api_ids(cfg, reg)
+    T.FOCUS_CLUB = cfg["club_match"][0]
+    d = today(cfg)
+    rp = os.path.join(data_dir(cfg), "results.json")
+    results = json.load(open(rp)) if os.path.exists(rp) else {}
+    stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=cfg.get("timezone_offset_hours", -5)))).strftime("%b %-d, %-I:%M %p").replace("AM", "am").replace("PM", "pm")
+    uris = T.logo_data_uris()
+    cache = {}
+    changed = 0
+    live_now = False
+    for tm in teams:
+        for t in tm["tournaments"]:
+            e = reg["events"].get(t.get("event") or "", {})
+            t["api_id"] = e.get("api_id") or t.get("api_id")
+            r = results.get(f'{t["key"]}|{tm["name"]}')
+            if r:
+                t.update({k: v for k, v in r.items() if k in ("result", "record", "page") and v})
+            near = (datetime.date.fromisoformat(t["start"]) - datetime.timedelta(days=5)) <= d <= (datetime.date.fromisoformat(t["end"]) + datetime.timedelta(days=1))
+            want = t["api_id"] and t.get("division_id") and (near or force_results or (d > datetime.date.fromisoformat(t["end"]) and not (r or {}).get("done")))
+            folder = os.path.join(out, "teams", tm["slug"], t["slug"])
+            if want:
+                k = (t["api_id"], t["division_id"])
+                if k not in cache:
+                    try:
+                        cache[k] = T.fetch({"event": t["api_id"], "division": t["division_id"], "overrides": (cfg.get("results_overrides") or {}).get(f"{t['api_id']}-{t['division_id']}", {})})
+                    except Exception as ex:
+                        print("  fetch failed", t["name"], t["division"], ex); cache[k] = None
+                data = cache[k]
+                if data and data["rounds"]:
+                    t["page"] = True
+                    live_now = live_now or status(cfg, t) == "live"
+                    me = tm["name"].lower()
+                    over = data["done"] or d > datetime.date.fromisoformat(t["end"]) + datetime.timedelta(days=1)
+                    rank = next((x["rank"] for x in data["final"] if x["name"].lower() == me), None) if over else None
+                    rec = next((x["rec"] for x in data["final"] if x["name"].lower() == me and x["rank"]), None) if over else None
+                    if over and not rec:  # leagues often have no official ranks: count our own matches
+                        ms = [m for its in data["rounds"].values() for it in its for m in it["matches"] if m["win"] and me in (m["t1"].lower(), m["t2"].lower())]
+                        ww = sum(1 for m in ms if (m["t1"] if m["win"] == 1 else m["t2"]).lower() == me)
+                        rec = f"{ww}-{len(ms) - ww}" if ms else ""
+                    if over:
+                        t["result"] = t.get("result") or result_text(rank); t["record"] = t.get("record") or rec or ""
+                        results[f'{t["key"]}|{tm["name"]}'] = {"done": True, "page": True, "result": t["result"], "record": t["record"]}
+                    changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, T.render_phone(data, tm["name"], uris), tm, t))
+                    changed += write(os.path.join(folder, "bracket", "index.html"), T.render_bracket(data, tm["name"], uris))
+                    continue
+            if t.get("page") and os.path.exists(os.path.join(folder, "index.html")):
+                p = os.path.join(folder, "index.html")  # keep the finished results page, refresh its menu
+                changed += write(p, inject_nav(cfg, open(p).read(), tm, t))
+                continue
+            t["page"] = False
+            changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, pending_page(cfg, tm, t), tm, t))
+    # hubs
+    for tm in teams:
+        changed += write(os.path.join(out, "teams", tm["slug"], "index.html"), team_hub(cfg, tm, teams).replace("{UPDATED}", stamp))
+    changed += write(os.path.join(out, "index.html"), club_hub(cfg, teams).replace("{UPDATED}", stamp))
+    # old links (the first site was one team at the root): forward them
+    lt = next((x for x in teams if x["name"] == cfg.get("legacy_root_team")), None)
+    if lt:
+        for t in lt["tournaments"]:
+            if t.get("legacy_slug") and t["legacy_slug"] != "teams":
+                write(os.path.join(out, t["legacy_slug"], "index.html"), redirect(f'../teams/{lt["slug"]}/{t["slug"]}/'))
+                if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
+                    write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
+    app_files(cfg, out)
+    json.dump(results, open(rp, "w"), indent=1, sort_keys=True)
+    json.dump({"teams": [{"name": x["name"], "slug": x["slug"], "tournaments": [{k: t.get(k) for k in ("slug", "name", "start", "end", "division", "result", "record", "page")} for t in x["tournaments"]]} for x in teams]},
+              open(os.path.join(out, "season.json"), "w"), indent=1)
+    print(f"built {len(teams)} teams, {sum(len(x['tournaments']) for x in teams)} tournament pages; {changed} files changed; live now: {live_now}")
+    return live_now
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    cmd = a[0]
+    if cmd == "scan":
+        scan(load_cfg(a[1] if len(a) > 1 else None))
+    elif cmd == "build":
+        cfgp = a[1] if len(a) > 2 else None
+        build(load_cfg(cfgp), a[-1], force_results="--all" in a)

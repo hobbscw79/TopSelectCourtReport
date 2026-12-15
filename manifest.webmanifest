@@ -1,7 +1,7 @@
 {
- "name": "Top Select 11 Elite",
- "short_name": "TS 11 Elite",
- "description": "2026\u201327 schedule, locations and live tournament results",
+ "name": "Top Select Volleyball",
+ "short_name": "Top Select",
+ "description": "2026\u201327 schedules and live tournament results",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

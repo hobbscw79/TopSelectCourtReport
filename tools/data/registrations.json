@@ -1,0 +1,2358 @@
+{
+ "entries": [
+  {
+   "division": "13 Liberty",
+   "division_id": 32034,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "14 Liberty",
+   "division_id": 32035,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Liberty",
+   "division_id": 32035,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "15 Liberty",
+   "division_id": 32039,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "15 Liberty",
+   "division_id": 32039,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "16 Liberty",
+   "division_id": 32041,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "16 Liberty",
+   "division_id": 32041,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "17 Liberty",
+   "division_id": 32038,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Liberty",
+   "division_id": 32038,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "18 Open",
+   "division_id": 32033,
+   "event": "270036",
+   "status": "accepted",
+   "team": "Top Select 18 Elite"
+  },
+  {
+   "division": "10 Club",
+   "division_id": 34642,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 34643,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 34643,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 34644,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 12 Gold"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 34644,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 34644,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 34645,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 34645,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 13 Select White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 34645,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 34645,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 34646,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 14 Gold Blue"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 34646,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 14 Gold White"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 34646,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 34646,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 34647,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 34647,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 34648,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 16 Top Royal"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 34648,
+   "event": "270253",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "10 and Under Club",
+   "division_id": 35027,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 and Under Club",
+   "division_id": 35032,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 and Under Club",
+   "division_id": 35032,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "12 and Under Premier",
+   "division_id": 35031,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "13 and Under Club",
+   "division_id": 35028,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 and Under Club",
+   "division_id": 35028,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 13 Select White"
+  },
+  {
+   "division": "13 and Under Club",
+   "division_id": 35028,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 and Under Club",
+   "division_id": 35028,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 and Under Club",
+   "division_id": 35030,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 14 Gold Blue"
+  },
+  {
+   "division": "14 and Under Club",
+   "division_id": 35030,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 14 Gold White"
+  },
+  {
+   "division": "14 and Under Club",
+   "division_id": 35030,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 and Under Premier",
+   "division_id": 35025,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 and Under Premier",
+   "division_id": 35025,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "16 and Under Club",
+   "division_id": 35029,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "16 and Under Club",
+   "division_id": 35029,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 and Under Club",
+   "division_id": 35029,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 16 Top Royal"
+  },
+  {
+   "division": "16 and Under Club",
+   "division_id": 35029,
+   "event": "270491",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35754,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 10u ASHLEY"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35754,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 11U EMAIRY"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35751,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 11U HECTOR"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35754,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 11U RICARDO"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35751,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 12U CARLA"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35751,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 12U REJHAN"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35751,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 12U YAVI"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35752,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 13U CARLOS"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35752,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 13U CHERYKE"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35752,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 13U MARCIA"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 35755,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 14U JUAN"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 35755,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 14U REECE"
+  },
+  {
+   "division": "16 and Under",
+   "division_id": 35753,
+   "event": "270664",
+   "status": "accepted",
+   "team": "TSVA 15U AYANA"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35759,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 10u ASHLEY"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35759,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 11U EMAIRY"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35756,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 11U HECTOR"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 35759,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 11U RICARDO"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35756,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 12U CARLA"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35756,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 12U REJHAN"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 35756,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 12U YAVI"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35757,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 13U CARLOS"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35757,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 13U CHERYKE"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 35757,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 13U MARCIA"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 35760,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 14U JUAN"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 35760,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 14U REECE"
+  },
+  {
+   "division": "16 and Under",
+   "division_id": 35758,
+   "event": "270665",
+   "status": "accepted",
+   "team": "TSVA 15U AYANA"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 36031,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 10u ASHLEY"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 36031,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 11U EMAIRY"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 36033,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 11U HECTOR"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 36031,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 11U RICARDO"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 36033,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 12U CARLA"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 36033,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 12U REJHAN"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 36033,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 12U YAVI"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 36029,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 13U CARLOS"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 36029,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 13U CHERYKE"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 36029,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 13U MARCIA"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 36032,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 14U JUAN"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 36032,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 14U REECE"
+  },
+  {
+   "division": "16 and Under",
+   "division_id": 36030,
+   "event": "270744",
+   "status": "accepted",
+   "team": "TSVA 15U AYANA"
+  },
+  {
+   "division": "10 Girls",
+   "division_id": 36061,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 Open",
+   "division_id": 36068,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 36062,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "12 Open",
+   "division_id": 36070,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 36071,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "13 Aspire",
+   "division_id": 36073,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 Aspire",
+   "division_id": 36073,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 Aspire",
+   "division_id": 36073,
+   "event": "270755",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 36085,
+   "event": "270776",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "14 Spirit",
+   "division_id": 36088,
+   "event": "270776",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 Select",
+   "division_id": 36087,
+   "event": "270776",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 36083,
+   "event": "270776",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Aspire",
+   "division_id": 36089,
+   "event": "270776",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 36092,
+   "event": "270777",
+   "status": "accepted",
+   "team": "Top Select 15 Elite"
+  },
+  {
+   "division": "15 Elite",
+   "division_id": 36090,
+   "event": "270777",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "15 Spirit",
+   "division_id": 36096,
+   "event": "270777",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 Ascend",
+   "division_id": 36097,
+   "event": "270777",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Aspire",
+   "division_id": 36098,
+   "event": "270777",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 36101,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 16 Elite"
+  },
+  {
+   "division": "16 Elite",
+   "division_id": 36104,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "16 Ascend",
+   "division_id": 36108,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 36100,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 36112,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 17 Elite"
+  },
+  {
+   "division": "17 Premier",
+   "division_id": 36113,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Spirit",
+   "division_id": 36114,
+   "event": "270778",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 28382,
+   "event": "27235",
+   "status": "accepted",
+   "team": "Top Select 16 Elite"
+  },
+  {
+   "division": "18 Open",
+   "division_id": 28381,
+   "event": "27235",
+   "status": "accepted",
+   "team": "Top Select 18 Elite"
+  },
+  {
+   "division": "12 National",
+   "division_id": 28410,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 28416,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "13 Liberty",
+   "division_id": 28408,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 28417,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "14 Liberty",
+   "division_id": 28404,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Liberty",
+   "division_id": 28404,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Liberty",
+   "division_id": 28404,
+   "event": "27237",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 28516,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 28515,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 28514,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 15 Elite"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 28513,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 16 Elite"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 28513,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 28517,
+   "event": "27280",
+   "status": "accepted",
+   "team": "Top Select 17 Elite"
+  },
+  {
+   "division": "G18 Open",
+   "division_id": 29226,
+   "event": "27399",
+   "status": "accepted",
+   "team": "Top Select 18 Elite"
+  },
+  {
+   "division": "10 Regional",
+   "division_id": 29250,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 National Bid",
+   "division_id": 29237,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 American Bid",
+   "division_id": 29265,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "12 National Bid",
+   "division_id": 29255,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 American Bid",
+   "division_id": 29249,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "12 American Bid",
+   "division_id": 29249,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "13 National Bid",
+   "division_id": 29241,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "13 Local",
+   "division_id": 29253,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 Local",
+   "division_id": 29253,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Select White"
+  },
+  {
+   "division": "13 American Bid",
+   "division_id": 29248,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "13 American Bid",
+   "division_id": 29248,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 American Bid",
+   "division_id": 29248,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 National Bid",
+   "division_id": 29261,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "14 Regional",
+   "division_id": 29258,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 American Bid",
+   "division_id": 29236,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Freedom Bid",
+   "division_id": 29260,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Freedom Bid",
+   "division_id": 29260,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 American Bid",
+   "division_id": 29235,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "15 Regional",
+   "division_id": 29254,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 Freedom Bid",
+   "division_id": 29247,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Freedom Bid",
+   "division_id": 29247,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 American Bid",
+   "division_id": 29244,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "16 Regional",
+   "division_id": 29267,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 16 Top Royal"
+  },
+  {
+   "division": "16 Freedom Bid",
+   "division_id": 29245,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "16 Freedom Bid",
+   "division_id": 29245,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "17 American Bid",
+   "division_id": 29266,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Freedom Bid",
+   "division_id": 29242,
+   "event": "27401",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "10 USA",
+   "division_id": 29882,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 USA",
+   "division_id": 29884,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 USA",
+   "division_id": 29884,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "12 Open",
+   "division_id": 29885,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 USA",
+   "division_id": 29886,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "12 USA",
+   "division_id": 29886,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 29887,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 29899,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 29899,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Select White"
+  },
+  {
+   "division": "13 USA",
+   "division_id": 29888,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 29899,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 29899,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 29889,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 29900,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 USA",
+   "division_id": 29890,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 USA",
+   "division_id": 29890,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 29900,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 29891,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 15 Elite"
+  },
+  {
+   "division": "15 USA",
+   "division_id": 29892,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 29901,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 USA",
+   "division_id": 29892,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 29901,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 29893,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 16 Elite"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 29893,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 29902,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 16 Top Royal"
+  },
+  {
+   "division": "16 USA",
+   "division_id": 29894,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 29902,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 29895,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 17 Elite"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 29895,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Club",
+   "division_id": 29903,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "18 Open",
+   "division_id": 29897,
+   "event": "27470",
+   "status": "accepted",
+   "team": "Top Select 18 Elite"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 30506,
+   "event": "27515",
+   "status": "",
+   "team": "Top Select 15 Elite"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 30511,
+   "event": "27515",
+   "status": "",
+   "team": "Top Select 16 Elite"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 30517,
+   "event": "27515",
+   "status": "",
+   "team": "Top Select 17 Elite"
+  },
+  {
+   "division": "10 Club",
+   "division_id": 30273,
+   "event": "27522",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 30274,
+   "event": "27522",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30278,
+   "event": "27522",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 30279,
+   "event": "27522",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "10 Club",
+   "division_id": 30328,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 30329,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "12 Open",
+   "division_id": 30323,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 30322,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "14 USA",
+   "division_id": 30312,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "15 USA",
+   "division_id": 30315,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30313,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 USA",
+   "division_id": 30318,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "17 Club",
+   "division_id": 30319,
+   "event": "27526",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 30555,
+   "event": "27545",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 30567,
+   "event": "27545",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 30568,
+   "event": "27545",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 30569,
+   "event": "27545",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 30570,
+   "event": "27545",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "11 National",
+   "division_id": 30629,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "12 National",
+   "division_id": 30628,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 American",
+   "division_id": 30626,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 30623,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "15 American",
+   "division_id": 30616,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 American",
+   "division_id": 30616,
+   "event": "27546",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 30652,
+   "event": "27548",
+   "status": "accepted",
+   "team": "Top Select 17 Elite"
+  },
+  {
+   "division": "17 USA",
+   "division_id": 30654,
+   "event": "27548",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 30793,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 10u ASHLEY"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 30793,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 11U EMAIRY"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 30796,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 11U HECTOR"
+  },
+  {
+   "division": "10/11 and Under",
+   "division_id": 30793,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 11U RICARDO"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 30796,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 12U CARLA"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 30796,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 12U REJHAN"
+  },
+  {
+   "division": "12 and Under",
+   "division_id": 30796,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 12U YAVI"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 30792,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 13U CARLOS"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 30792,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 13U CHERYKE"
+  },
+  {
+   "division": "13 and Under",
+   "division_id": 30792,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 13U MARCIA"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 30798,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 14U JUAN"
+  },
+  {
+   "division": "14 and Under",
+   "division_id": 30798,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 14U REECE"
+  },
+  {
+   "division": "16 and Under",
+   "division_id": 30797,
+   "event": "27557",
+   "status": "accepted",
+   "team": "TSVA 15U AYANA"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 30864,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 30869,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 30852,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 USA",
+   "division_id": 30853,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 30870,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 USA",
+   "division_id": 30855,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 USA",
+   "division_id": 30855,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "17 Club",
+   "division_id": 30873,
+   "event": "27559",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30884,
+   "event": "27561",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "10 Club",
+   "division_id": 30944,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 30945,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "12 Open",
+   "division_id": 30956,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 30946,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 30946,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 30957,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 30940,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 30940,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 30958,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 30941,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 30941,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30942,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30942,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 30942,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 30943,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 30961,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Club",
+   "division_id": 30947,
+   "event": "27570",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  },
+  {
+   "division": "10 Club",
+   "division_id": 31032,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 10 Elite"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 31036,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 11 Elite"
+  },
+  {
+   "division": "11 Club",
+   "division_id": 31034,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 11 Top"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 31039,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 12 Elite"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 31036,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 12 Top Blue"
+  },
+  {
+   "division": "12 Club",
+   "division_id": 31036,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 12 Top White"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 31041,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Elite"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 31038,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Select Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 31038,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Select White"
+  },
+  {
+   "division": "13 Open",
+   "division_id": 31039,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Top Blue"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 31038,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Top White"
+  },
+  {
+   "division": "13 Club",
+   "division_id": 31038,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 13 Top Yellow"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 31043,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 14 Elite"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 31040,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 14 Select"
+  },
+  {
+   "division": "14 Open",
+   "division_id": 31041,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 14 Top Blue"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 31040,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 14 Top White"
+  },
+  {
+   "division": "14 Club",
+   "division_id": 31040,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 14 Top Yellow"
+  },
+  {
+   "division": "15 Open",
+   "division_id": 31043,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 15 Top Blue"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 31042,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 15 Top Royal"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 31042,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 15 Top White"
+  },
+  {
+   "division": "15 Club",
+   "division_id": 31042,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 15 Top Yellow"
+  },
+  {
+   "division": "16 Open",
+   "division_id": 31045,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 16 Top Blue"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 31044,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 16 Top Royal"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 31044,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 16 Top White"
+  },
+  {
+   "division": "16 Club",
+   "division_id": 31044,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 16 Top Yellow"
+  },
+  {
+   "division": "17 Open",
+   "division_id": 31047,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 17 Top Blue"
+  },
+  {
+   "division": "17 Club",
+   "division_id": 31046,
+   "event": "27580",
+   "status": "accepted",
+   "team": "Top Select 17 Top White"
+  }
+ ],
+ "events": {
+  "270036": {
+   "address": "900 CONVENTION CENTER BLVD.",
+   "api_id": null,
+   "city": "NEW ORLEANS",
+   "end": "2027-01-31",
+   "key": "270036",
+   "list_id": "270036",
+   "name": "2027 NIKE Music City Championships *Jazz Edition*",
+   "published": false,
+   "short": "MCVC2027",
+   "start": "2027-01-29",
+   "state": "LA",
+   "venue": "New Orleans Ernest N. Morial Convention Center",
+   "website": "http://musiccityvb.com"
+  },
+  "270253": {
+   "address": "2210 Dr Randy McDaniel Way",
+   "api_id": null,
+   "city": "Middleton",
+   "end": "2027-01-31",
+   "key": "270253",
+   "list_id": "270253",
+   "name": "2027 Central Florida Classico - AAU",
+   "published": false,
+   "short": "2027CFClassico",
+   "start": "2027-01-30",
+   "state": "FL",
+   "venue": "The Villages Charter School",
+   "website": "https://www.topselectvolleyball.com/events"
+  },
+  "270491": {
+   "address": "1101 N Keller Dr Suite D",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-05-08",
+   "key": "270491",
+   "list_id": "270491",
+   "name": "2027 Spring United League - AAU",
+   "published": false,
+   "short": "27SpringUL",
+   "start": "2027-01-23",
+   "state": "FL",
+   "venue": "Top Select Volleyball Academy",
+   "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
+  },
+  "270664": {
+   "address": "1101 N Keller Rd Suite D",
+   "api_id": "bfa01bf5c",
+   "city": "Orlando",
+   "end": "2026-09-26",
+   "key": "270664",
+   "list_id": "bfa01bf5c",
+   "name": "Week 2 Fall United League - AAU",
+   "published": true,
+   "short": "Week 2 UL",
+   "start": "2026-09-26",
+   "state": "FL",
+   "venue": "Top Select - Quantum - Cape Coast",
+   "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
+  },
+  "270665": {
+   "address": "2210 Dr. Randy McDaniel Way",
+   "api_id": null,
+   "city": "Middleton",
+   "end": "2026-10-24",
+   "key": "270665",
+   "list_id": "608239004",
+   "name": "Championships - Fall United League - AAU",
+   "published": true,
+   "short": "FallULChamp",
+   "start": "2026-10-24",
+   "state": "FL",
+   "venue": "The Villages Charter School",
+   "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
+  },
+  "270744": {
+   "address": "1101 N Keller Rd Suite D",
+   "api_id": "1fe737a24",
+   "city": "Orlando",
+   "end": "2026-10-10",
+   "key": "270744",
+   "list_id": "1fe737a24",
+   "name": "Week 3 Fall United League - AAU",
+   "published": true,
+   "short": "Week3UL",
+   "start": "2026-10-10",
+   "state": "FL",
+   "venue": "Top Select - Quantum - Cape Coast",
+   "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
+  },
+  "270755": {
+   "address": "9400 International Drive",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-06-16",
+   "key": "270755",
+   "list_id": "270755",
+   "name": "AAU Volleyball Girls Junior Nationals Wave 1- 10U, All 11U, All 12U, 13U, All 18U",
+   "published": false,
+   "short": "Wave 1",
+   "start": "2027-06-13",
+   "state": "FL",
+   "venue": "Orange County Convention Center North/South Hall",
+   "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
+  },
+  "270776": {
+   "address": "9400 International Drive",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-06-20",
+   "key": "270776",
+   "list_id": "270776",
+   "name": "AAU Volleyball Girls Junior Nationals Wave 2- 14U",
+   "published": false,
+   "short": "Wave 2",
+   "start": "2027-06-17",
+   "state": "FL",
+   "venue": "Orange County Convention Center North/South Hall",
+   "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
+  },
+  "270777": {
+   "address": "9400 International Drive",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-06-24",
+   "key": "270777",
+   "list_id": "270777",
+   "name": "AAU Volleyball Girls Junior Nationals Wave 3 - 15U",
+   "published": false,
+   "short": "Wave 3",
+   "start": "2027-06-21",
+   "state": "FL",
+   "venue": "Orange County Convention Center North/South Hall",
+   "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
+  },
+  "270778": {
+   "address": "9400 International Drive",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-06-28",
+   "key": "270778",
+   "list_id": "270778",
+   "name": "AAU Volleyball Girls Junior Nationals Wave 4 - 16U, All 17U",
+   "published": false,
+   "short": "Wave 4",
+   "start": "2027-06-25",
+   "state": "FL",
+   "venue": "Orange County Convention Center North/South Hall",
+   "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
+  },
+  "27235": {
+   "address": "3150 Paradise Road",
+   "api_id": null,
+   "city": "Las Vegas",
+   "end": "2027-03-07",
+   "key": "27235",
+   "list_id": "27235",
+   "name": "SCVA Red Rock Rave #1 March 5 - 7 (18/17/16/15 Open, USA, Liberty, 18 American, 18 Non-Qualifying)  -- JN Qualifier",
+   "published": false,
+   "short": "27RRR1",
+   "start": "2027-03-05",
+   "state": "NV",
+   "venue": "Las Vegas Convention Center",
+   "website": "https://www.scvavolleyball.org/"
+  },
+  "27237": {
+   "address": "3950 South Las Vegas Blvd.",
+   "api_id": null,
+   "city": "Las Vegas",
+   "end": "2027-04-25",
+   "key": "27237",
+   "list_id": "27237",
+   "name": "SCVA Red Rock Rave #3 April 23 - 25 (14s, 13s, 12s, 11s) -- Junior National Qualifier",
+   "published": false,
+   "short": "27RRR3",
+   "start": "2027-04-23",
+   "state": "NV",
+   "venue": "Mandalay Bay Convention Center",
+   "website": "https://www.scvavolleyball.org/"
+  },
+  "27280": {
+   "address": "9800 International Dr",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-01-10",
+   "key": "27280",
+   "list_id": "27280",
+   "name": "2027 Florida USAV Gold Series",
+   "published": false,
+   "short": "27 Gold Series",
+   "start": "2027-01-09",
+   "state": "FL",
+   "venue": "Orange County Convention Center - West Hall A1",
+   "website": "http://www.floridavolleyball.org"
+  },
+  "27399": {
+   "address": "9400 Universal Blvd",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-01-25",
+   "key": "27399",
+   "list_id": "27399",
+   "name": "2027 Florida Fest JNQ",
+   "published": false,
+   "short": "27FFJNQ",
+   "start": "2027-01-23",
+   "state": "FL",
+   "venue": "Orange County Convention Center - North Hall A",
+   "website": "http://www.floridavolleyball.org/"
+  },
+  "27401": {
+   "address": "9800 International Dr",
+   "api_id": null,
+   "city": "Orlando",
+   "end": "2027-03-28",
+   "key": "27401",
+   "list_id": "27401",
+   "name": "2027 ASICS Florida Volleyball Challenge",
+   "published": false,
+   "short": "27AFVC",
+   "start": "2027-03-26",
+   "state": "FL",
+   "venue": "Orange County Convention Center - West Hall",
+   "website": "http://www.floridavolleyball.org"
+  },
+  "27470": {
+   "address": "101 North Atlantic Avenue",
+   "api_id": "a16fe5806",
+   "city": "Daytona Beach",
+   "end": "2026-12-13",
+   "key": "27470",
+   "list_id": "a16fe5806",
+   "name": "2026 NIKE Florida Holiday Challenge",
+   "published": true,
+   "short": "26FHC",
+   "start": "2026-12-12",
+   "state": "FL",
+   "venue": "Daytona Beach Ocean Center",
+   "website": "https://jvctournaments.com/floridaholidaychallenge/"
+  },
+  "27515": {
+   "address": "400 N High Street",
+   "api_id": null,
+   "city": "Columbus",
+   "end": "2027-05-31",
+   "key": "27515",
+   "list_id": "27515",
+   "name": "2027 JVA SummerFest",
+   "published": false,
+   "short": "27JVASF",
+   "start": "2027-05-29",
+   "state": "OH",
+   "venue": "Greater Columbus Convention Center",
+   "website": "https://jvavolleyball.org/tournaments/jva-hosted-events/jva-summerfest/"
+  },
+  "27522": {
+   "address": "101 North Atlantic Avenue",
+   "api_id": null,
+   "city": "Daytona Beach",
+   "end": "2027-01-10",
+   "key": "27522",
+   "list_id": "27522",
+   "name": "2027 NIKE Florida Winter Volleyball Festival",
+   "published": false,
+   "short": "27FWF",
+   "start": "2027-01-09",
+   "state": "FL",
+   "venue": "Daytona Beach Ocean Center",
+   "website": "https://jvctournaments.com/floridavolleyballfestival/"
+  },
+  "27526": {
+   "address": "1390 NW 80th Avenue",
+   "api_id": null,
+   "city": "Ocala",
+   "end": "2027-01-18",
+   "key": "27526",
+   "list_id": "27526",
+   "name": "2027 NIKE First in Show",
+   "published": false,
+   "short": "27FIS",
+   "start": "2027-01-16",
+   "state": "FL",
+   "venue": "World Equestrian Center",
+   "website": "https://jvctournaments.com/FirstInShow"
+  },
+  "27545": {
+   "address": "1 International Drive",
+   "api_id": null,
+   "city": "Savannah",
+   "end": "2027-02-15",
+   "key": "27545",
+   "list_id": "27545",
+   "name": "2027 NIKE Savannah Showdown",
+   "published": false,
+   "short": "27SS",
+   "start": "2027-02-13",
+   "state": "GA",
+   "venue": "Savannah Convention Center",
+   "website": "http://jvctournaments.com/SavannahShowdown"
+  },
+  "27546": {
+   "address": "415 Summer Street",
+   "api_id": null,
+   "city": "Boston",
+   "end": "2027-02-21",
+   "key": "27546",
+   "list_id": "27546",
+   "name": "2027 NIKE Boston National Qualifier #1",
+   "published": false,
+   "short": "27BNQ1",
+   "start": "2027-02-19",
+   "state": "MA",
+   "venue": "Thomas M. Menino Convention and Exhibition Center",
+   "website": "https://jvctournaments.com/Boston_National_Q"
+  },
+  "27548": {
+   "address": "415 Summer Street",
+   "api_id": null,
+   "city": "Boston",
+   "end": "2027-02-28",
+   "key": "27548",
+   "list_id": "27548",
+   "name": "2027 NIKE Boston National Qualifier #2",
+   "published": false,
+   "short": "27BNQ2",
+   "start": "2027-02-26",
+   "state": "MA",
+   "venue": "Thomas M. Menino Convention and Exhibition Center",
+   "website": "https://jvctournaments.com/Boston_National_Q"
+  },
+  "27557": {
+   "address": "1101 N Keller Drive Suite D",
+   "api_id": "aa1e90023",
+   "city": "Orlando",
+   "end": "2026-09-13",
+   "key": "27557",
+   "list_id": "aa1e90023",
+   "name": "Week 1 Fall United League - AAU",
+   "published": true,
+   "short": "Week126FallUL",
+   "start": "2026-09-12",
+   "state": "FL",
+   "venue": "Top Select Volleyball Academy",
+   "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
+  },
+  "27559": {
+   "address": "333 South Franklin Street",
+   "api_id": null,
+   "city": "Tampa",
+   "end": "2027-02-28",
+   "key": "27559",
+   "list_id": "27559",
+   "name": "2027 Molten Florida Pre-Qualifier",
+   "published": false,
+   "short": "27MFPQ",
+   "start": "2027-02-26",
+   "state": "FL",
+   "venue": "Tampa Convention Center",
+   "website": "http://jvctournaments.com/MoltenFloridaPre-Qualifier"
+  },
+  "27561": {
+   "address": "4800 US 301",
+   "api_id": null,
+   "city": "Tampa",
+   "end": "2027-03-21",
+   "key": "27561",
+   "list_id": "27561",
+   "name": "2027 NIKE March Mayhem #2",
+   "published": false,
+   "short": "27MM2",
+   "start": "2027-03-20",
+   "state": "FL",
+   "venue": "Florida State Fairgrounds",
+   "website": "http://jvctournaments.com/MarchMayhem"
+  },
+  "27570": {
+   "address": "1390 NW 80th Avenue",
+   "api_id": null,
+   "city": "Ocala",
+   "end": "2027-04-11",
+   "key": "27570",
+   "list_id": "27570",
+   "name": "2027 NIKE Winner's Circle",
+   "published": false,
+   "short": "27WC",
+   "start": "2027-04-10",
+   "state": "FL",
+   "venue": "World Equestrian Center",
+   "website": "https://jvctournaments.com/winnerscircle"
+  },
+  "27580": {
+   "address": "101 North Atlantic Avenue",
+   "api_id": null,
+   "city": "Daytona Beach",
+   "end": "2027-05-31",
+   "key": "27580",
+   "list_id": "27580",
+   "name": "2027 NIKE FC Power Championships",
+   "published": false,
+   "short": "27FCP",
+   "start": "2027-05-29",
+   "state": "FL",
+   "venue": "Daytona Beach Ocean Center",
+   "website": "http://jvctournaments.com/FCPower_Champs"
+  }
+ },
+ "scanned": "2026-12-15T00:03Z"
+}
