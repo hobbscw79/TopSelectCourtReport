@@ -355,13 +355,26 @@ let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hi
 btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;box.hidden=true})}}</script>"""
 
 
+def disclaimer(cfg):
+    return ('<!--disc--><div class="disc" style="max-width:1200px;margin:22px auto 26px;padding:12px 16px;border-top:1px solid #253B5C;'
+              'color:#AEBCCE;font:500 12.5px/1.5 Inter,system-ui,sans-serif;text-align:center"><b style="color:#F3F0E8">Please note:</b> '
+              'tournament dates, locations, match times and court assignments can change, sometimes on short notice. '
+              'Always confirm with the official tournament site and your coach. '
+              f'{esc(cfg["site_title"])} is an unofficial parent-run guide and is not affiliated with the tournament operators.</div><!--/disc-->')
+
+
+def add_disclaimer(cfg, html_page):
+    html_page = re.sub(r"<!--disc-->.*?<!--/disc-->", "", html_page, flags=re.S)
+    return html_page.replace("</body>", disclaimer(cfg) + "</body>", 1)
+
+
 def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
     img = (cfg.get("site_url") or "").rstrip("/") + "/icons/share.png"
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n<!--stats-->{analytics(cfg)}<!--/stats--></body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats--></body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -518,6 +531,7 @@ def inject_nav(cfg, html_page, tm, t):
     html_page = re.sub(r"<!--stats-->.*?<!--/stats-->", "", html_page, flags=re.S)
     if "</body>" in html_page and analytics(cfg):
         html_page = html_page.replace("</body>", f"<!--stats-->{analytics(cfg)}<!--/stats--></body>", 1)
+    html_page = add_disclaimer(cfg, html_page)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
     html_page = re.sub(r"<title>.*?</title>", f"<title>{esc(ttl)}</title>", html_page, count=1, flags=re.S)
@@ -764,7 +778,7 @@ def build(cfg, out, force_results=False):
                         t["result"] = t.get("result") or result_text(rank); t["record"] = t.get("record") or rec or ""
                         results[f'{t["key"]}|{tm["name"]}'] = {"done": True, "page": True, "result": t["result"], "record": t["record"]}
                     changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, T.render_phone(data, tm["name"], uris), tm, t))
-                    changed += write(os.path.join(folder, "bracket", "index.html"), T.render_bracket(data, tm["name"], uris).replace("</body>", analytics(cfg) + "</body>", 1))
+                    changed += write(os.path.join(folder, "bracket", "index.html"), add_disclaimer(cfg, T.render_bracket(data, tm["name"], uris)).replace("</body>", analytics(cfg) + "</body>", 1))
                     continue
             if t.get("page") and os.path.exists(os.path.join(folder, "index.html")):
                 p = os.path.join(folder, "index.html")  # keep the finished results page, refresh its menu
