@@ -292,7 +292,8 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}h3{font-size:19px}.when{margin:6px 0 0;font-weight:700}.where{margin:4px 0 0;color:var(--mut);font-size:14px}
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
-.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.tix-soon{color:var(--mut);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
+.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
@@ -365,9 +366,9 @@ def card(cfg, t, href, big=False):
     if t.get("ext_url"):
         mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
     if st != "past" and t.get("tickets"):
-        mp += f'<a href="{esc(t["tickets"])}">🎟 Tickets</a>'
+        mp += f'<a class="tixb" href="{esc(t["tickets"])}">🎟 Buy tickets</a>'
     elif st != "past" and t.get("tickets_host"):
-        mp += f'<a href="{esc(t["tickets_host"])}">🎟 Tickets &amp; info</a>'
+        mp += f'<a class="tixb" href="{esc(t["tickets_host"])}">🎟 Tickets &amp; info</a>'
     elif st != "past" and t.get("event"):
         mp += '<span class="tix-soon">🎟 Tickets not on sale yet</span>'
     return (f'<article id="{esc(t["slug"])}" class="t tap{" big" if big else ""}"><div class="top"><h3>{esc(t["name"])}</h3>{badge}</div>'
@@ -509,14 +510,15 @@ def inject_nav(cfg, html_page, tm, t):
     sel = f'<label for="tsel">Tournament</label><select id="tsel">{team_options(cfg, tm, t["slug"], "../")}</select>'
     js = "<script>{const s=document.getElementById('tsel');if(s)s.addEventListener('change',()=>{location.href=s.value})}</script>"
     if status(cfg, t) != "past" and t.get("event") and not t.get("tickets"):
-        js += ('<div class="tix"><style>.tix{background:#16263D;border-bottom:1px solid #253B5C;padding:8px 16px;text-align:center;color:#AEBCCE;font:600 14px Inter,system-ui,sans-serif}</style>'
-               '🎟 Spectator tickets aren\'t on sale yet. A button to buy them appears here once they are.</div>')
+        js += ('<div class="tix"><style>.tix{background:#16263D;border-bottom:1px solid #253B5C;padding:10px 16px}.tix div{display:flex;gap:12px;align-items:center;max-width:640px;margin:0 auto;padding:10px 14px;'
+               'border:1px dashed #5B6F8C;border-radius:12px;color:#F3F0E8;font:600 15px/1.35 Inter,system-ui,sans-serif}.tix b{font-size:26px;line-height:1}.tix small{display:block;color:#AEBCCE;font-weight:500;font-size:13px}'
+               '@media (min-width:960px){.tix div{max-width:1200px}}</style><div><b aria-hidden="true">🎟</b><span>Spectator tickets: not on sale yet<small>A Buy tickets button appears here as soon as sales open.</small></span></div></div>')
     if status(cfg, t) != "past" and (t.get("tickets") or t.get("tickets_host")):
         url = t.get("tickets") or t["tickets_host"]
         lab = "Buy spectator tickets" if t.get("tickets") else "Spectator tickets &amp; event info"
-        js += (f'<div class="tix"><style>.tix{{background:#16263D;border-bottom:1px solid #253B5C;padding:8px 16px}}.tix a{{display:flex;justify-content:center;align-items:center;gap:8px;'
-               f'max-width:640px;margin:0 auto;min-height:44px;border-radius:10px;border:1px solid #F2C14E;color:#F2C14E;font:700 15px Inter,system-ui,sans-serif;text-decoration:none}}'
-               f'@media (min-width:960px){{.tix a{{max-width:1200px}}}}</style><a href="{esc(url)}">🎟 {lab} &#8599;</a></div>')
+        js += (f'<div class="tix"><style>.tix{{background:#16263D;border-bottom:1px solid #253B5C;padding:10px 16px}}.tix a{{display:flex;justify-content:center;align-items:center;gap:10px;'
+               f'max-width:640px;margin:0 auto;min-height:52px;border-radius:12px;background:#F2C14E;color:#0E1A2B;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(242,193,78,.25)}}'
+               f'.tix a b{{font-size:24px;line-height:1}}@media (min-width:960px){{.tix a{{max-width:1200px}}}}</style><a href="{esc(url)}"><b aria-hidden="true">🎟</b>{lab} &#8599;</a></div>')
     return html_page.replace("<body>", "<body>" + nav(cfg, "../", tm["short"], sel).replace("<!--/season-nav-->", js + "<!--/season-nav-->"), 1)
 
 
