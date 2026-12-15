@@ -676,11 +676,23 @@ def build(cfg, out, force_results=False):
     return live_now
 
 
+def due(cfg):
+    """For the 10-minute schedule: run every time on match days, every other time (about 20 minutes) otherwise."""
+    teams, _ = model(cfg)
+    match_day = any(status(cfg, t) == "live" for tm in teams for t in tm["tournaments"])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    run = match_day or (now.minute // 10) % 2 == 0
+    print(f"match day: {match_day}; run now: {run}")
+    sys.exit(0 if run else 1)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     cmd = a[0]
     if cmd == "scan":
         scan(load_cfg(a[1] if len(a) > 1 else None))
+    elif cmd == "due":
+        due(load_cfg(a[1] if len(a) > 1 else None))
     elif cmd == "build":
         cfgp = a[1] if len(a) > 2 else None
         build(load_cfg(cfgp), a[-1], force_results="--all" in a)

@@ -1,7 +1,7 @@
 name: Update site
 on:
   schedule:
-    - cron: "*/20 * * * *"   # results: every 20 minutes (only near tournament days does anything change)
+    - cron: "*/10 * * * *"   # results: every 10 minutes on match days, every 20 minutes otherwise (see "due")
     - cron: "17 9 * * *"     # registrations: daily scan for new tournament entries (5:17 am Eastern)
   workflow_dispatch:
     inputs:
@@ -27,9 +27,15 @@ jobs:
       - name: Scan registration lists
         if: github.event.schedule == '17 9 * * *' || inputs.scan
         run: python tools/clubsite.py scan tools/club.json
+      - name: Due now?
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "17 9 * * *" ] || python tools/clubsite.py due tools/club.json; then echo "run=yes" >> "$GITHUB_OUTPUT"; else echo "run=no" >> "$GITHUB_OUTPUT"; fi
       - name: Build site
+        if: steps.due.outputs.run == 'yes'
         run: python tools/clubsite.py build tools/club.json .
       - name: Publish changes
+        if: steps.due.outputs.run == 'yes'
         run: |
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
