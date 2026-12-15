@@ -292,7 +292,7 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}h3{font-size:19px}.when{margin:6px 0 0;font-weight:700}.where{margin:4px 0 0;color:var(--mut);font-size:14px}
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
-.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}
+.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.tix-soon{color:var(--mut);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
@@ -368,6 +368,8 @@ def card(cfg, t, href, big=False):
         mp += f'<a href="{esc(t["tickets"])}">🎟 Tickets</a>'
     elif st != "past" and t.get("tickets_host"):
         mp += f'<a href="{esc(t["tickets_host"])}">🎟 Tickets &amp; info</a>'
+    elif st != "past" and t.get("event"):
+        mp += '<span class="tix-soon">🎟 Tickets not on sale yet</span>'
     return (f'<article id="{esc(t["slug"])}" class="t tap{" big" if big else ""}"><div class="top"><h3>{esc(t["name"])}</h3>{badge}</div>'
             f'<p class="when">{esc(" · ".join(x for x in (dates(t), t.get("division")) if x))}</p>'
             f'<p class="where">{esc(where)}{("<br>" + esc(t["address"])) if t.get("address") else ""}</p>'
@@ -506,6 +508,9 @@ def inject_nav(cfg, html_page, tm, t):
     html_page = html_page.replace("</head>", f'{app_head(cfg, "../../../", tm)}<meta property="og:title" content="{esc(ttl)}"></head>', 1)
     sel = f'<label for="tsel">Tournament</label><select id="tsel">{team_options(cfg, tm, t["slug"], "../")}</select>'
     js = "<script>{const s=document.getElementById('tsel');if(s)s.addEventListener('change',()=>{location.href=s.value})}</script>"
+    if status(cfg, t) != "past" and t.get("event") and not t.get("tickets"):
+        js += ('<div class="tix"><style>.tix{background:#16263D;border-bottom:1px solid #253B5C;padding:8px 16px;text-align:center;color:#AEBCCE;font:600 14px Inter,system-ui,sans-serif}</style>'
+               '🎟 Spectator tickets aren\'t on sale yet. A button to buy them appears here once they are.</div>')
     if status(cfg, t) != "past" and (t.get("tickets") or t.get("tickets_host")):
         url = t.get("tickets") or t["tickets_host"]
         lab = "Buy spectator tickets" if t.get("tickets") else "Spectator tickets &amp; event info"
