@@ -302,8 +302,10 @@ btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userCh
 
 
 def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
+    img = (cfg.get("site_url") or "").rstrip("/") + "/icons/share.png"
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}">'
+            f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
+            f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
             + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n</body></html>')
 
@@ -384,7 +386,7 @@ const im=document.getElementById('instmsg'),ios=/iphone|ipad|ipod/i.test(navigat
 if(my.length===1){{const m=my[0],tp='teams/'+m+'/';document.getElementById('man').href=tp+'manifest.webmanifest';document.getElementById('ati').href=tp+'icons/icon-180.png';document.getElementById('amt').content=S[m].a;
  if(im)im.textContent=ios?'Add '+S[m].n+': tap the Share button in Safari, then "Add to Home Screen".':'Add '+S[m].n+' to your home screen for one-tap access to schedules and live results.'}}
 else if(im)im.textContent=ios?'Add the club app (opens to My teams): tap the Share button in Safari, then "Add to Home Screen".':'Add the club app to your home screen; it opens to My teams.'}}}}</script>"""
-    return page(cfg, cfg["site_title"], "", body, f'{cfg["season"]} schedules, locations and live tournament results for every {cfg["short_name"]} team.')
+    return page(cfg, cfg["site_title"], "", body, f'Schedules, courts and live results for every {cfg["short_name"]} team, {cfg["season"]} season.')
 
 
 # ------------------------------------------------------------------ team home
@@ -541,6 +543,26 @@ def icon_png(cfg, size, label=None, maskable=False):
     return buf.getvalue()
 
 
+def share_png(cfg):
+    """Link-preview picture (1200x630): club logo + site title, in the club colors."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    th = cfg["theme"]; W, H = 1200, 630
+    im = Image.new("RGB", (W, H), th["bg"]); dr = ImageDraw.Draw(im)
+    dr.rectangle([0, H - 14, W, H], fill=th["accent"])
+    card = Image.open(io.BytesIO(icon_png(cfg, 380))).convert("RGB")
+    im.paste(card, (80, (H - 380) // 2 - 7))
+    fp = os.path.join(cfg["_dir"], "fonts", "DejaVuSans-Bold.ttf")
+    words = cfg["site_title"].split(); lines = [" ".join(words[:2]), " ".join(words[2:])] if len(words) > 2 else [cfg["site_title"]]
+    f = ImageFont.truetype(fp, 76); f2 = ImageFont.truetype(fp, 30)
+    y = 200
+    for ln in lines:
+        dr.text((510, y), ln, font=f, fill=th["ink"]); y += 92
+    dr.text((512, y + 18), "Schedules · courts · live results", font=f2, fill=th["accent"])
+    buf = io.BytesIO(); im.save(buf, "PNG")
+    return buf.getvalue()
+
+
 def team_app_files(cfg, out, tm):
     """Each team gets its own home-screen app: name, icon and start page are that team's."""
     d = os.path.join(out, "teams", tm["slug"])
@@ -571,6 +593,10 @@ def app_files(cfg, out, teams=None):
             im.save(os.path.join(out, "icons", name))
     except Exception as e:
         print("icon build skipped:", e)
+    try:
+        write_bytes(os.path.join(out, "icons", "share.png"), share_png(cfg))
+    except Exception as e:
+        print("share image skipped:", e)
     th = cfg["theme"]
     for tm in teams or []:
         team_app_files(cfg, out, tm)

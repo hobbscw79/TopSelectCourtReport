@@ -1,15 +1,28 @@
 {
- "club_match": ["top select"],
+ "club_match": [
+  "top select"
+ ],
  "club_name": "Top Select Volleyball Academy",
- "site_title": "Top Select Volleyball",
+ "site_title": "Top Select Court Report",
  "short_name": "Top Select",
  "season": "2026–27",
  "season_start": "2026-08-01",
  "season_end": "2027-08-15",
  "logo": "logos/topselect.png",
  "timezone_offset_hours": -5,
- "theme": {"bg": "#0E1A2B", "card": "#16263D", "line": "#253B5C", "ink": "#F3F0E8", "mut": "#AEBCCE", "accent": "#F2C14E", "live": "#FF8A3D"},
- "coach_schedules": {"Top Select 11 Elite": "season.json"},
+ "theme": {
+  "bg": "#0E1A2B",
+  "card": "#16263D",
+  "line": "#253B5C",
+  "ink": "#F3F0E8",
+  "mut": "#AEBCCE",
+  "accent": "#F2C14E",
+  "live": "#FF8A3D"
+ },
+ "coach_schedules": {
+  "Top Select 11 Elite": "season.json"
+ },
  "legacy_root_team": "Top Select 11 Elite",
- "results_overrides": {}
+ "results_overrides": {},
+ "site_url": "https://hobbscw79.github.io/TopSelect11Elite/"
 }
