@@ -1,7 +1,7 @@
 {
  "id": "teams/14-gold-blue/",
  "name": "Top Select 14 Gold Blue",
- "short_name": "14 Gold Blue",
+ "short_name": "Top Select",
  "description": "Top Select 14 Gold Blue: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

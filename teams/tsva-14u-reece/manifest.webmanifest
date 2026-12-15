@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-14u-reece/",
  "name": "TSVA 14U REECE",
- "short_name": "TSVA 14U REECE",
+ "short_name": "Top Select",
  "description": "TSVA 14U REECE: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

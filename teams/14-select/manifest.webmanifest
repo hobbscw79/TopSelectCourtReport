@@ -1,7 +1,7 @@
 {
  "id": "teams/14-select/",
  "name": "Top Select 14 Select",
- "short_name": "14 Select",
+ "short_name": "Top Select",
  "description": "Top Select 14 Select: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

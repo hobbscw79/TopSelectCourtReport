@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-14u-juan/",
  "name": "TSVA 14U JUAN",
- "short_name": "TSVA 14U JUAN",
+ "short_name": "Top Select",
  "description": "TSVA 14U JUAN: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

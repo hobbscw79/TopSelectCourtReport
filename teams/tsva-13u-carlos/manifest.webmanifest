@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-13u-carlos/",
  "name": "TSVA 13U CARLOS",
- "short_name": "TSVA 13U CARLO",
+ "short_name": "Top Select",
  "description": "TSVA 13U CARLOS: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

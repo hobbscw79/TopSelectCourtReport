@@ -1,7 +1,7 @@
 {
  "id": "teams/16-top-yellow/",
  "name": "Top Select 16 Top Yellow",
- "short_name": "16 T Yellow",
+ "short_name": "Top Select",
  "description": "Top Select 16 Top Yellow: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

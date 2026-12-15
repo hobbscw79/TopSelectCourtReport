@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-11u-hector/",
  "name": "TSVA 11U HECTOR",
- "short_name": "TSVA 11U HECTO",
+ "short_name": "Top Select",
  "description": "TSVA 11U HECTOR: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

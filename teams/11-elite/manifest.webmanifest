@@ -1,7 +1,7 @@
 {
  "id": "teams/11-elite/",
  "name": "Top Select 11 Elite",
- "short_name": "11 Elite",
+ "short_name": "Top Select",
  "description": "Top Select 11 Elite: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

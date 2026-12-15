@@ -1,7 +1,7 @@
 {
  "id": "teams/14-top-blue/",
  "name": "Top Select 14 Top Blue",
- "short_name": "14 Top Blue",
+ "short_name": "Top Select",
  "description": "Top Select 14 Top Blue: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

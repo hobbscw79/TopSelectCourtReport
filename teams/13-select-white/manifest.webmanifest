@@ -1,7 +1,7 @@
 {
  "id": "teams/13-select-white/",
  "name": "Top Select 13 Select White",
- "short_name": "13 Sel White",
+ "short_name": "Top Select",
  "description": "Top Select 13 Select White: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

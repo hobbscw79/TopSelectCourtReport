@@ -1,7 +1,7 @@
 {
  "id": "teams/11-top/",
  "name": "Top Select 11 Top",
- "short_name": "11 Top",
+ "short_name": "Top Select",
  "description": "Top Select 11 Top: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

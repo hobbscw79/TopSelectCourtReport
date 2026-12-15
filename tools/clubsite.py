@@ -288,9 +288,8 @@ def app_head(cfg, prefix, tm=None):
 
 
 def app_name(cfg, tm):
-    """Home-screen label: short enough not to be cut off (about 12 characters)."""
-    n = tm["short"]
-    return n if len(n) <= 12 else re.sub(r"\s+", " ", n.replace("Select", "Sel").replace("Top ", "T "))[:14]
+    """Home-screen label under the icon: always the club name (the team shows on the icon's band)."""
+    return cfg.get("app_label") or cfg["short_name"]
 
 
 INSTALL = """<div class="inst" id="inst" hidden><b>Get the app</b><p id="instmsg">Add this to your home screen for one-tap access to schedules and live results.</p><button id="instbtn" hidden>Install</button></div>

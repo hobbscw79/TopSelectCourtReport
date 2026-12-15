@@ -1,7 +1,7 @@
 {
  "id": "teams/14-elite/",
  "name": "Top Select 14 Elite",
- "short_name": "14 Elite",
+ "short_name": "Top Select",
  "description": "Top Select 14 Elite: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

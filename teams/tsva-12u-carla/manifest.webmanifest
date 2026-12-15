@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-12u-carla/",
  "name": "TSVA 12U CARLA",
- "short_name": "TSVA 12U CARLA",
+ "short_name": "Top Select",
  "description": "TSVA 12U CARLA: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

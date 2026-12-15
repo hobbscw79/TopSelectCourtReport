@@ -1,7 +1,7 @@
 {
  "id": "teams/tsva-13u-marcia/",
  "name": "TSVA 13U MARCIA",
- "short_name": "TSVA 13U MARCI",
+ "short_name": "Top Select",
  "description": "TSVA 13U MARCIA: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",

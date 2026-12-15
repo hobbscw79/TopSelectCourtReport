@@ -1,7 +1,7 @@
 {
  "id": "teams/16-top-white/",
  "name": "Top Select 16 Top White",
- "short_name": "16 Top White",
+ "short_name": "Top Select",
  "description": "Top Select 16 Top White: schedule and live tournament results",
  "start_url": "./",
  "scope": "../../",
