@@ -720,5 +720,5 @@ if __name__ == "__main__":
     elif cmd == "due":
         due(load_cfg(a[1] if len(a) > 1 else None))
     elif cmd == "build":
-        cfgp = a[1] if len(a) > 2 else None
-        build(load_cfg(cfgp), a[-1], force_results="--all" in a)
+        pos = [x for x in a[1:] if not x.startswith("--")]
+        build(load_cfg(pos[0] if len(pos) > 1 else None), pos[-1], force_results="--all" in a)

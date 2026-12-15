@@ -50,6 +50,18 @@ def t12(ms):
     return d.strftime("%-I:%M %p").replace("AM", "am").replace("PM", "pm"), d
 
 
+def ratio(score, flip=False):
+    """Points ratio for a set-score string like '25-11, 25-18' (first number = winner's points). flip = loser's view."""
+    a = b = 0
+    for x in (score or "").split(","):
+        p = x.strip().split("-")
+        if len(p) == 2 and p[0].strip().isdigit() and p[1].strip().isdigit():
+            a += int(p[0]); b += int(p[1])
+    if not b or not a:
+        return ""
+    return f"{(b / a if flip else a / b):.3f}"
+
+
 def score_of(r, win):
     if not r or not win:
         return ""
@@ -548,7 +560,8 @@ def render_phone(data, team, uris):
             won = me(m["t1"] if m["win"] == 1 else m["t2"])
             res = f'<span class="pill {"w" if won else "l"}">{"W" if won else "L"}</span>'
             sc = m["score"] if won or not m["score"] else ", ".join("-".join(reversed(x.split("-"))) for x in m["score"].split(", "))
-            sub = esc(sc or ("score not posted yet" if m.get("reported") else ""))
+            rr = ratio(m["score"], flip=not won)
+            sub = esc((sc + (f" · ratio {rr}" if rr else "")) if sc else ("score not posted yet" if m.get("reported") else ""))
         else:
             res = '<span class="pill live">Live</span>' if m["live"] else '<span class="pill up">Up</span>'
             sub = f'Ref: {esc(m["ref"])}' if m["ref"] else ""
@@ -607,9 +620,9 @@ def render_phone(data, team, uris):
                 top = (f'<section class="final"><h3>Gold final</h3>{side(m["t1"], m["win"] == 1)}<p class="vs">vs</p>{side(m["t2"], m["win"] == 2)}'
                        f'<p class="champ">{"Champion: " + esc(cw) if cw else ("Live now" if m["live"] else "Champion: TBD")}</p><small>{esc(meta)}</small></section>')
     if data["done"] and final:
-        pod = "".join(f'<li><span class="rk r{t["rank"]}">{t["rank"]}</span>{lg(t["name"])}<span class="pn">{tn(t["name"])}</span><small>{esc(t["rec"])}</small></li>'
-                      for t in final if (t["rank"] or 9) <= 3)
-        top += f'<section><h3>Final standings</h3><ul class="pod">{pod}</ul></section>'
+        pod = "".join(f'<li{" class=me" if me(t["name"]) else ""}><span class="rk r{t["rank"] if (t["rank"] or 9) <= 3 else "x"}">{t["rank"] or "–"}</span>{lg(t["name"])}<span class="pn">{tn(t["name"])}</span><small>{esc(t["rec"])}</small></li>'
+                      for t in final)
+        top += f'<section><h3>Final standings</h3><p class="podn">{esc(dname)} · {len(final)} teams</p><ul class="pod">{pod}</ul></section>'
     # ---- every round: pools as tables, brackets as match lists (collapsed except the latest round)
     rsecs = []
     names = list(data["rounds"])
@@ -627,7 +640,7 @@ def render_phone(data, team, uris):
             else:
                 tbl = ""
             ms = "".join(
-                (f'<li><span class="t2">{esc(m["time"])}</span><span>{tn(m["t1"] if m["win"] == 1 else m["t2"])} <i>def.</i> {tn(m["t2"] if m["win"] == 1 else m["t1"])}<small>{esc(m["score"])}</small></span></li>'
+                (f'<li><span class="t2">{esc(m["time"])}</span><span>{tn(m["t1"] if m["win"] == 1 else m["t2"])} <i>def.</i> {tn(m["t2"] if m["win"] == 1 else m["t1"])}<small>{esc(m["score"])}{(" · ratio " + ratio(m["score"])) if ratio(m["score"]) else ""}</small></span></li>'
                  if m["win"] else
                  f'<li><span class="t2">{esc(m["time"])}</span><span>{tn(m["t1"])} <i>vs</i> {tn(m["t2"])}<small>{"Live · " if m["live"] else ""}{esc(m["court"])}</small></span></li>')
                 for m in it["matches"])
@@ -665,7 +678,7 @@ main{{max-width:640px;margin:0 auto;padding:0 16px 40px}}section,details{{margin
 .pill{{flex:none;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;color:#0E1A2B}}.w{{background:var(--win)}}.l{{background:var(--loss)}}.live{{background:var(--live)}}.up{{background:var(--line);color:var(--ink)}}</style>
 {blink}{hero}
 <style>.final{{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:16px}}.fs{{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:18px}}.fs.win{{border-color:var(--gold)}}.vs{{margin:6px 0;text-align:center;color:var(--mut);font-size:13px}}.champ{{margin:12px 0 2px;color:var(--gold);font-weight:700;font-size:18px}}
-.pod li{{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}}.pod .pn{{flex:1;font-weight:700}}.rk{{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0E1A2B;flex:none}}.r1{{background:var(--gold)}}.r2{{background:#C9D3DF}}.r3{{background:#E0A06B}}</style>
+.pod li{{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}}.pod .pn{{flex:1;font-weight:700}}.rk{{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0E1A2B;flex:none}}.r1{{background:var(--gold)}}.r2{{background:#C9D3DF}}.r3{{background:#E0A06B}}.rx{{background:var(--line);color:var(--ink)}}.pod li.me{{background:#1E3352;margin:0 -10px;padding:10px;border-radius:10px}}.podn{{margin:-4px 0 6px;color:var(--mut);font-size:14px}}</style>
 {top}
 <style>summary{{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}}.card{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}}.card h4{{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}}.card.gold h4{{color:var(--gold)}}.card.silver h4{{color:#C9D3DF}}.card.bronze h4{{color:#E0A06B}}
 table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}}th{{color:var(--mut);font-size:12px;font-weight:600;text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}}th:nth-child(2){{text-align:left}}td{{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}}td:nth-child(2){{text-align:left}}td:nth-child(5){{color:var(--mut);font-variant-numeric:tabular-nums}}tr.me td{{background:#1E3352}}tr:last-child td{{border-bottom:0}}.tc{{display:flex;gap:8px;align-items:center}}
@@ -723,10 +736,10 @@ def render_bracket(data, team, uris):
             tier = tier_of(it["name"]) or "none"
             if it["pool"]:
                 trs = "".join(f'<tr class="{tcls(t["name"]).strip()}"><td class="rk">{i + 1}</td><td class="nm"><span class="tc">{lg(t["name"])}<span>{esc(t["name"])}</span></span></td>'
-                              f'<td>{t["mw"]}–{t["ml"]}</td><td class="mu">{t["sw"]}–{t["sl"]}</td></tr>' for i, t in enumerate(it["teams"]))
+                              f'<td>{t["mw"]}–{t["ml"]}</td><td class="mu">{t["sw"]}–{t["sl"]}</td><td class="mu">{(f"{t[chr(112)+chr(114)]:.3f}") if t["sw"] + t["sl"] else "–"}</td></tr>' for i, t in enumerate(it["teams"]))
                 sub = "Complete" if it["complete"] else (it["court"] or "")
                 boxes.append(f'<div class="box pool {tier}" data-tier="{tier}" data-r="{ri}"><h3>{esc(it["name"])}<small>{esc(sub)}</small></h3>'
-                             f'<table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th></tr></thead><tbody>{trs}</tbody></table></div>')
+                             f'<table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th><th>Ratio</th></tr></thead><tbody>{trs}</tbody></table></div>')
             else:
                 srs = _subrounds(it["matches"])
                 final = len(it["matches"]) == 1 and (tier == "gold" or ri == len(names) - 1)
@@ -747,7 +760,7 @@ def render_bracket(data, team, uris):
                         ms.append(f'<div class="mt{" live" if m["live"] else ""}" data-s="{si}" data-i="{mi}">'
                                   f'<p class="mh"><span>{esc(m["code"])}</span><span>{esc(st)}</span></p>'
                                   f'{slot(m["t1"], m["win"] == 1, s1)}{slot(m["t2"], m["win"] == 2, s2)}'
-                                  f'<p class="mf">{esc(m["score"] or ("Ref: " + m["ref"] if m["ref"] and not m["win"] else ""))}</p></div>')
+                                  f'<p class="mf">{esc((m["score"] + (" · ratio " + ratio(m["score"]) if ratio(m["score"]) else "")) or ("Ref: " + m["ref"] if m["ref"] and not m["win"] else ""))}</p></div>')
                     scols.append(f'<div class="scol">{"".join(ms)}</div>')
                 champ = ""
                 if final:
@@ -761,11 +774,11 @@ def render_bracket(data, team, uris):
         cols.append(f'<section class="col"><p class="rh">{esc(rname)}{" · Complete" if done else ""}</p><h2>{esc(round_title(items, ri == 0))}</h2><div class="stack">{"".join(boxes)}</div></section>')
     podium = ""
     if data["done"] and data["final"]:
-        pod = "".join(f'<li><span class="pk p{t["rank"]}">{t["rank"]}</span>{lg(t["name"])}<span class="{tcls(t["name"]).strip()}">{esc(t["name"])}</span><small>{esc(t["rec"])}</small></li>'
-                      for t in data["final"] if (t["rank"] or 9) <= 3)
-        podium = f'<section class="col podcol"><p class="rh">Final</p><h2>Podium</h2><ul class="pod">{pod}</ul></section>'
+        pod = "".join(f'<li class="{tcls(t["name"]).strip()}"><span class="pk p{t["rank"] if (t["rank"] or 9) <= 3 else "x"}">{t["rank"] or "–"}</span>{lg(t["name"])}<span class="pn">{esc(t["name"])}</span><small>{esc(t["rec"])}</small></li>'
+                      for t in data["final"])
+        podium = f'<section class="col podcol"><p class="rh">Final · {len(data["final"])} teams</p><h2>Final standings</h2><ul class="pod">{pod}</ul></section>'
     ncol = len(cols) + (1 if podium else 0)
-    tabs = "".join(f'<button type="button">{esc(n)}</button>' for n in names) + ('<button type="button">Podium</button>' if podium else "")
+    tabs = "".join(f'<button type="button">{esc(n)}</button>' for n in names) + ('<button type="button">Standings</button>' if podium else "")
     W = max(1100, 48 + ncol * 400)
     updated = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).strftime("%a %b %-d, %-I:%M %p").replace("AM", "am").replace("PM", "pm")
     return f"""<!DOCTYPE html>
@@ -790,7 +803,7 @@ svg.wires{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .stack{{display:flex;flex-direction:column;justify-content:space-around;gap:14px;flex:1}}
 .box{{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px}}.box h3{{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px;margin-bottom:6px}}.box h3 small{{font:600 12px Inter,sans-serif;color:var(--mut)}}
 .gold h3{{color:var(--gold)}}.silver h3{{color:var(--silver)}}.bronze h3{{color:var(--bronze)}}.box.gold{{border-color:#5a4b1e}}.final{{border:2px solid var(--gold)}}
-table{{width:100%;border-collapse:collapse;font-size:14px}}th{{color:var(--mut);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:4px;text-align:center}}td{{padding:6px 4px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}}
+table{{width:100%;border-collapse:collapse;font-size:14px}}th{{color:var(--mut);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:4px;text-align:center;white-space:nowrap}}td{{padding:6px 4px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}}
 .nm{{text-align:left!important;white-space:normal}}.rk{{color:var(--mut);width:16px}}.mu{{color:var(--mut)}}tr.us td{{background:#1E3352}}tr.us .nm,.us .sn,.cw.us b{{color:var(--gold);font-weight:700}}tr.ts .nm,.ts .sn{{color:var(--gold)}}
 .tc{{display:flex;gap:8px;align-items:center}}.lg{{width:24px;height:24px;border-radius:5px;flex:none;display:inline-block;background:#fff center/contain no-repeat}}.ini{{background:var(--line);color:var(--mut);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}}
 {"".join(f".L{i}{{background-image:url({uris[k]})}}" for i, k in enumerate(keys))}
@@ -800,7 +813,7 @@ table{{width:100%;border-collapse:collapse;font-size:14px}}th{{color:var(--mut);
 .sl{{display:flex;gap:8px;align-items:center;padding:5px 4px;border-radius:6px;font-size:14px}}.sl .sn{{flex:1}}.sl .sc{{font-weight:700;width:14px;text-align:right}}.sl.win{{background:#22385A}}.sl.win .sn{{font-weight:700}}
 .final .tree{{flex-direction:column;align-items:stretch;gap:18px}}.champ{{flex:none;text-align:center;border:2px solid var(--gold);border-radius:12px;padding:10px;background:#1A2C46}}.champ p{{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}}.cw{{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}}.cw .lg{{width:48px;height:48px;border-radius:9px}}.cw b{{font-family:'Space Grotesk',sans-serif;font-size:18px}}
 .pod li{{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}}.pod{{list-style:none;margin:0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}}.pod small{{margin-left:auto;color:var(--mut)}}
-.pk{{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0E1A2B;flex:none}}.p1{{background:var(--gold)}}.p2{{background:var(--silver)}}.p3{{background:var(--bronze)}}
+.pk{{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0E1A2B;flex:none}}.p1{{background:var(--gold)}}.p2{{background:var(--silver)}}.p3{{background:var(--bronze)}}.px{{background:var(--line);color:var(--ink)}}.pod .pn{{flex:1}}.pod li.us{{background:#1E3352;margin:0 -8px;padding:10px 8px;border-radius:8px}}.pod li.us .pn,.pod li.ts .pn{{color:var(--gold);font-weight:700}}
 footer{{padding:0 16px 30px;color:var(--mut);font-size:13px}}
 </style></head><body>
 <div class="bar"><a class="p" href="../">&#8592; Results</a><a class="s" href="../../">Home</a></div>

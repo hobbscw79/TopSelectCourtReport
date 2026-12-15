@@ -348,8 +348,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -358,8 +358,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -368,8 +368,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -394,8 +394,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -404,8 +404,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -414,8 +414,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -440,8 +440,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -450,8 +450,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -460,8 +460,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -740,8 +740,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -750,8 +750,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -760,8 +760,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -786,8 +786,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -796,8 +796,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -806,8 +806,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -832,8 +832,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -842,8 +842,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -852,8 +852,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "12 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1314,8 +1314,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1324,8 +1324,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1334,8 +1334,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1360,8 +1360,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1370,8 +1370,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1380,8 +1380,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1406,8 +1406,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1416,8 +1416,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1426,8 +1426,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "13 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1924,8 +1924,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1934,8 +1934,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1944,8 +1944,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1970,8 +1970,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1980,8 +1980,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -1990,8 +1990,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "14 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -2426,8 +2426,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "16 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -2436,8 +2436,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "16 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -2446,8 +2446,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "16 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -3086,8 +3086,8 @@
      "start": "2026-09-12",
      "end": "2026-09-13",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -3096,8 +3096,8 @@
      "start": "2026-09-26",
      "end": "2026-09-26",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
@@ -3106,8 +3106,8 @@
      "start": "2026-10-10",
      "end": "2026-10-10",
      "division": "10/11 and Under",
-     "result": null,
-     "record": null,
+     "result": "",
+     "record": "",
      "page": true
     },
     {
