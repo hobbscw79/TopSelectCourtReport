@@ -292,7 +292,10 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
 .foot{margin-top:28px;color:var(--mut);font-size:13px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"""
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:960px){main,header>div{max-width:1200px}main{padding:0 32px 48px}header{padding-left:32px;padding-right:32px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.chips{grid-template-columns:repeat(3,minmax(0,1fr))}header h1{font-size:36px}.clogo{width:84px;height:84px}}"""
 
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">'
@@ -396,11 +399,13 @@ def club_hub(cfg, teams):
     n_ev = len({t.get("event") or t["slug"] for tm in teams for t in tm["tournaments"]})
     body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(cfg['site_title'])}</h1></div></div>
 <div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
-<main>
+<main><div class="cols"><div>
 <section id="mine" hidden><h2 id="mineh">My teams</h2><div id="minel"></div></section>
 {INSTALL}
 {wk_sec}
+</div><div>
 <section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
+</div></div>
 <p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
 <script>{{const S={json.dumps(summary)};const myGet=()=>{{let a=[];try{{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}}catch(e){{}}if(!Array.isArray(a))a=[];if(!a.length){{try{{const o=localStorage.getItem('myTeam');if(o)a=[o]}}catch(e){{}}}}return a}};const mySet=a=>{{try{{localStorage.setItem('myTeams',JSON.stringify(a));localStorage.removeItem('myTeam')}}catch(e){{}}}};
@@ -454,8 +459,9 @@ def team_hub(cfg, tm, all_teams):
 <button class="star" id="star" aria-pressed="false">☆ Add to My teams</button></div></header>
 <main>
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
+<div class="cols even"><div>
 <div class="pick"><label for="tsel">Pick a tournament</label><select id="tsel">{team_options(cfg, tm, None, "")}</select></div>
-{fsec}{pastsec}{upsec}
+{fsec}{upsec}</div><div>{pastsec}</div></div>
 <p class="foot">Schedules come from each tournament's registration list; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
 <script>{{const go=s=>s.addEventListener('change',()=>location.href=s.value);go(document.getElementById('tsel'));go(document.getElementById('tm'));
@@ -467,6 +473,7 @@ b.addEventListener('click',()=>{{let a=myGet();a=a.includes(me)?a.filter(x=>x!==
 
 NAV_CSS = (".sn{position:sticky;top:0;z-index:50;background:#0B1524;border-bottom:1px solid #253B5C;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}.sn>div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}"
            ".sn a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:#F2C14E;color:#0E1A2B;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none}.sn label{position:absolute;left:-9999px}"
+           "@media (min-width:960px){.sn{padding-left:32px;padding-right:32px}.sn>div{max-width:1200px}.sn select{max-width:520px}}"
            ".sn select{flex:1;width:auto;min-height:44px;font:16px Inter,system-ui,sans-serif;color:#F3F0E8;background:#16263D;border:1px solid #253B5C;border-radius:10px;padding:0 10px}")
 
 
@@ -517,10 +524,12 @@ def pending_page(cfg, tm, t):
 dl{{margin:0}}.r{{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}}.r:first-child{{border-top:0}}dt{{width:90px;flex:none;color:var(--mut);font-size:14px}}dd{{margin:0;font-weight:600}}
 .lnk{{min-height:44px;display:inline-flex;align-items:center}}ul{{list-style:none;margin:0;padding:0}}li{{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}}li:first-child{{border-top:0}}
 .btn.big{{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:14px;font-size:17px}}.p{{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut)}}.c .btn{{display:inline-flex;align-items:center;min-height:44px}}#cd{{display:inline-block;margin-top:8px}}</style>
-<main>
+<main><div class="cols even"><div>
 <section class="c pendbox"><h2>{head}</h2><p>{msg}</p>{ext}</section>
-<section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
 {"<section class=c><h2>What's posted</h2><ul>" + steps + "</ul></section>" if steps else ""}
+</div><div>
+<section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
+</div></div>
 </main>"""
     return page(cfg, t["name"], "../../../", body, tm=tm)
 

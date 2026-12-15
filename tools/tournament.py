@@ -607,7 +607,7 @@ def render_phone(data, team, uris):
                 f'<section><h3>Our matches</h3><ul class="ml">{"".join(rows) or "<li class=m>No matches yet</li>"}</ul></section>')
     # ---- championship final + podium
     blink = ('<a class="bview" href="bracket/"><span class="bi" aria-hidden="true">&#8596;</span><span><b>Full pool &amp; bracket</b>'
-           '<small>Every pool and bracket, round by round. Swipe to move between rounds.</small></span><span aria-hidden="true">&#8250;</span></a>')
+           '<small>Every pool and bracket, round by round.</small></span><span aria-hidden="true">&#8250;</span></a>')
     top = ""
     for items in data["rounds"].values():
         for b in items:
@@ -659,13 +659,14 @@ def render_phone(data, team, uris):
 :root{{color-scheme:dark;--bg:#0E1A2B;--card:#16263D;--line:#253B5C;--ink:#F3F0E8;--mut:#AEBCCE;--gold:#F2C14E;--live:#FF8A3D;--win:#5FD38D;--loss:#F07A7A}}
 *{{box-sizing:border-box;min-width:0}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}}
 h1,h2,h3,h4{{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}}small{{display:block;color:var(--mut);font-size:13px}}ul{{list-style:none;margin:0;padding:0}}
-main{{max-width:640px;margin:0 auto;padding:0 16px 40px}}section,details{{margin-top:22px}}h3{{font-size:20px;margin-bottom:10px}}
+main{{max-width:640px;margin:0 auto;padding:0 16px 40px}}section,details{{margin-top:22px}}
+@media (min-width:960px){{main{{max-width:1200px;padding:0 32px 48px}}.dcols{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}}.dB>section:first-child,.dB>details:first-child{{margin-top:22px}}}}h3{{font-size:20px;margin-bottom:10px}}
 .lg,.sm,.big{{background:#fff;border-radius:7px;object-fit:contain;flex:none}}.lg{{width:34px;height:34px}}.sm{{width:22px;height:22px;border-radius:5px}}.big{{width:76px;height:76px;border-radius:14px}}
 .lg,.sm,.big{{background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff;display:inline-block}}{"".join(f".L{i}{{background-image:url({uris[k]})}}" for i, k in enumerate(keys))}
 .ini{{background:var(--line);color:var(--mut);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}}.us{{color:var(--gold)}}.ts{{color:var(--gold);font-weight:600}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></head><body>
-<style>header{{background:var(--card);border-bottom:3px solid var(--gold);padding:20px 16px 18px}}header div{{max-width:640px;margin:0 auto}}header p{{margin:0;color:var(--gold);font-size:13px;font-weight:700}}header h1{{font-size:32px;margin:4px 0}}</style>
+<style>header{{background:var(--card);border-bottom:3px solid var(--gold);padding:20px 16px 18px}}header div{{max-width:640px;margin:0 auto}}@media (min-width:960px){{header{{padding-left:32px;padding-right:32px}}header div{{max-width:1200px}}header h1{{font-size:40px}}}}header p{{margin:0;color:var(--gold);font-size:13px;font-weight:700}}header h1{{font-size:32px;margin:4px 0}}</style>
 <header><div><p>{esc(ev.get("long_name") or ev.get("name"))}</p><h1>{esc(dname)}</h1><small>{esc(ev.get("city") or "")} · Updated {esc(updated)}</small></div></header>
 <main>
 <style>.hero{{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}}.hero .k{{margin:0;color:var(--mut);font-size:13px}}.hero h2{{font-size:26px}}.st{{margin:6px 0 0;color:var(--gold);font-weight:700;font-size:18px}}.rec{{margin:2px 0 0;color:var(--mut)}}
@@ -676,7 +677,7 @@ main{{max-width:640px;margin:0 auto;padding:0 16px 40px}}section,details{{margin
 .nadr{{margin-top:10px!important;font-size:14px}}.mapbtn{{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:12px;background:#0E1A2B;color:#F2C14E!important;font-weight:700;text-decoration:none}}
 .bview{{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px 16px;background:var(--card);border:1px solid var(--gold);border-radius:16px;color:var(--ink);text-decoration:none;min-height:44px}}.bview b{{display:block;color:var(--gold);font-size:17px}}.bview span:nth-child(2){{flex:1}}.bi{{font-size:26px;color:var(--gold)}}
 .pill{{flex:none;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;color:#0E1A2B}}.w{{background:var(--win)}}.l{{background:var(--loss)}}.live{{background:var(--live)}}.up{{background:var(--line);color:var(--ink)}}</style>
-{blink}{hero}
+<div class="dcols"><div class="dA">{blink}{hero}</div><div class="dB">
 <style>.final{{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:16px}}.fs{{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:18px}}.fs.win{{border-color:var(--gold)}}.vs{{margin:6px 0;text-align:center;color:var(--mut);font-size:13px}}.champ{{margin:12px 0 2px;color:var(--gold);font-weight:700;font-size:18px}}
 .pod li{{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}}.pod .pn{{flex:1;font-weight:700}}.rk{{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0E1A2B;flex:none}}.r1{{background:var(--gold)}}.r2{{background:#C9D3DF}}.r3{{background:#E0A06B}}.rx{{background:var(--line);color:var(--ink)}}.pod li.me{{background:#1E3352;margin:0 -10px;padding:10px;border-radius:10px}}.podn{{margin:-4px 0 6px;color:var(--mut);font-size:14px}}</style>
 {top}
@@ -684,6 +685,7 @@ main{{max-width:640px;margin:0 auto;padding:0 16px 40px}}section,details{{margin
 table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}}th{{color:var(--mut);font-size:12px;font-weight:600;text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}}th:nth-child(2){{text-align:left}}td{{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}}td:nth-child(2){{text-align:left}}td:nth-child(5){{color:var(--mut);font-variant-numeric:tabular-nums}}tr.me td{{background:#1E3352}}tr:last-child td{{border-bottom:0}}.tc{{display:flex;gap:8px;align-items:center}}
 .rl li{{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}}.rl i{{color:var(--mut);font-style:normal}}.t2{{width:62px;flex:none;color:var(--mut)}}</style>
 {"".join(rsecs)}
+</div></div>
 <p style="margin-top:28px;color:var(--mut);font-size:13px">Results from the tournament's official site (OTTO EVENT), refreshed about every 20 minutes during play. Live point scores aren't published; scores appear when a match ends. Ratio = points won ÷ points lost.</p>
 </main></body></html>"""
 
@@ -798,6 +800,8 @@ h1,h2,h3{{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}}a{{co
 header{{padding:16px 16px 8px}}header p{{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}}header h1{{font-size:26px;margin-top:4px}}header small{{color:var(--mut);font-size:14px}}
 .scroller{{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}}.scroller::-webkit-scrollbar{{display:none}}
 .grid{{position:relative;display:grid;grid-template-columns:repeat({ncol},calc(100vw - 52px));gap:20px;padding:14px 16px 24px;width:max-content}}.col{{scroll-snap-align:start}}
+@media (min-width:1000px){{.grid{{grid-template-columns:repeat({ncol},minmax(290px,1fr));gap:40px;padding:18px 32px 30px;width:auto;min-width:{ncol * 290 + (ncol - 1) * 40 + 64}px}}.scroller{{scroll-snap-type:none;scrollbar-width:auto}}.scroller::-webkit-scrollbar{{display:block;height:10px}}
+.tabs,.hint{{display:none}}header{{padding:22px 32px 6px}}header h1{{font-size:38px}}.bar{{padding:12px 32px}}footer{{padding:0 32px 30px}}}}
 svg.wires{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}}
 .col{{display:flex;flex-direction:column;gap:6px}}.rh{{color:var(--live);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}}.col h2{{font-size:22px;margin-bottom:8px}}
 .stack{{display:flex;flex-direction:column;justify-content:space-around;gap:14px;flex:1}}
