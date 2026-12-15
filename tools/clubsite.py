@@ -144,6 +144,17 @@ def model(cfg):
              "division": x["division"], "status": x["status"], "name": e["name"], "short": e["short"], "start": e["start"], "end": e["end"],
              "venue": e["venue"], "address": e["address"], "city": e["city"], "state": e["state"], "website": e["website"],
              "slug": slugify(f'{e["short"]}-{x["division"]}')}
+        span = (datetime.date.fromisoformat(e["end"]) - datetime.date.fromisoformat(e["start"])).days
+        days = (cfg.get("league_days") or {}).get(e["short"]) or ({d: f"Day {i + 1}" for i, d in enumerate(e.get("days") or [])} if span > 4 else None)
+        if span > 4 and days:
+            # a league meets on separate days: one entry per day, so "live", "next up" and match-day updates follow the real dates
+            for i, (day, lab) in enumerate(sorted(days.items())):
+                tt = dict(t, start=day, end=day, league=lab, league_last=i == len(days) - 1, key=f'{t["key"]}-{day}',
+                          name=f'{e["name"]} · {lab}', slug=slugify(f'{e["short"]}-{x["division"]}-{lab}'))
+                teams.setdefault(x["team"], []).append(tt)
+            continue
+        if span > 4:
+            t["league"] = "League"; t["date_label"] = f'League · {dates(t)} · dates to be announced'
         teams.setdefault(x["team"], []).append(t)
     # coach schedules (PDF) fill in events that aren't on the registration lists yet
     for team, fn in (cfg.get("coach_schedules") or {}).items():
@@ -156,7 +167,7 @@ def model(cfg):
             match = None
             for t in lst:
                 d = abs((datetime.date.fromisoformat(t["start"]) - datetime.date.fromisoformat(c["start"])).days)
-                if d <= 1 or ("national" in c["name"].lower() and ("national" in t["name"].lower() or "wave" in t["short"].lower())):
+                if (d == 0 if t.get("league") else d <= 1) or ("national" in c["name"].lower() and ("national" in t["name"].lower() or "wave" in t["short"].lower())):
                     match = t; break
             if match:
                 match["legacy_slug"] = c["slug"]
@@ -184,6 +195,8 @@ def model(cfg):
 
 def status(cfg, t):
     d = today(cfg).isoformat()
+    if t.get("league") == "League" and t["start"] < d <= t["end"]:
+        return "upcoming"
     return "live" if t["start"] <= d <= t["end"] else ("upcoming" if d < t["start"] else "past")
 
 
@@ -663,11 +676,14 @@ def build(cfg, out, force_results=False):
                     t["page"] = True
                     live_now = live_now or status(cfg, t) == "live"
                     me = tm["name"].lower()
-                    over = data["done"] or d > datetime.date.fromisoformat(t["end"]) + datetime.timedelta(days=1)
-                    rank = next((x["rank"] for x in data["final"] if x["name"].lower() == me), None) if over else None
-                    rec = next((x["rec"] for x in data["final"] if x["name"].lower() == me and x["rank"]), None) if over else None
+                    over = (data["done"] and not t.get("league")) or d > datetime.date.fromisoformat(t["end"]) + datetime.timedelta(days=1)
+                    final_ok = over and (not t.get("league") or t.get("league_last"))
+                    rank = next((x["rank"] for x in data["final"] if x["name"].lower() == me), None) if final_ok else None
+                    rec = next((x["rec"] for x in data["final"] if x["name"].lower() == me and x["rank"]), None) if final_ok else None
+                    day = t["start"] if t.get("league") else None
                     if over and not rec:  # leagues often have no official ranks: count our own matches
-                        ms = [m for its in data["rounds"].values() for it in its for m in it["matches"] if m["win"] and me in (m["t1"].lower(), m["t2"].lower())]
+                        ms = [m for its in data["rounds"].values() for it in its for m in it["matches"] if m["win"] and me in (m["t1"].lower(), m["t2"].lower())
+                              and (not day or datetime.datetime.fromtimestamp(m["dt"] / 1000, datetime.timezone.utc).date().isoformat() == day)]
                         ww = sum(1 for m in ms if (m["t1"] if m["win"] == 1 else m["t2"]).lower() == me)
                         rec = f"{ww}-{len(ms) - ww}" if ms else ""
                     if over:
@@ -682,6 +698,14 @@ def build(cfg, out, force_results=False):
                 continue
             t["page"] = False
             changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, pending_page(cfg, tm, t), tm, t))
+    # pages for tournaments a team is no longer entered in (withdrawn, renamed, split league): forward them to the team page
+    for tm in teams:
+        td = os.path.join(out, "teams", tm["slug"])
+        keep = {t["slug"] for t in tm["tournaments"]} | {"icons"}
+        for sub in (os.listdir(td) if os.path.isdir(td) else []):
+            if os.path.isdir(os.path.join(td, sub)) and sub not in keep:
+                shutil.rmtree(os.path.join(td, sub))
+                changed += write(os.path.join(td, sub, "index.html"), redirect("../"))
     # hubs
     for tm in teams:
         changed += write(os.path.join(out, "teams", tm["slug"], "index.html"), team_hub(cfg, tm, teams).replace("{UPDATED}", stamp))

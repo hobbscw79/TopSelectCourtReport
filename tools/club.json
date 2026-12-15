@@ -24,5 +24,14 @@
  },
  "legacy_root_team": "Top Select 11 Elite",
  "results_overrides": {},
- "site_url": "https://hobbscw79.github.io/TopSelect11Elite/"
+ "site_url": "https://hobbscw79.github.io/TopSelect11Elite/",
+ "league_days": {
+  "27SpringUL": {
+   "2027-01-23": "Week 1",
+   "2027-02-27": "Week 2",
+   "2027-04-03": "Week 3",
+   "2027-05-08": "Championships"
+  }
+ },
+ "league_note": "League dates from the 11 Elite coach schedule; other age groups' league days may differ."
 }
