@@ -203,7 +203,7 @@ def model(cfg):
                     "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
                     "tickets": m.get("tickets") or "", "tickets_host": "" if m.get("tickets") else (m.get("website") or ""),
                     "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
-                    "result": m.get("result"), "record": m.get("record")})
+                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked")})
     out = []
     for name, ts in teams.items():
         ts.sort(key=lambda t: (t["start"], t["name"]))
@@ -385,6 +385,10 @@ def card(cfg, t, href, big=False):
     res = ""
     if st == "past" and t.get("result"):
         res = f'<p class="res"><span class="b {"gold" if t["result"].lower().startswith("champion") else "done"}">{esc(t["result"])}</span> {esc(t.get("record", ""))}</p>'
+    elif st == "past" and t.get("record"):
+        res = f'<p class="res">Record {esc(t["record"])}</p>'
+    elif st == "live" and t.get("record"):
+        res = f'<p class="res">So far: {esc(t["record"])}{(" · checked " + esc(t["checked"])) if t.get("checked") else ""}</p>'
     label = ("Live results" if st == "live" else "Results & bracket") if t.get("page") else "Details"
     link = f'<a class="btn main" href="{esc(href)}">{label}</a>'
     where = place(t)
@@ -560,6 +564,8 @@ def pending_page(cfg, tm, t):
         rows.append(("Address", t["address"]))
     if t.get("status") == "pending":
         rows.append(("Entry", "Pending acceptance"))
+    if t.get("ext_url") and (t.get("result") or t.get("record")):
+        rows.append(("Finish" if st == "past" else "So far", " · ".join(x for x in (t.get("result") if st == "past" else "", t.get("record")) if x)))
     info = "".join(f'<div class="r"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
     note = f'<p class="note">{esc(t["loc_note"])}</p>' if t.get("loc_note") else ""
     btns = (f'<a class="btn" href="{esc(maps(t))}">Directions</a>' if where and "TBD" not in where else "") + (f'<a class="lnk" href="{esc(t["website"])}">Event website</a>' if t.get("website") else "")
