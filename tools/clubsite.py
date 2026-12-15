@@ -180,6 +180,18 @@ def model(cfg):
                         "venue": c.get("venue") or "", "address": c.get("address") or "", "city": c.get("city") or "", "state": c.get("state") or "",
                         "website": "", "slug": c["slug"], "legacy_slug": c["slug"], "date_label": c.get("date_label"), "loc_note": c.get("loc_note"),
                         "result": c.get("result"), "record": c.get("record")})
+    mp = os.path.join(cfg["_dir"], "manual_events.json")
+    for m in (json.load(open(mp)).get("events", []) if os.path.exists(mp) else []):
+        lst = teams.setdefault(m["team"], [])
+        if any(t["start"] == m["start"] and t.get("event") for t in lst):
+            continue  # on an OTTO entry list that weekend: that wins
+        lst[:] = [t for t in lst if not (t.get("status") == "coach" and t["start"] == m["start"])]
+        lst.append({"key": "manual-" + slugify(f'{m["name"]}-{m["start"]}'), "event": None, "api_id": None, "division_id": None,
+                    "division": m.get("division") or "", "status": "manual", "name": m["name"], "short": m.get("short") or m["name"],
+                    "start": m["start"], "end": m.get("end") or m["start"], "venue": m.get("venue") or "", "address": m.get("address") or "",
+                    "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
+                    "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
+                    "result": m.get("result"), "record": m.get("record")})
     out = []
     for name, ts in teams.items():
         ts.sort(key=lambda t: (t["start"], t["name"]))
@@ -335,6 +347,8 @@ def card(cfg, t, href, big=False):
     link = f'<a class="btn main" href="{esc(href)}">{label}</a>'
     where = place(t)
     mp = f'<a href="{esc(maps(t))}">Map</a>' if where and "TBD" not in where else ""
+    if t.get("ext_url"):
+        mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
     return (f'<article id="{esc(t["slug"])}" class="t tap{" big" if big else ""}"><div class="top"><h3>{esc(t["name"])}</h3>{badge}</div>'
             f'<p class="when">{esc(" · ".join(x for x in (dates(t), t.get("division")) if x))}</p>'
             f'<p class="where">{esc(where)}{("<br>" + esc(t["address"])) if t.get("address") else ""}</p>'
@@ -486,19 +500,25 @@ def pending_page(cfg, tm, t):
     badge = "" if t.get("date_label") else (f'<span class="b up" id="cd" hidden></span><script>{{const s=new Date("{t["start"]}T00:00"),e=new Date("{t["end"]}T23:59"),n=new Date(),'
                                             f'd=Math.ceil((s-new Date(n.toDateString()))/864e5),b=document.getElementById("cd");'
                                             f'b.textContent=n>e?"Finished":n>=s?"Today":d===1?"Tomorrow":"In "+d+" days";b.hidden=false}}</script>')
-    if st == "past":
+    ext = ""
+    if t.get("ext_url"):
+        head = f'Schedule & results on {t["ext_name"]}'
+        msg = (f'This tournament runs on {t["ext_name"]}, a different tournament system. Pools, courts, match times and live results are on its site; '
+               f'tap the button below. This page always links to it.')
+        ext = f'<a class="btn big" href="{esc(t["ext_url"])}">{"Results" if st == "past" else "Schedule & results"} on {esc(t["ext_name"])} &#8599;</a>'
+    elif st == "past":
         head, msg = "No results here", "This tournament's results weren't available from the tournament site."
     else:
         head, msg = "Schedule pending", ("Pools, courts and match times haven't been posted yet. They usually come out a few days before the tournament, "
                                          "and this page switches to live results as soon as they do, with our first match time and court at the top.")
-    steps = "".join(f'<li><span>{a}</span><span class="p">Pending</span></li>' for a in ("Schedule", "Pools & courts", "Match times", "Results")) if st != "past" else ""
+    steps = "".join(f'<li><span>{a}</span><span class="p">Pending</span></li>' for a in ("Schedule", "Pools & courts", "Match times", "Results")) if st != "past" and not ext else ""
     body = f"""<header><div><p>{esc(tm['name'])}</p><h1>{esc(t['name'])}</h1><small style="color:var(--mut)">{esc(dates(t))}</small><br>{badge}</div></header>
 <style>.pendbox{{border:2px dashed var(--gold)!important}}.pendbox p{{margin:0;color:var(--mut)}}.c{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}}
 dl{{margin:0}}.r{{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}}.r:first-child{{border-top:0}}dt{{width:90px;flex:none;color:var(--mut);font-size:14px}}dd{{margin:0;font-weight:600}}
 .lnk{{min-height:44px;display:inline-flex;align-items:center}}ul{{list-style:none;margin:0;padding:0}}li{{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}}li:first-child{{border-top:0}}
-.p{{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut)}}.c .btn{{display:inline-flex;align-items:center;min-height:44px}}#cd{{display:inline-block;margin-top:8px}}</style>
+.btn.big{{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:14px;font-size:17px}}.p{{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut)}}.c .btn{{display:inline-flex;align-items:center;min-height:44px}}#cd{{display:inline-block;margin-top:8px}}</style>
 <main>
-<section class="c pendbox"><h2>{head}</h2><p>{msg}</p></section>
+<section class="c pendbox"><h2>{head}</h2><p>{msg}</p>{ext}</section>
 <section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
 {"<section class=c><h2>What's posted</h2><ul>" + steps + "</ul></section>" if steps else ""}
 </main>"""
