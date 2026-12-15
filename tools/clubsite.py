@@ -57,6 +57,17 @@ def is_club(cfg, team, club):
 
 
 # ------------------------------------------------------------------ scan registrations
+def ticket_url(inf):
+    """Spectator tickets, built the way the tournament site builds its own Tickets button."""
+    if not inf or not inf.get("tickets_published"):
+        return ""
+    if inf.get("allow_point_of_sales") and inf.get("point_of_sales_id"):
+        return f'https://tickets.ottoevent.ai/sell/point-of-sales/{inf["point_of_sales_id"]}/purchase-tickets'
+    if inf.get("tickets_code"):
+        return f'https://tickets.ottoevent.ai/#/events/{inf["tickets_code"]}'
+    return ""
+
+
 def scan(cfg):
     events = get("/events", timeout=60)
     lo, hi = cfg["season_start"], cfg["season_end"]
@@ -101,7 +112,7 @@ def scan(cfg):
                            "start": iso(e.get("date_start")), "end": iso(e.get("date_end")),
                            "city": e.get("city") or "", "state": e.get("state") or "", "address": e.get("address") or "",
                            "venue": (locs[0].get("location_name") if locs else "") or "", "website": e.get("website") or "",
-                           "published": bool(e.get("schedule_published"))}
+                           "published": bool(e.get("schedule_published")), "tickets": ticket_url(inf)}
     entries = []
     for f in found:
         e = ev_meta[f["eid"]]; inf = infos.get(f["eid"]) or {}
@@ -143,7 +154,7 @@ def model(cfg):
         t = {"key": f'{e["key"]}-{x["division_id"]}', "event": e["key"], "api_id": e.get("api_id"), "division_id": str(x["division_id"]),
              "division": x["division"], "status": x["status"], "name": e["name"], "short": e["short"], "start": e["start"], "end": e["end"],
              "venue": e["venue"], "address": e["address"], "city": e["city"], "state": e["state"], "website": e["website"],
-             "slug": slugify(f'{e["short"]}-{x["division"]}')}
+             "tickets": e.get("tickets") or "", "slug": slugify(f'{e["short"]}-{x["division"]}')}
         span = (datetime.date.fromisoformat(e["end"]) - datetime.date.fromisoformat(e["start"])).days
         days = (cfg.get("league_days") or {}).get(e["short"]) or ({d: f"Day {i + 1}" for i, d in enumerate(e.get("days") or [])} if span > 4 else None)
         if span > 4 and days:
@@ -190,6 +201,7 @@ def model(cfg):
                     "division": m.get("division") or "", "status": "manual", "name": m["name"], "short": m.get("short") or m["name"],
                     "start": m["start"], "end": m.get("end") or m["start"], "venue": m.get("venue") or "", "address": m.get("address") or "",
                     "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
+                    "tickets": m.get("tickets") or "", "tickets_host": "" if m.get("tickets") else (m.get("website") or ""),
                     "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
                     "result": m.get("result"), "record": m.get("record")})
     out = []
@@ -352,6 +364,10 @@ def card(cfg, t, href, big=False):
     mp = f'<a href="{esc(maps(t))}">Map</a>' if where and "TBD" not in where else ""
     if t.get("ext_url"):
         mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
+    if st != "past" and t.get("tickets"):
+        mp += f'<a href="{esc(t["tickets"])}">🎟 Tickets</a>'
+    elif st != "past" and t.get("tickets_host"):
+        mp += f'<a href="{esc(t["tickets_host"])}">🎟 Tickets &amp; info</a>'
     return (f'<article id="{esc(t["slug"])}" class="t tap{" big" if big else ""}"><div class="top"><h3>{esc(t["name"])}</h3>{badge}</div>'
             f'<p class="when">{esc(" · ".join(x for x in (dates(t), t.get("division")) if x))}</p>'
             f'<p class="where">{esc(where)}{("<br>" + esc(t["address"])) if t.get("address") else ""}</p>'
@@ -490,6 +506,12 @@ def inject_nav(cfg, html_page, tm, t):
     html_page = html_page.replace("</head>", f'{app_head(cfg, "../../../", tm)}<meta property="og:title" content="{esc(ttl)}"></head>', 1)
     sel = f'<label for="tsel">Tournament</label><select id="tsel">{team_options(cfg, tm, t["slug"], "../")}</select>'
     js = "<script>{const s=document.getElementById('tsel');if(s)s.addEventListener('change',()=>{location.href=s.value})}</script>"
+    if status(cfg, t) != "past" and (t.get("tickets") or t.get("tickets_host")):
+        url = t.get("tickets") or t["tickets_host"]
+        lab = "Buy spectator tickets" if t.get("tickets") else "Spectator tickets &amp; event info"
+        js += (f'<div class="tix"><style>.tix{{background:#16263D;border-bottom:1px solid #253B5C;padding:8px 16px}}.tix a{{display:flex;justify-content:center;align-items:center;gap:8px;'
+               f'max-width:640px;margin:0 auto;min-height:44px;border-radius:10px;border:1px solid #F2C14E;color:#F2C14E;font:700 15px Inter,system-ui,sans-serif;text-decoration:none}}'
+               f'@media (min-width:960px){{.tix a{{max-width:1200px}}}}</style><a href="{esc(url)}">🎟 {lab} &#8599;</a></div>')
     return html_page.replace("<body>", "<body>" + nav(cfg, "../", tm["short"], sel).replace("<!--/season-nav-->", js + "<!--/season-nav-->"), 1)
 
 

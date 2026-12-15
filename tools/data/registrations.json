@@ -1960,6 +1960,7 @@
    "short": "MCVC2027",
    "start": "2027-01-29",
    "state": "LA",
+   "tickets": "",
    "venue": "New Orleans Ernest N. Morial Convention Center",
    "website": "http://musiccityvb.com"
   },
@@ -1975,6 +1976,7 @@
    "short": "2027CFClassico",
    "start": "2027-01-30",
    "state": "FL",
+   "tickets": "",
    "venue": "The Villages Charter School",
    "website": "https://www.topselectvolleyball.com/events"
   },
@@ -1990,6 +1992,7 @@
    "short": "27SpringUL",
    "start": "2027-01-23",
    "state": "FL",
+   "tickets": "",
    "venue": "Top Select Volleyball Academy",
    "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
   },
@@ -2005,6 +2008,7 @@
    "short": "Week 2 UL",
    "start": "2026-09-26",
    "state": "FL",
+   "tickets": "",
    "venue": "Top Select - Quantum - Cape Coast",
    "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
   },
@@ -2020,6 +2024,7 @@
    "short": "FallULChamp",
    "start": "2026-10-24",
    "state": "FL",
+   "tickets": "",
    "venue": "The Villages Charter School",
    "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
   },
@@ -2035,6 +2040,7 @@
    "short": "Week3UL",
    "start": "2026-10-10",
    "state": "FL",
+   "tickets": "",
    "venue": "Top Select - Quantum - Cape Coast",
    "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
   },
@@ -2050,6 +2056,7 @@
    "short": "Wave 1",
    "start": "2027-06-13",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center North/South Hall",
    "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
   },
@@ -2065,6 +2072,7 @@
    "short": "Wave 2",
    "start": "2027-06-17",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center North/South Hall",
    "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
   },
@@ -2080,6 +2088,7 @@
    "short": "Wave 3",
    "start": "2027-06-21",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center North/South Hall",
    "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
   },
@@ -2095,6 +2104,7 @@
    "short": "Wave 4",
    "start": "2027-06-25",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center North/South Hall",
    "website": "https://aausports.org/volleyball/2027-girls-aau-nationals/"
   },
@@ -2110,6 +2120,7 @@
    "short": "27RRR1",
    "start": "2027-03-05",
    "state": "NV",
+   "tickets": "",
    "venue": "Las Vegas Convention Center",
    "website": "https://www.scvavolleyball.org/"
   },
@@ -2125,6 +2136,7 @@
    "short": "27RRR3",
    "start": "2027-04-23",
    "state": "NV",
+   "tickets": "",
    "venue": "Mandalay Bay Convention Center",
    "website": "https://www.scvavolleyball.org/"
   },
@@ -2140,6 +2152,7 @@
    "short": "27 Gold Series",
    "start": "2027-01-09",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center - West Hall A1",
    "website": "http://www.floridavolleyball.org"
   },
@@ -2155,6 +2168,7 @@
    "short": "27FFJNQ",
    "start": "2027-01-23",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center - North Hall A",
    "website": "http://www.floridavolleyball.org/"
   },
@@ -2170,6 +2184,7 @@
    "short": "27AFVC",
    "start": "2027-03-26",
    "state": "FL",
+   "tickets": "",
    "venue": "Orange County Convention Center - West Hall",
    "website": "http://www.floridavolleyball.org"
   },
@@ -2185,6 +2200,7 @@
    "short": "26FHC",
    "start": "2026-12-12",
    "state": "FL",
+   "tickets": "",
    "venue": "Daytona Beach Ocean Center",
    "website": "https://jvctournaments.com/floridaholidaychallenge/"
   },
@@ -2200,6 +2216,7 @@
    "short": "27JVASF",
    "start": "2027-05-29",
    "state": "OH",
+   "tickets": "",
    "venue": "Greater Columbus Convention Center",
    "website": "https://jvavolleyball.org/tournaments/jva-hosted-events/jva-summerfest/"
   },
@@ -2215,6 +2232,7 @@
    "short": "27FWF",
    "start": "2027-01-09",
    "state": "FL",
+   "tickets": "",
    "venue": "Daytona Beach Ocean Center",
    "website": "https://jvctournaments.com/floridavolleyballfestival/"
   },
@@ -2230,6 +2248,7 @@
    "short": "27FIS",
    "start": "2027-01-16",
    "state": "FL",
+   "tickets": "",
    "venue": "World Equestrian Center",
    "website": "https://jvctournaments.com/FirstInShow"
   },
@@ -2245,6 +2264,7 @@
    "short": "27SS",
    "start": "2027-02-13",
    "state": "GA",
+   "tickets": "",
    "venue": "Savannah Convention Center",
    "website": "http://jvctournaments.com/SavannahShowdown"
   },
@@ -2260,6 +2280,7 @@
    "short": "27BNQ1",
    "start": "2027-02-19",
    "state": "MA",
+   "tickets": "",
    "venue": "Thomas M. Menino Convention and Exhibition Center",
    "website": "https://jvctournaments.com/Boston_National_Q"
   },
@@ -2275,6 +2296,7 @@
    "short": "27BNQ2",
    "start": "2027-02-26",
    "state": "MA",
+   "tickets": "",
    "venue": "Thomas M. Menino Convention and Exhibition Center",
    "website": "https://jvctournaments.com/Boston_National_Q"
   },
@@ -2290,6 +2312,7 @@
    "short": "Week126FallUL",
    "start": "2026-09-12",
    "state": "FL",
+   "tickets": "",
    "venue": "Top Select Volleyball Academy",
    "website": "https://ggeventsflorida.wixsite.com/gg-events-florida/united-league"
   },
@@ -2305,6 +2328,7 @@
    "short": "27MFPQ",
    "start": "2027-02-26",
    "state": "FL",
+   "tickets": "",
    "venue": "Tampa Convention Center",
    "website": "http://jvctournaments.com/MoltenFloridaPre-Qualifier"
   },
@@ -2320,6 +2344,7 @@
    "short": "27MM2",
    "start": "2027-03-20",
    "state": "FL",
+   "tickets": "",
    "venue": "Florida State Fairgrounds",
    "website": "http://jvctournaments.com/MarchMayhem"
   },
@@ -2335,6 +2360,7 @@
    "short": "27WC",
    "start": "2027-04-10",
    "state": "FL",
+   "tickets": "",
    "venue": "World Equestrian Center",
    "website": "https://jvctournaments.com/winnerscircle"
   },
@@ -2350,9 +2376,10 @@
    "short": "27FCP",
    "start": "2027-05-29",
    "state": "FL",
+   "tickets": "",
    "venue": "Daytona Beach Ocean Center",
    "website": "http://jvctournaments.com/FCPower_Champs"
   }
  },
- "scanned": "2026-12-15T01:09Z"
+ "scanned": "2026-12-15T02:28Z"
 }
