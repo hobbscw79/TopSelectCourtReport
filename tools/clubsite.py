@@ -311,6 +311,19 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .chips{grid-template-columns:repeat(3,minmax(0,1fr))}header h1{font-size:36px}.clogo{width:84px;height:84px}}"""
 
 
+def analytics(cfg):
+    """Visitor counts (GoatCounter: no cookies, no personal data) plus taps on tickets, directions, AES, bracket, My teams; app opens vs browser."""
+    code = (cfg.get("goatcounter_code") or "").strip()
+    if not code:
+        return ""
+    return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+            "<script>(function(){function ev(n,t){var g=window.goatcounter;if(g&&g.count){g.count({path:'event/'+n,title:t||document.title,event:true})}}"
+            "addEventListener('load',function(){if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)setTimeout(function(){ev('app-open')},1500)});"
+            "document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',c=a.className||'',id=a.id||'';"
+            "if(/tixb/.test(c)||a.closest('.tix'))ev('tickets');else if(/google\\.com\\/maps/.test(h))ev('directions');else if(/advancedeventsystems/.test(h))ev('aes-link');"
+            "else if(/bview/.test(c))ev('bracket-open');else if(id==='star')ev('my-teams-tap');else if(id==='instbtn')ev('install-tap');else if(/mine-card/.test(c))ev('my-team-card')},true)})();</script>")
+
+
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">'
 
 
@@ -348,7 +361,7 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n</body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n<!--stats-->{analytics(cfg)}<!--/stats--></body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -502,6 +515,9 @@ def nav(cfg, home_href, home_label, extra=""):
 
 def inject_nav(cfg, html_page, tm, t):
     html_page = re.sub(r"<!--season-nav-->.*?<!--/season-nav-->", "", html_page, flags=re.S)
+    html_page = re.sub(r"<!--stats-->.*?<!--/stats-->", "", html_page, flags=re.S)
+    if "</body>" in html_page and analytics(cfg):
+        html_page = html_page.replace("</body>", f"<!--stats-->{analytics(cfg)}<!--/stats--></body>", 1)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
     html_page = re.sub(r"<title>.*?</title>", f"<title>{esc(ttl)}</title>", html_page, count=1, flags=re.S)
@@ -748,7 +764,7 @@ def build(cfg, out, force_results=False):
                         t["result"] = t.get("result") or result_text(rank); t["record"] = t.get("record") or rec or ""
                         results[f'{t["key"]}|{tm["name"]}'] = {"done": True, "page": True, "result": t["result"], "record": t["record"]}
                     changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, T.render_phone(data, tm["name"], uris), tm, t))
-                    changed += write(os.path.join(folder, "bracket", "index.html"), T.render_bracket(data, tm["name"], uris))
+                    changed += write(os.path.join(folder, "bracket", "index.html"), T.render_bracket(data, tm["name"], uris).replace("</body>", analytics(cfg) + "</body>", 1))
                     continue
             if t.get("page") and os.path.exists(os.path.join(folder, "index.html")):
                 p = os.path.join(folder, "index.html")  # keep the finished results page, refresh its menu
