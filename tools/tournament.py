@@ -729,58 +729,80 @@ def render_bracket(data, team, uris):
     me = lambda n: bool(team) and (n or "").lower() == team.lower()
     def tcls(n):
         return " us" if me(n) else (" ts" if focus(n) else "")
-    cols = []
     names = list(data["rounds"])
-    for ri, rname in enumerate(names):
-        items = sorted(data["rounds"][rname], key=lambda i: (TIER_ORDER.get(tier_of(i["name"]), 1), i["name"]))
-        boxes = []
-        for it in items:
-            tier = tier_of(it["name"]) or "none"
-            if it["pool"]:
-                trs = "".join(f'<tr class="{tcls(t["name"]).strip()}"><td class="rk">{i + 1}</td><td class="nm"><span class="tc">{lg(t["name"])}<span>{esc(t["name"])}</span></span></td>'
-                              f'<td>{t["mw"]}–{t["ml"]}</td><td class="mu">{t["sw"]}–{t["sl"]}</td><td class="mu">{(f"{t[chr(112)+chr(114)]:.3f}") if t["sw"] + t["sl"] else "–"}</td></tr>' for i, t in enumerate(it["teams"]))
-                sub = "Complete" if it["complete"] else (it["court"] or "")
-                boxes.append(f'<div class="box pool {tier}" data-tier="{tier}" data-r="{ri}"><h3>{esc(it["name"])}<small>{esc(sub)}</small></h3>'
-                             f'<table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th><th>Ratio</th></tr></thead><tbody>{trs}</tbody></table></div>')
-            else:
-                srs = _subrounds(it["matches"])
-                final = len(it["matches"]) == 1 and (tier == "gold" or ri == len(names) - 1)
-                scols = []
-                for si, sr in enumerate(srs):
-                    ms = []
-                    for mi, m in enumerate(sr):
-                        def slot(n, won, sc):
-                            return (f'<div class="sl{" win" if won else ""}{tcls(n)}">{lg(n) if n else ""}<span class="sn">{esc(n or "TBD")}</span>'
-                                    f'<span class="sc">{esc(sc)}</span></div>')
-                        sets = [x.split("-") for x in (m["score"] or "").split(", ") if "-" in x]
-                        wsets = len(sets); lsets = 0
-                        if sets:
-                            wsets = sum(1 for a, b in sets if int(a) > int(b)); lsets = len(sets) - wsets
-                        s1 = (str(wsets) if m["win"] == 1 else str(lsets)) if m["win"] and sets else ""
-                        s2 = (str(wsets) if m["win"] == 2 else str(lsets)) if m["win"] and sets else ""
-                        st = "Final" if m["win"] else ("Live" if m["live"] else f'{m["time"]} · {m["court"]}')
-                        ms.append(f'<div class="mt{" live" if m["live"] else ""}" data-s="{si}" data-i="{mi}">'
-                                  f'<p class="mh"><span>{esc(m["code"])}</span><span>{esc(st)}</span></p>'
-                                  f'{slot(m["t1"], m["win"] == 1, s1)}{slot(m["t2"], m["win"] == 2, s2)}'
-                                  f'<p class="mf">{esc((m["score"] + (" · ratio " + ratio(m["score"]) if ratio(m["score"]) else "")) or ("Ref: " + m["ref"] if m["ref"] and not m["win"] else ""))}</p></div>')
-                    scols.append(f'<div class="scol">{"".join(ms)}</div>')
-                champ = ""
-                if final:
-                    m = it["matches"][0]
-                    cw = (m["t1"] if m["win"] == 1 else m["t2"]) if m["win"] else ""
-                    champ = (f'<div class="champ"><p>🏆 {esc(dname)} Champion</p>'
-                             f'<div class="cw{tcls(cw)}">{lg(cw) if cw else ""}<b>{esc(cw or "TBD")}</b></div></div>')
-                boxes.append(f'<div class="box br {tier}{" final" if final else ""}" data-tier="{tier}" data-r="{ri}"><h3>{esc(it["name"])}<small>{"Complete" if it["complete"] else "Bracket"}</small></h3>'
-                             f'<div class="tree">{"".join(scols)}{champ}</div></div>')
-        done = all(i["complete"] for i in items)
-        cols.append(f'<section class="col"><p class="rh">{esc(rname)}{" · Complete" if done else ""}</p><h2>{esc(round_title(items, ri == 0))}</h2><div class="stack">{"".join(boxes)}</div></section>')
+
+    def box(it, ri):
+        tier = tier_of(it["name"]) or "none"
+        if it["pool"]:
+            trs = "".join(f'<tr class="{tcls(t["name"]).strip()}"><td class="rk">{i + 1}</td><td class="nm"><span class="tc">{lg(t["name"])}<span>{esc(t["name"])}</span></span></td>'
+                          f'<td>{t["mw"]}–{t["ml"]}</td><td class="mu">{t["sw"]}–{t["sl"]}</td><td class="mu">{(f"{t[chr(112)+chr(114)]:.3f}") if t["sw"] + t["sl"] else "–"}</td></tr>' for i, t in enumerate(it["teams"]))
+            sub = "Complete" if it["complete"] else (it["court"] or "")
+            return (f'<div class="box pool {tier}" data-tier="{tier}" data-r="{ri}"><h3>{esc(it["name"])}<small>{esc(sub)}</small></h3>'
+                    f'<table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th><th>Ratio</th></tr></thead><tbody>{trs}</tbody></table></div>')
+        srs = _subrounds(it["matches"])
+        final = len(it["matches"]) == 1 and (tier == "gold" or ri == len(names) - 1)
+        scols = []
+        for si, sr in enumerate(srs):
+            ms = []
+            for mi, m in enumerate(sr):
+                def slot(n, won, sc):
+                    return (f'<div class="sl{" win" if won else ""}{tcls(n)}">{lg(n) if n else ""}<span class="sn">{esc(n or "TBD")}</span>'
+                            f'<span class="sc">{esc(sc)}</span></div>')
+                sets = [x.split("-") for x in (m["score"] or "").split(", ") if "-" in x]
+                wsets = len(sets); lsets = 0
+                if sets:
+                    wsets = sum(1 for a, b in sets if int(a) > int(b)); lsets = len(sets) - wsets
+                s1 = (str(wsets) if m["win"] == 1 else str(lsets)) if m["win"] and sets else ""
+                s2 = (str(wsets) if m["win"] == 2 else str(lsets)) if m["win"] and sets else ""
+                st = "Final" if m["win"] else ("Live" if m["live"] else f'{m["time"]} · {m["court"]}')
+                ms.append(f'<div class="mt{" live" if m["live"] else ""}" data-s="{si}" data-i="{mi}">'
+                          f'<p class="mh"><span>{esc(m["code"])}</span><span>{esc(st)}</span></p>'
+                          f'{slot(m["t1"], m["win"] == 1, s1)}{slot(m["t2"], m["win"] == 2, s2)}'
+                          f'<p class="mf">{esc((m["score"] + (" · ratio " + ratio(m["score"]) if ratio(m["score"]) else "")) or ("Ref: " + m["ref"] if m["ref"] and not m["win"] else ""))}</p></div>')
+            scols.append(f'<div class="scol">{"".join(ms)}</div>')
+        champ = ""
+        if final:
+            m = it["matches"][0]
+            cw = (m["t1"] if m["win"] == 1 else m["t2"]) if m["win"] else ""
+            champ = (f'<div class="champ"><p>🏆 {esc(dname)} Champion</p>'
+                     f'<div class="cw{tcls(cw)}">{lg(cw) if cw else ""}<b>{esc(cw or "TBD")}</b></div></div>')
+        return (f'<div class="box br {tier}{" final" if final else ""}" data-tier="{tier}" data-r="{ri}"><h3>{esc(it["name"])}<small>{"Complete" if it["complete"] else "Bracket"}</small></h3>'
+                f'<div class="tree">{"".join(scols)}{champ}</div></div>')
+
+    def stage_label(rname, items):
+        kinds = {("Pools" if i["pool"] else ("Final" if len(i["matches"]) == 1 else "Bracket")) for i in items}
+        return f'{rname} · {" & ".join(sorted(kinds))}'
+
+    # one page per flight: pool play first, then Gold, Silver, Bronze (each flows round by round), then standings
+    pages = []
+    untiered = [(ri, r, [i for i in data["rounds"][r] if not tier_of(i["name"])]) for ri, r in enumerate(names)]
+    untiered = [x for x in untiered if x[2]]
+    if untiered:
+        first_title = round_title(untiered[0][2], True)
+        stages = [(stage_label(r, its) if len(untiered) > 1 else r, [box(i, ri) for i in sorted(its, key=lambda i: i["name"])]) for ri, r, its in untiered]
+        done = all(i["complete"] for _, _, its in untiered for i in its)
+        pages.append(("Pool play" if first_title == "Pool play" else first_title, "none", first_title, done, stages))
+    for tier in ("gold", "silver", "bronze", "flight"):
+        st = [(ri, r, [i for i in data["rounds"][r] if tier_of(i["name"]) == tier]) for ri, r in enumerate(names)]
+        st = [x for x in st if x[2]]
+        if not st:
+            continue
+        stages = [(stage_label(r, its), [box(i, ri) for i in sorted(its, key=lambda i: i["name"])]) for ri, r, its in st]
+        done = all(i["complete"] for _, _, its in st for i in its)
+        lab = tier.capitalize() if tier != "flight" else "Flights"
+        pages.append((lab, tier, lab, done, stages))
+    cols = []
+    for lab, tier, title, done, stages in pages:
+        sh = "".join(f'<div class="stage"><p class="sh">{esc(sl)}</p><div class="stack">{"".join(bx)}</div></div>' for sl, bx in stages)
+        cols.append(f'<section class="col page t-{tier}" data-tier="{tier}"><p class="rh">{esc(title)}{" · Complete" if done else ""}</p>'
+                    f'<h2>{esc(title)}{"" if tier == "none" else " flight"}</h2><div class="flow">{sh}</div></section>')
     podium = ""
     if data["done"] and data["final"]:
         pod = "".join(f'<li class="{tcls(t["name"]).strip()}"><span class="pk p{t["rank"] if (t["rank"] or 9) <= 3 else "x"}">{t["rank"] or "–"}</span>{lg(t["name"])}<span class="pn">{esc(t["name"])}</span><small>{esc(t["rec"])}</small></li>'
                       for t in data["final"])
-        podium = f'<section class="col podcol"><p class="rh">Final · {len(data["final"])} teams</p><h2>Final standings</h2><ul class="pod">{pod}</ul></section>'
+        podium = f'<section class="col page podcol"><p class="rh">Final · {len(data["final"])} teams</p><h2>Final standings</h2><ul class="pod">{pod}</ul></section>'
     ncol = len(cols) + (1 if podium else 0)
-    tabs = "".join(f'<button type="button">{esc(n)}</button>' for n in names) + ('<button type="button">Standings</button>' if podium else "")
+    tabs = "".join(f'<button type="button" class="tb-{p[1]}">{esc(p[0])}</button>' for p in pages) + ('<button type="button">Standings</button>' if podium else "")
     W = max(1100, 48 + ncol * 400)
     updated = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).strftime("%a %b %-d, %-I:%M %p").replace("AM", "am").replace("PM", "pm")
     return f"""<!DOCTYPE html>
@@ -800,8 +822,13 @@ h1,h2,h3{{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}}a{{co
 header{{padding:16px 16px 8px}}header p{{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}}header h1{{font-size:26px;margin-top:4px}}header small{{color:var(--mut);font-size:14px}}
 .scroller{{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}}.scroller::-webkit-scrollbar{{display:none}}
 .grid{{position:relative;display:grid;grid-template-columns:repeat({ncol},calc(100vw - 52px));gap:20px;padding:14px 16px 24px;width:max-content}}.col{{scroll-snap-align:start}}
-@media (min-width:1000px){{.grid{{grid-template-columns:repeat({ncol},minmax(290px,1fr));gap:40px;padding:18px 32px 30px;width:auto;min-width:{ncol * 290 + (ncol - 1) * 40 + 64}px}}.scroller{{scroll-snap-type:none;scrollbar-width:auto}}.scroller::-webkit-scrollbar{{display:block;height:10px}}
-.tabs,.hint{{display:none}}header{{padding:22px 32px 6px}}header h1{{font-size:38px}}.bar{{padding:12px 32px}}footer{{padding:0 32px 30px}}}}
+.flow{{display:flex;flex-direction:column;gap:0}}.stage+.stage::before{{content:"▼  advance to";display:block;text-align:center;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px}}
+.sh{{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}}
+.t-gold h2{{color:var(--gold)}}.t-silver h2{{color:var(--silver)}}.t-bronze h2{{color:var(--bronze)}}.tabs .tb-gold.on{{background:var(--gold)}}.tabs .tb-silver.on{{background:var(--silver);border-color:var(--silver)}}.tabs .tb-bronze.on{{background:var(--bronze);border-color:var(--bronze)}}
+@media (min-width:1000px){{.grid{{grid-template-columns:repeat({ncol},min(1240px,calc(100vw - 64px)));gap:48px;padding:18px 32px 30px}}.scroller{{scroll-padding:0 32px}}
+.hint{{display:none}}.tabs{{padding:10px 32px}}header{{padding:22px 32px 6px}}header h1{{font-size:38px}}.bar{{padding:12px 32px}}footer{{padding:0 32px 30px}}
+.flow{{flex-direction:row;gap:72px;align-items:stretch}}.stage{{flex:1;display:flex;flex-direction:column}}.stage+.stage::before{{display:none}}.stage .stack{{flex:1;justify-content:space-around}}
+.page.t-none .flow{{display:block}}.page.t-none .stack{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}}.podcol .pod{{max-width:640px}}}}
 svg.wires{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}}
 .col{{display:flex;flex-direction:column;gap:6px}}.rh{{color:var(--live);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}}.col h2{{font-size:22px;margin-bottom:8px}}
 .stack{{display:flex;flex-direction:column;justify-content:space-around;gap:14px;flex:1}}
@@ -822,8 +849,8 @@ footer{{padding:0 16px 30px;color:var(--mut);font-size:13px}}
 </style></head><body>
 <div class="bar"><a class="p" href="../">&#8592; Results</a><a class="s" href="../../">Home</a></div>
 <header><p>{esc(ev.get("long_name") or ev.get("name"))}</p><h1>{esc(dname)} · Pool play &amp; bracket</h1><small>{esc(ev.get("city") or "")} · Updated {esc(updated)}</small></header>
-<nav class="tabs" id="tabs" aria-label="Rounds">{tabs}</nav>
-<p class="hint">Swipe left and right to move between rounds.</p>
+<nav class="tabs" id="tabs" aria-label="Pages">{tabs}</nav>
+<p class="hint">Swipe left and right to move between pool play, each flight and the standings.</p>
 <div class="scroller" id="sc"><div class="grid" id="g"><svg class="wires" id="w" aria-hidden="true"></svg>{"".join(cols)}{podium}</div></div>
 <footer>Results from the tournament's official site, refreshed about every 20 minutes during play. Bracket scores show sets won; set scores underneath. {esc(team or FOCUS_CLUB)} highlighted in gold.</footer>
 <script>
@@ -834,14 +861,12 @@ function draw(){{
  const pt=(el,side)=>{{const b=el.getBoundingClientRect();return [side==='r'?b.right-gb.left:b.left-gb.left,b.top-gb.top+b.height/2]}};
  const path=(a,b,c)=>{{const mx=(a[0]+b[0])/2;out+=`<path d="M${{a[0]}} ${{a[1]}} H${{mx}} V${{b[1]}} H${{b[0]}}" fill="none" stroke="${{c}}" stroke-width="2" stroke-linejoin="round" opacity=".75"/>`}};
  const col={{gold:'#F2C14E',silver:'#C9D3DF',bronze:'#E0A06B',none:'#3B5B86',flight:'#8FB8E8'}};
- // same tier, earlier round -> this box
- const boxes=[...g.querySelectorAll('.box')];
- boxes.forEach(b=>{{const r=+b.dataset.r,t=b.dataset.tier;if(t==='none')return;
-   const prev=boxes.filter(x=>x.dataset.tier===t&&+x.dataset.r===r-1);
-   prev.forEach(p=>path(pt(p,'r'),pt(b.classList.contains('br')?(b.querySelector('.scol .mt')||b):b,'l'),col[t]))}});
- // inside brackets: pairs feed the next match; last column feeds the champion box
- g.querySelectorAll('.box.br').forEach(b=>{{const sc=[...b.querySelectorAll('.scol')];
-   }});
+ g.querySelectorAll('.page').forEach(pg=>{{const t=pg.dataset.tier;if(t==='none')return;const fl=pg.querySelector('.flow');if(!fl||getComputedStyle(fl).flexDirection!=='row')return;
+   const st=[...pg.querySelectorAll('.stage')];
+   for(let k=1;k<st.length;k++){{const prev=[...st[k-1].querySelectorAll('.stack > .box')],nxt=[...st[k].querySelectorAll('.stack > .box')];
+     nxt.forEach((b,j)=>{{const tgt=b.classList.contains('br')?(b.querySelector('.scol .mt')||b):b;
+       const feed=nxt.length===1?prev:prev.filter((_,i)=>Math.floor(i*nxt.length/prev.length)===j);
+       feed.forEach(p=>path(pt(p,'r'),pt(tgt,'l'),col[t]||col.none))}})}}}});
  w.innerHTML=out}}
 addEventListener('load',draw);addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);
 const sc=document.getElementById('sc'),cs=[...g.querySelectorAll('.col')],tb=[...document.querySelectorAll('#tabs button')];

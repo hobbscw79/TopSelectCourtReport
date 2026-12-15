@@ -15,8 +15,13 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}a{color
 header{padding:16px 16px 8px}header p{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}header h1{font-size:26px;margin-top:4px}header small{color:var(--mut);font-size:14px}
 .scroller{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
 .grid{position:relative;display:grid;grid-template-columns:repeat(1,calc(100vw - 52px));gap:20px;padding:14px 16px 24px;width:max-content}.col{scroll-snap-align:start}
-@media (min-width:1000px){.grid{grid-template-columns:repeat(1,minmax(290px,1fr));gap:40px;padding:18px 32px 30px;width:auto;min-width:354px}.scroller{scroll-snap-type:none;scrollbar-width:auto}.scroller::-webkit-scrollbar{display:block;height:10px}
-.tabs,.hint{display:none}header{padding:22px 32px 6px}header h1{font-size:38px}.bar{padding:12px 32px}footer{padding:0 32px 30px}}
+.flow{display:flex;flex-direction:column;gap:0}.stage+.stage::before{content:"▼  advance to";display:block;text-align:center;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px}
+.sh{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 8px}
+.t-gold h2{color:var(--gold)}.t-silver h2{color:var(--silver)}.t-bronze h2{color:var(--bronze)}.tabs .tb-gold.on{background:var(--gold)}.tabs .tb-silver.on{background:var(--silver);border-color:var(--silver)}.tabs .tb-bronze.on{background:var(--bronze);border-color:var(--bronze)}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(1,min(1240px,calc(100vw - 64px)));gap:48px;padding:18px 32px 30px}.scroller{scroll-padding:0 32px}
+.hint{display:none}.tabs{padding:10px 32px}header{padding:22px 32px 6px}header h1{font-size:38px}.bar{padding:12px 32px}footer{padding:0 32px 30px}
+.flow{flex-direction:row;gap:72px;align-items:stretch}.stage{flex:1;display:flex;flex-direction:column}.stage+.stage::before{display:none}.stage .stack{flex:1;justify-content:space-around}
+.page.t-none .flow{display:block}.page.t-none .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}.podcol .pod{max-width:640px}}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .col{display:flex;flex-direction:column;gap:6px}.rh{color:var(--live);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.col h2{font-size:22px;margin-bottom:8px}
 .stack{display:flex;flex-direction:column;justify-content:space-around;gap:14px;flex:1}
@@ -36,10 +41,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);fon
 footer{padding:0 16px 30px;color:var(--mut);font-size:13px}
 </style></head><body>
 <div class="bar"><a class="p" href="../">&#8592; Results</a><a class="s" href="../../">Home</a></div>
-<header><p>Week 1 Fall United League - AAU</p><h1>13 and Under · Pool play &amp; bracket</h1><small>Orlando · Updated Mon Dec 14, 9:14 pm</small></header>
-<nav class="tabs" id="tabs" aria-label="Rounds"><button type="button">Round 1</button></nav>
-<p class="hint">Swipe left and right to move between rounds.</p>
-<div class="scroller" id="sc"><div class="grid" id="g"><svg class="wires" id="w" aria-hidden="true"></svg><section class="col"><p class="rh">Round 1</p><h2>Pool play</h2><div class="stack"><div class="box pool none" data-tier="none" data-r="0"><h3>Pool 1<small>Ct 3</small></h3><table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th><th>Ratio</th></tr></thead><tbody><tr class="us"><td class="rk">1</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U CHERYKE</span></span></td><td>3–0</td><td class="mu">6–1</td><td class="mu">1.772</td></tr><tr class=""><td class="rk">2</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">QK</span><span>QVA 13 Karl</span></span></td><td>3–1</td><td class="mu">7–3</td><td class="mu">1.268</td></tr><tr class=""><td class="rk">3</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U CARLOS</span></span></td><td>2–1</td><td class="mu">5–2</td><td class="mu">1.197</td></tr><tr class=""><td class="rk">4</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">RE</span><span>Rise Elite 13U-1-Heather</span></span></td><td>2–1</td><td class="mu">4–2</td><td class="mu">1.584</td></tr><tr class=""><td class="rk">5</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U MARCIA</span></span></td><td>1–2</td><td class="mu">2–4</td><td class="mu">0.992</td></tr><tr class=""><td class="rk">6</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">RE</span><span>Rise Elite 13U-2-Abby</span></span></td><td>0–3</td><td class="mu">0–6</td><td class="mu">0.467</td></tr><tr class=""><td class="rk">7</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">QC</span><span>QVA 13 Cierra</span></span></td><td>0–3</td><td class="mu">0–6</td><td class="mu">0.267</td></tr></tbody></table></div></div></section></div></div>
+<header><p>Week 1 Fall United League - AAU</p><h1>13 and Under · Pool play &amp; bracket</h1><small>Orlando · Updated Mon Dec 14, 9:19 pm</small></header>
+<nav class="tabs" id="tabs" aria-label="Pages"><button type="button" class="tb-none">Pool play</button></nav>
+<p class="hint">Swipe left and right to move between pool play, each flight and the standings.</p>
+<div class="scroller" id="sc"><div class="grid" id="g"><svg class="wires" id="w" aria-hidden="true"></svg><section class="col page t-none" data-tier="none"><p class="rh">Pool play</p><h2>Pool play</h2><div class="flow"><div class="stage"><p class="sh">Round 1</p><div class="stack"><div class="box pool none" data-tier="none" data-r="0"><h3>Pool 1<small>Ct 3</small></h3><table><thead><tr><th></th><th class="nm">Team</th><th>W–L</th><th>Sets</th><th>Ratio</th></tr></thead><tbody><tr class="us"><td class="rk">1</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U CHERYKE</span></span></td><td>3–0</td><td class="mu">6–1</td><td class="mu">1.772</td></tr><tr class=""><td class="rk">2</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">QK</span><span>QVA 13 Karl</span></span></td><td>3–1</td><td class="mu">7–3</td><td class="mu">1.268</td></tr><tr class=""><td class="rk">3</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U CARLOS</span></span></td><td>2–1</td><td class="mu">5–2</td><td class="mu">1.197</td></tr><tr class=""><td class="rk">4</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">RE</span><span>Rise Elite 13U-1-Heather</span></span></td><td>2–1</td><td class="mu">4–2</td><td class="mu">1.584</td></tr><tr class=""><td class="rk">5</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">TU</span><span>TSVA 13U MARCIA</span></span></td><td>1–2</td><td class="mu">2–4</td><td class="mu">0.992</td></tr><tr class=""><td class="rk">6</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">RE</span><span>Rise Elite 13U-2-Abby</span></span></td><td>0–3</td><td class="mu">0–6</td><td class="mu">0.467</td></tr><tr class=""><td class="rk">7</td><td class="nm"><span class="tc"><span class="lg ini" aria-hidden="true">QC</span><span>QVA 13 Cierra</span></span></td><td>0–3</td><td class="mu">0–6</td><td class="mu">0.267</td></tr></tbody></table></div></div></div></div></section></div></div>
 <footer>Results from the tournament's official site, refreshed about every 20 minutes during play. Bracket scores show sets won; set scores underneath. TSVA 13U CHERYKE highlighted in gold.</footer>
 <script>
 (function(){
@@ -49,14 +54,12 @@ function draw(){
  const pt=(el,side)=>{const b=el.getBoundingClientRect();return [side==='r'?b.right-gb.left:b.left-gb.left,b.top-gb.top+b.height/2]};
  const path=(a,b,c)=>{const mx=(a[0]+b[0])/2;out+=`<path d="M${a[0]} ${a[1]} H${mx} V${b[1]} H${b[0]}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" opacity=".75"/>`};
  const col={gold:'#F2C14E',silver:'#C9D3DF',bronze:'#E0A06B',none:'#3B5B86',flight:'#8FB8E8'};
- // same tier, earlier round -> this box
- const boxes=[...g.querySelectorAll('.box')];
- boxes.forEach(b=>{const r=+b.dataset.r,t=b.dataset.tier;if(t==='none')return;
-   const prev=boxes.filter(x=>x.dataset.tier===t&&+x.dataset.r===r-1);
-   prev.forEach(p=>path(pt(p,'r'),pt(b.classList.contains('br')?(b.querySelector('.scol .mt')||b):b,'l'),col[t]))});
- // inside brackets: pairs feed the next match; last column feeds the champion box
- g.querySelectorAll('.box.br').forEach(b=>{const sc=[...b.querySelectorAll('.scol')];
-   });
+ g.querySelectorAll('.page').forEach(pg=>{const t=pg.dataset.tier;if(t==='none')return;const fl=pg.querySelector('.flow');if(!fl||getComputedStyle(fl).flexDirection!=='row')return;
+   const st=[...pg.querySelectorAll('.stage')];
+   for(let k=1;k<st.length;k++){const prev=[...st[k-1].querySelectorAll('.stack > .box')],nxt=[...st[k].querySelectorAll('.stack > .box')];
+     nxt.forEach((b,j)=>{const tgt=b.classList.contains('br')?(b.querySelector('.scol .mt')||b):b;
+       const feed=nxt.length===1?prev:prev.filter((_,i)=>Math.floor(i*nxt.length/prev.length)===j);
+       feed.forEach(p=>path(pt(p,'r'),pt(tgt,'l'),col[t]||col.none))})}});
  w.innerHTML=out}
 addEventListener('load',draw);addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);
 const sc=document.getElementById('sc'),cs=[...g.querySelectorAll('.col')],tb=[...document.querySelectorAll('#tabs button')];
