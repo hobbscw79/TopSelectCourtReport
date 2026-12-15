@@ -773,7 +773,7 @@ def render_bracket(data, team, uris):
         kinds = {("Pools" if i["pool"] else ("Final" if len(i["matches"]) == 1 else "Bracket")) for i in items}
         return f'{rname} · {" & ".join(sorted(kinds))}'
 
-    # one page per flight: pool play first, then Gold, Silver, Bronze (each flows round by round), then standings
+    # one page per flight: pool play first, then Bronze, Silver, Gold (each flows round by round), then standings
     pages = []
     untiered = [(ri, r, [i for i in data["rounds"][r] if not tier_of(i["name"])]) for ri, r in enumerate(names)]
     untiered = [x for x in untiered if x[2]]
@@ -782,7 +782,7 @@ def render_bracket(data, team, uris):
         stages = [(stage_label(r, its) if len(untiered) > 1 else r, [box(i, ri) for i in sorted(its, key=lambda i: i["name"])]) for ri, r, its in untiered]
         done = all(i["complete"] for _, _, its in untiered for i in its)
         pages.append(("Pool play" if first_title == "Pool play" else first_title, "none", first_title, done, stages))
-    for tier in ("gold", "silver", "bronze", "flight"):
+    for tier in ("flight", "bronze", "silver", "gold"):
         st = [(ri, r, [i for i in data["rounds"][r] if tier_of(i["name"]) == tier]) for ri, r in enumerate(names)]
         st = [x for x in st if x[2]]
         if not st:
