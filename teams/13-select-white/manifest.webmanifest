@@ -1,0 +1,29 @@
+{
+ "id": "teams/13-select-white/",
+ "name": "Top Select 13 Select White",
+ "short_name": "13 Sel White",
+ "description": "Top Select 13 Select White: schedule and live tournament results",
+ "start_url": "./",
+ "scope": "../../",
+ "display": "standalone",
+ "background_color": "#0E1A2B",
+ "theme_color": "#0E1A2B",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

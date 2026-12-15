@@ -262,7 +262,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .age{margin-top:18px}.age h3{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
 .chip b{font-family:'Space Grotesk',sans-serif;font-size:17px}.chip small{color:var(--mut);font-size:12px}.chip.mine{border-color:var(--gold)}.chip.live{border-color:var(--live)}
-.mine-card{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;background:var(--gold);color:#0E1A2B;border-radius:18px;text-decoration:none}.mine-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}.mine-card small{display:block;font-size:14px}.mine-card .go{margin-left:auto;font-size:28px;font-weight:700}
+.mine-card{display:flex;gap:14px;align-items:center;margin-top:10px;padding:16px;background:var(--gold);color:#0E1A2B;border-radius:18px;text-decoration:none}.mine-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}.mine-card small{display:block;font-size:14px}.mine-card .go{margin-left:auto;font-size:28px;font-weight:700}
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
@@ -273,27 +273,40 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">'
 
 
-def app_head(cfg, prefix):
-    return (f'<link rel="manifest" href="{prefix}manifest.webmanifest"><meta name="theme-color" content="{cfg["theme"]["bg"]}">'
-            f'<link rel="apple-touch-icon" href="{prefix}icons/icon-180.png"><link rel="icon" href="{prefix}icons/icon-192.png">'
+def app_head(cfg, prefix, tm=None):
+    """prefix = path back to the site root. With a team, the home-screen tile (name, icon, start page) is that team's."""
+    if tm:
+        tp = f'{prefix}teams/{tm["slug"]}/'
+        man, ico, title = f"{tp}manifest.webmanifest", f"{tp}icons/", app_name(cfg, tm)
+    else:
+        man, ico, title = f"{prefix}manifest.webmanifest", f"{prefix}icons/", cfg["short_name"]
+    return (f'<!--app-head--><link rel="manifest" id="man" href="{man}"><meta name="theme-color" content="{cfg["theme"]["bg"]}">'
+            f'<link rel="apple-touch-icon" id="ati" href="{ico}icon-180.png"><link rel="icon" href="{ico}icon-192.png">'
             f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
-            f'<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="{esc(cfg["short_name"])}">'
-            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{prefix}sw.js").catch(()=>{{}}))</script>')
+            f'<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" id="amt" content="{esc(title)}">'
+            f'<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("{prefix}sw.js").catch(()=>{{}}))</script><!--/app-head-->')
+
+
+def app_name(cfg, tm):
+    """Home-screen label: short enough not to be cut off (about 12 characters)."""
+    n = tm["short"]
+    return n if len(n) <= 12 else re.sub(r"\s+", " ", n.replace("Select", "Sel").replace("Top ", "T "))[:14]
 
 
 INSTALL = """<div class="inst" id="inst" hidden><b>Get the app</b><p id="instmsg">Add this to your home screen for one-tap access to schedules and live results.</p><button id="instbtn" hidden>Install</button></div>
 <script>{const box=document.getElementById('inst'),msg=document.getElementById('instmsg'),btn=document.getElementById('instbtn');
 const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!sa){if(/iphone|ipad|ipod/i.test(navigator.userAgent)){msg.textContent='On iPhone: tap the Share button in Safari, then "Add to Home Screen".';box.hidden=false}
+const who=msg.dataset.team;if(who)msg.textContent='Add '+who+' to your home screen for one-tap access to schedules and live results.';
+if(!sa){if(/iphone|ipad|ipod/i.test(navigator.userAgent)){msg.textContent=(who?'Add '+who+': ':'')+'tap the Share button in Safari, then "Add to Home Screen".';box.hidden=false}
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hidden=false;box.hidden=false});
 btn.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;box.hidden=true})}}</script>"""
 
 
-def page(cfg, title, prefix, body, desc="", extra_head=""):
+def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n</body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n</body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -315,7 +328,17 @@ def card(cfg, t, href, big=False):
 
 
 # ------------------------------------------------------------------ club home
+MYJS = "const myGet=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.length){try{const o=localStorage.getItem('myTeam');if(o)a=[o]}catch(e){}}return a};const mySet=a=>{try{localStorage.setItem('myTeams',JSON.stringify(a));localStorage.removeItem('myTeam')}catch(e){}};"
+
+
+def active(cfg, tm):
+    """A team is listed while it has a tournament ahead, or played one in the last 30 days (so nobody vanishes right after the season)."""
+    cut = (today(cfg) - datetime.timedelta(days=cfg.get("inactive_after_days", 30))).isoformat()
+    return any(t["end"] >= cut for t in tm["tournaments"])
+
+
 def club_hub(cfg, teams):
+    teams = [tm for tm in teams if active(cfg, tm)]
     d = today(cfg); wk = (d + datetime.timedelta(days=6)).isoformat(); di = d.isoformat()
     # this weekend: every event a team plays in during the next 7 days (or now)
     groups = {}
@@ -337,7 +360,7 @@ def club_hub(cfg, teams):
         ages.setdefault(tm["age"], []).append(tm)
         nxt = next((t for t in tm["tournaments"] if t["end"] >= di), None)
         live = nxt and status(cfg, nxt) == "live"
-        summary[tm["slug"]] = {"n": tm["short"], "s": ("Live now: " if live else "Next: ") + f'{nice(nxt["name"])} · {dates(nxt)}' if nxt else "Season complete"}
+        summary[tm["slug"]] = {"n": tm["short"], "a": app_name(cfg, tm), "s": ("Live now: " if live else "Next: ") + f'{nice(nxt["name"])} · {dates(nxt)}' if nxt else "Season complete"}
         tm["_next"] = summary[tm["slug"]]["s"]; tm["_live"] = live
     agesec = "".join(f'<div class="age"><h3>{a}U</h3><div class="chips">'
                      + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small>{esc(tm["_next"])}</small></a>' for tm in lst)
@@ -346,15 +369,22 @@ def club_hub(cfg, teams):
     body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(cfg['site_title'])}</h1></div></div>
 <div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
 <main>
-<a class="mine-card" id="mine" href="#" hidden><div><small>My team</small><b id="minen"></b><small id="mines"></small></div><span class="go" aria-hidden="true">&#8250;</span></a>
+<section id="mine" hidden><h2 id="mineh">My teams</h2><div id="minel"></div></section>
 {INSTALL}
 {wk_sec}
-<section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on the team page to pin it here.</p>{agesec}</section>
+<section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
 <p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
-<script>{{const S={json.dumps(summary)};let m=null;try{{m=localStorage.getItem('myTeam')}}catch(e){{}}
-if(m&&S[m]){{const c=document.getElementById('mine');c.href='teams/'+m+'/';document.getElementById('minen').textContent=S[m].n;document.getElementById('mines').textContent=S[m].s;c.hidden=false;
-document.getElementById('pickhint').hidden=true;document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}}}}</script>"""
+<script>{{const S={json.dumps(summary)};const myGet=()=>{{let a=[];try{{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}}catch(e){{}}if(!Array.isArray(a))a=[];if(!a.length){{try{{const o=localStorage.getItem('myTeam');if(o)a=[o]}}catch(e){{}}}}return a}};const mySet=a=>{{try{{localStorage.setItem('myTeams',JSON.stringify(a));localStorage.removeItem('myTeam')}}catch(e){{}}}};
+const my=myGet().filter(x=>S[x]);
+if(my.length){{const L=document.getElementById('minel');document.getElementById('mineh').textContent=my.length>1?'My teams':'My team';
+my.forEach(m=>{{const a=document.createElement('a');a.className='mine-card';a.href='teams/'+m+'/';a.innerHTML='<div><b></b><small></small></div><span class="go" aria-hidden="true">&#8250;</span>';
+a.querySelector('b').textContent=S[m].n;a.querySelector('small').textContent=S[m].s;L.appendChild(a);document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}});
+document.getElementById('mine').hidden=false;document.getElementById('pickhint').hidden=true;
+const im=document.getElementById('instmsg'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(my.length===1){{const m=my[0],tp='teams/'+m+'/';document.getElementById('man').href=tp+'manifest.webmanifest';document.getElementById('ati').href=tp+'icons/icon-180.png';document.getElementById('amt').content=S[m].a;
+ if(im)im.textContent=ios?'Add '+S[m].n+': tap the Share button in Safari, then "Add to Home Screen".':'Add '+S[m].n+' to your home screen for one-tap access to schedules and live results.'}}
+else if(im)im.textContent=ios?'Add the club app (opens to My teams): tap the Share button in Safari, then "Add to Home Screen".':'Add the club app to your home screen; it opens to My teams.'}}}}</script>"""
     return page(cfg, cfg["site_title"], "", body, f'{cfg["season"]} schedules, locations and live tournament results for every {cfg["short_name"]} team.')
 
 
@@ -389,21 +419,22 @@ def team_hub(cfg, tm, all_teams):
     pastsec = f'<section><h2>Completed</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in past)}</section>' if past else ""
     rest = [t for t in up if t is not feature]
     upsec = f'<section><h2>Upcoming</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in rest)}</section>' if rest else ("" if feature else '<section><h2>Upcoming</h2><p class="empty">Nothing on the schedule yet.</p></section>')
-    tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams)
+    tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
 <header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>
-<button class="star" id="star" aria-pressed="false">☆ Make this my team</button></div></header>
+<button class="star" id="star" aria-pressed="false">☆ Add to My teams</button></div></header>
 <main>
+{INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
 <div class="pick"><label for="tsel">Pick a tournament</label><select id="tsel">{team_options(cfg, tm, None, "")}</select></div>
 {fsec}{pastsec}{upsec}
 <p class="foot">Schedules come from each tournament's registration list; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
 <script>{{const go=s=>s.addEventListener('change',()=>location.href=s.value);go(document.getElementById('tsel'));go(document.getElementById('tm'));
-const b=document.getElementById('star'),me={json.dumps(tm['slug'])};let m=null;try{{m=localStorage.getItem('myTeam')}}catch(e){{}}
-const show=()=>{{const on=m===me;b.setAttribute('aria-pressed',on);b.textContent=on?'★ My team':'☆ Make this my team'}};show();
-b.addEventListener('click',()=>{{m=m===me?null:me;try{{m?localStorage.setItem('myTeam',m):localStorage.removeItem('myTeam')}}catch(e){{}}show()}})}}</script>"""
-    return page(cfg, f'{tm["name"]} · {cfg["season"]}', "../../", body, f'{tm["name"]}: schedule, locations and live tournament results.')
+""" + MYJS + f"""const b=document.getElementById('star'),me={json.dumps(tm['slug'])};
+const show=()=>{{const on=myGet().includes(me);b.setAttribute('aria-pressed',on);b.textContent=on?'★ In My teams':'☆ Add to My teams'}};show();
+b.addEventListener('click',()=>{{let a=myGet();a=a.includes(me)?a.filter(x=>x!==me):a.concat(me);mySet(a);show()}})}}</script>"""
+    return page(cfg, f'{tm["name"]} · {cfg["season"]}', "../../", body, f'{tm["name"]}: schedule, locations and live tournament results.', tm=tm)
 
 
 NAV_CSS = (".sn{position:sticky;top:0;z-index:50;background:#0B1524;border-bottom:1px solid #253B5C;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}.sn>div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}"
@@ -420,7 +451,8 @@ def inject_nav(cfg, html_page, tm, t):
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
     html_page = re.sub(r"<title>.*?</title>", f"<title>{esc(ttl)}</title>", html_page, count=1, flags=re.S)
-    html_page = html_page.replace("</head>", f'<!--app-head-->{app_head(cfg, "../../../")}<meta property="og:title" content="{esc(ttl)}"><!--/app-head--></head>', 1)
+    html_page = re.sub(r'<meta property="og:title"[^>]*>', "", html_page)
+    html_page = html_page.replace("</head>", f'{app_head(cfg, "../../../", tm)}<meta property="og:title" content="{esc(ttl)}"></head>', 1)
     sel = f'<label for="tsel">Tournament</label><select id="tsel">{team_options(cfg, tm, t["slug"], "../")}</select>'
     js = "<script>{const s=document.getElementById('tsel');if(s)s.addEventListener('change',()=>{location.href=s.value})}</script>"
     return html_page.replace("<body>", "<body>" + nav(cfg, "../", tm["short"], sel).replace("<!--/season-nav-->", js + "<!--/season-nav-->"), 1)
@@ -456,7 +488,7 @@ dl{{margin:0}}.r{{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(
 <section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
 {"<section class=c><h2>What's posted</h2><ul>" + steps + "</ul></section>" if steps else ""}
 </main>"""
-    return page(cfg, t["name"], "../../../", "<body>".join([""]) + body)
+    return page(cfg, t["name"], "../../../", body, tm=tm)
 
 
 def redirect(to):
@@ -466,7 +498,67 @@ def redirect(to):
 
 
 # ------------------------------------------------------------------ app files
-def app_files(cfg, out):
+def write_bytes(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path) and open(path, "rb").read() == data:
+        return False
+    open(path, "wb").write(data)
+    return True
+
+
+def icon_png(cfg, size, label=None, maskable=False):
+    """Club logo on white; with a label, a band along the bottom in the club colors (like a jersey number tag)."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    th = cfg["theme"]
+    src = Image.open(os.path.join(cfg["_dir"], cfg["logo"])).convert("RGBA")
+    bg = Image.new("RGBA", src.size, "white"); bg.alpha_composite(src)
+    box = ImageOps.invert(bg.convert("L")).point(lambda v: 255 if v > 18 else 0).getbbox()
+    mark = src.crop(box) if box else src
+    im = Image.new("RGB", (size, size), "white")
+    safe = 0.12 if maskable else 0.06                    # maskable icons get cropped to a circle: keep inside the middle
+    band_h = int(size * (0.30 if label else 0))
+    area_w = int(size * (1 - 2 * safe)); area_h = int((size - band_h) * (1 - 2 * safe) - (size * 0.02 if label else 0))
+    sc = min(area_w / mark.width, area_h / mark.height)
+    m = mark.resize((max(1, int(mark.width * sc)), max(1, int(mark.height * sc))), Image.LANCZOS)  # grow or shrink to fill the space
+    top = int(size * safe) + ((size - band_h - int(size * safe) * 2) - m.height) // 2
+    im.paste(m, ((size - m.width) // 2, max(int(size * safe), top)), m)
+    if label:
+        dr = ImageDraw.Draw(im)
+        dr.rectangle([0, size - band_h, size, size], fill=th["bg"])
+        fp = os.path.join(cfg["_dir"], "fonts", "DejaVuSans-Bold.ttf")
+        text = label.upper()
+        maxw = size * (1 - 2 * (safe + 0.04)); fs = int(band_h * 0.5)
+        while True:
+            f = ImageFont.truetype(fp, fs) if os.path.exists(fp) else ImageFont.load_default(fs)
+            w = dr.textlength(text, font=f)
+            if w <= maxw or fs <= 8:
+                break
+            fs -= 1
+        bb = dr.textbbox((0, 0), text, font=f)
+        y = size - band_h + (band_h * (1 - (0.6 if maskable else 1)) / 2 if maskable else 0) + ((band_h * (0.6 if maskable else 1)) - (bb[3] - bb[1])) / 2 - bb[1]
+        dr.text(((size - w) / 2, y), text, font=f, fill=th["accent"])
+    buf = io.BytesIO(); im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def team_app_files(cfg, out, tm):
+    """Each team gets its own home-screen app: name, icon and start page are that team's."""
+    d = os.path.join(out, "teams", tm["slug"])
+    try:
+        for size, mk, name in ((180, False, "icon-180.png"), (192, False, "icon-192.png"), (512, False, "icon-512.png"), (512, True, "maskable-512.png")):
+            write_bytes(os.path.join(d, "icons", name), icon_png(cfg, size, tm["short"], mk))
+    except Exception as e:
+        print("team icon skipped:", tm["short"], e)
+    th = cfg["theme"]
+    man = {"id": f'teams/{tm["slug"]}/', "name": tm["name"], "short_name": app_name(cfg, tm), "description": f'{tm["name"]}: schedule and live tournament results',
+           "start_url": "./", "scope": "../../", "display": "standalone", "background_color": th["bg"], "theme_color": th["bg"],
+           "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    write_bytes(os.path.join(d, "manifest.webmanifest"), json.dumps(man, indent=1).encode())
+
+
+def app_files(cfg, out, teams=None):
     os.makedirs(os.path.join(out, "icons"), exist_ok=True)
     logo = os.path.join(cfg["_dir"], cfg["logo"])
     shutil.copy(logo, os.path.join(out, "icons", "club-logo.png"))
@@ -481,6 +573,8 @@ def app_files(cfg, out):
     except Exception as e:
         print("icon build skipped:", e)
     th = cfg["theme"]
+    for tm in teams or []:
+        team_app_files(cfg, out, tm)
     json.dump({"name": cfg["site_title"], "short_name": cfg["short_name"], "description": f'{cfg["season"]} schedules and live tournament results',
                "start_url": "./", "scope": "./", "display": "standalone", "background_color": th["bg"], "theme_color": th["bg"],
                "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -575,7 +669,7 @@ def build(cfg, out, force_results=False):
                 write(os.path.join(out, t["legacy_slug"], "index.html"), redirect(f'../teams/{lt["slug"]}/{t["slug"]}/'))
                 if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
-    app_files(cfg, out)
+    app_files(cfg, out, teams)
     json.dump(results, open(rp, "w"), indent=1, sort_keys=True)
     json.dump({"teams": [{"name": x["name"], "slug": x["slug"], "tournaments": [{k: t.get(k) for k in ("slug", "name", "start", "end", "division", "result", "record", "page")} for t in x["tournaments"]]} for x in teams]},
               open(os.path.join(out, "season.json"), "w"), indent=1)

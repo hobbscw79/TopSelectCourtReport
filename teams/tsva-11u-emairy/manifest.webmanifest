@@ -1,0 +1,29 @@
+{
+ "id": "teams/tsva-11u-emairy/",
+ "name": "TSVA 11U EMAIRY",
+ "short_name": "TSVA 11U EMAIR",
+ "description": "TSVA 11U EMAIRY: schedule and live tournament results",
+ "start_url": "./",
+ "scope": "../../",
+ "display": "standalone",
+ "background_color": "#0E1A2B",
+ "theme_color": "#0E1A2B",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
