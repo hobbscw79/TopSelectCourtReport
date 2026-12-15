@@ -203,7 +203,7 @@ def model(cfg):
                     "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
                     "tickets": m.get("tickets") or "", "tickets_host": "" if m.get("tickets") else (m.get("website") or ""),
                     "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
-                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked")})
+                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked"), "next": m.get("next")})
     out = []
     for name, ts in teams.items():
         ts.sort(key=lambda t: (t["start"], t["name"]))
@@ -292,7 +292,7 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}h3{font-size:19px}.when{margin:6px 0 0;font-weight:700}.where{margin:4px 0 0;color:var(--mut);font-size:14px}
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
-.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
+.nextm{display:block;margin-bottom:4px;color:var(--ink);font-weight:700;font-size:16px}.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
 .tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
@@ -387,8 +387,10 @@ def card(cfg, t, href, big=False):
         res = f'<p class="res"><span class="b {"gold" if t["result"].lower().startswith("champion") else "done"}">{esc(t["result"])}</span> {esc(t.get("record", ""))}</p>'
     elif st == "past" and t.get("record"):
         res = f'<p class="res">Record {esc(t["record"])}</p>'
-    elif st == "live" and t.get("record"):
-        res = f'<p class="res">So far: {esc(t["record"])}{(" · checked " + esc(t["checked"])) if t.get("checked") else ""}</p>'
+    elif st == "live" and (t.get("record") or t.get("next")):
+        nx = f'<span class="nextm">Next: {esc(t["next"])}</span>' if t.get("next") else ""
+        rec = f'So far: {esc(t["record"])}' if t.get("record") else ""
+        res = f'<p class="res">{nx}{rec}{(" · checked " + esc(t["checked"])) if t.get("checked") else ""}</p>'
     label = ("Live results" if st == "live" else "Results & bracket") if t.get("page") else "Details"
     link = f'<a class="btn main" href="{esc(href)}">{label}</a>'
     where = place(t)
@@ -566,6 +568,8 @@ def pending_page(cfg, tm, t):
         rows.append(("Entry", "Pending acceptance"))
     if t.get("ext_url") and (t.get("result") or t.get("record")):
         rows.append(("Finish" if st == "past" else "So far", " · ".join(x for x in (t.get("result") if st == "past" else "", t.get("record")) if x)))
+    if t.get("ext_url") and st == "live" and t.get("next"):
+        rows.insert(0, ("Next match", t["next"] + (f' (checked {t["checked"]})' if t.get("checked") else "")))
     info = "".join(f'<div class="r"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
     note = f'<p class="note">{esc(t["loc_note"])}</p>' if t.get("loc_note") else ""
     btns = (f'<a class="btn" href="{esc(maps(t))}">Directions</a>' if where and "TBD" not in where else "") + (f'<a class="lnk" href="{esc(t["website"])}">Event website</a>' if t.get("website") else "")
