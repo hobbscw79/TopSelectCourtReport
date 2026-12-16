@@ -64,7 +64,7 @@
     "Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.":
       "Elige el equipo de tu hija. Toca ☆ en la página de un equipo para agregarlo a Mis equipos; agrega todos los que sigas.",
     "My teams": "Mis equipos", "My team": "Mi equipo", "Season complete": "Temporada terminada",
-    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Pages": "Páginas"
+    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Florida ranking": "Ranking de Florida", "First report in January": "Primer reporte en enero", "Pages": "Páginas"
   };
   var TIER = { Gold: "oro", Silver: "plata", Bronze: "bronce", Flight: "nivel", Flights: "niveles" };
   var MON = { Jan: "ene.", Feb: "feb.", Mar: "mar.", Apr: "abr.", May: "may.", Jun: "jun.", Jul: "jul.", Aug: "ago.", Sep: "sep.", Oct: "oct.", Nov: "nov.", Dec: "dic." };

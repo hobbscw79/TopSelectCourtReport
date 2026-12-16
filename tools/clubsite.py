@@ -580,7 +580,11 @@ def rank_stat(cfg, tm):
         except Exception:
             nat = ""
     if not r:
-        return f'<span class="rk"><b>National</b>ranking{nat}</span>' if nat else ""
+        if nat:
+            return f'<span class="rk"><b>National</b>ranking{nat}</span>'
+        rp = os.path.join(data_dir(cfg), "rankings.json")
+        waiting = os.path.exists(rp) and not (json.load(open(rp)).get("report"))
+        return '<span class="rk"><b>—</b>Florida ranking<small>First report in January</small></span>' if waiting else ""
     ch = r.get("change")
     arrow = (f' <em class="rup">▲{ch}</em>' if ch and ch > 0 else f' <em class="rdn">▼{-ch}</em>' if ch and ch < 0 else "")
     bid = f' · {esc(r["bid"])} bid' if r.get("bid") else ""
