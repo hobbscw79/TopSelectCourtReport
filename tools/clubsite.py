@@ -393,7 +393,7 @@ def push_js(cfg):
         return ""
     return ('<!--push--><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>'
             "window.OneSignalDeferred=window.OneSignalDeferred||[];"
-            "OneSignalDeferred.push(async function(OS){await OS.init({appId:" + json.dumps(app) + ",serviceWorkerPath:'/sw.js',serviceWorkerParam:{scope:'/'},"
+            "OneSignalDeferred.push(async function(OS){await OS.init({appId:" + json.dumps(app) + ",serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},"
             "notifyButton:{enable:false}});window.tsOS=OS;try{OS.User.PushSubscription.addEventListener('change',function(){tsAlertsSync();tsAlertsUI()})}catch(e){}tsAlertsSync();tsAlertsUI()});"
             "function tsMy(){var a=[];try{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.length){try{var o=localStorage.getItem('myTeam');if(o)a=[o]}catch(e){}}return a}"
             "function tsOn(){var OS=window.tsOS;return !!(OS&&OS.User&&OS.User.PushSubscription.optedIn&&window.Notification&&Notification.permission==='granted')}"
@@ -775,8 +775,9 @@ def app_files(cfg, out, teams=None):
                "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
                          {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
               open(os.path.join(out, "manifest.webmanifest"), "w"), indent=1)
-    push = "importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n" if (cfg.get("onesignal_app_id") or "").strip() else ""
-    open(os.path.join(out, "sw.js"), "w").write(push + """const C='club-v2';
+    if (cfg.get("onesignal_app_id") or "").strip():  # OneSignal's own worker, in its own folder (the site's app worker keeps the root)
+        write_bytes(os.path.join(out, "push", "onesignal", "OneSignalSDKWorker.js"), b"importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n")
+    open(os.path.join(out, "sw.js"), "w").write("""const C='club-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icons/icon-192.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
