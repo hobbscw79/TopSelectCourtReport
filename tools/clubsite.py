@@ -394,11 +394,11 @@ def push_js(cfg):
     return ('<!--push--><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>'
             "window.OneSignalDeferred=window.OneSignalDeferred||[];"
             "OneSignalDeferred.push(async function(OS){await OS.init({appId:" + json.dumps(app) + ",serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},"
-            "notifyButton:{enable:false}});window.tsOS=OS;try{OS.User.PushSubscription.addEventListener('change',function(){tsAlertsSync();tsAlertsUI()})}catch(e){}tsAlertsSync();tsAlertsUI()});"
+            "notifyButton:{enable:false}});window.tsOS=OS;try{OS.User.PushSubscription.addEventListener('change',function(){tsAlertsSync();tsAlertsUI()})}catch(e){}tsAlertsSync();tsAlertsUI();setTimeout(tsAlertsSync,4000)});"
             "function tsMy(){var a=[];try{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.length){try{var o=localStorage.getItem('myTeam');if(o)a=[o]}catch(e){}}return a}"
             "function tsOn(){var OS=window.tsOS;return !!(OS&&OS.User&&OS.User.PushSubscription.optedIn&&window.Notification&&Notification.permission==='granted')}"
             "window.tsAlertsSync=async function(){var OS=window.tsOS;if(!tsOn())return;var my=tsMy(),cur={};try{cur=(await OS.User.getTags())||{}}catch(e){}"
-            "var rm=Object.keys(cur).filter(function(k){return cur[k]==='1'&&my.indexOf(k)<0}),add={},n=0;my.forEach(function(k){if(cur[k]!=='1'){add[k]='1';n++}});"
+            "var rm=Object.keys(cur).filter(function(k){return cur[k]==='1'&&my.indexOf(k)<0}),add={},n=0;my.forEach(function(k){add[k]='1';n++});"
             "try{if(rm.length)await OS.User.removeTags(rm);if(n)await OS.User.addTags(add)}catch(e){}};"
             "window.tsAlertsUI=function(){var box=document.getElementById('alertbox');if(!box)return;var btn=document.getElementById('alertbtn'),msg=document.getElementById('alertmsg');box.hidden=false;"
             "var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;"
