@@ -781,9 +781,10 @@ def app_files(cfg, out, teams=None):
         write_bytes(os.path.join(out, "push", "onesignal", "OneSignalSDKWorker.js"), (
             "importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n"
             "// App-icon badge: count alerts since the app was last opened (the page clears it).\n"
-            "self.addEventListener('push',function(e){e.waitUntil((async function(){try{var c=await caches.open('ts-badge');var r=await c.match('/badge-count');"
-            "var n=r?(parseInt(await r.text(),10)||0):0;n++;await c.put('/badge-count',new Response(String(n)));"
-            "if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(n)}catch(x){}})())});\n").encode())
+            "self.addEventListener('push',function(e){e.waitUntil((async function(){var n=1;"
+            "try{var c=await caches.open('ts-badge');var r=await c.match('/badge-count');n=(r?(parseInt(await r.text(),10)||0):0)+1;await c.put('/badge-count',new Response(String(n)))}catch(x){}"
+            "try{var nav=self.navigator;if(nav&&nav.setAppBadge)await nav.setAppBadge(n);else if(self.registration&&self.registration.setAppBadge)await self.registration.setAppBadge(n)}catch(x){}})())});\n"
+            "self.addEventListener('install',function(){self.skipWaiting()});self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});\n").encode())
     open(os.path.join(out, "sw.js"), "w").write("""const C='club-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icons/icon-192.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
