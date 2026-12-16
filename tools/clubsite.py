@@ -305,7 +305,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
-.foot{margin-top:28px;color:var(--mut);font-size:13px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.foot{margin-top:28px;color:var(--mut);font-size:13px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:960px){main,header>div{max-width:1200px}main{padding:0 32px 48px}header{padding-left:32px;padding-right:32px}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -411,8 +411,9 @@ def push_js(cfg):
             "document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#alertpill'))return;window.tsManage=!window.tsManage;tsAlertsUI();var bx=document.getElementById('alertbox');if(window.tsManage&&bx&&!bx.hidden)bx.scrollIntoView({behavior:'smooth',block:'center'})});"
             "document.addEventListener('click',async function(e){if(!e.target.closest||!e.target.closest('#alertbtn'))return;var OS=window.tsOS;if(!OS)return;"
             "if(tsOn()){try{await OS.User.PushSubscription.optOut()}catch(x){}window.tsManage=false;tsAlertsUI();return}"
+            "var ask=null;try{ask=Notification.permission==='granted'?null:Notification.requestPermission()}catch(x){}"
             "var me=window.tsAlertTeam,my=tsMy();if(me&&my.indexOf(me)<0){my.push(me);try{localStorage.setItem('myTeams',JSON.stringify(my))}catch(x){}document.dispatchEvent(new Event('myteams'))}"
-            "try{await OS.Notifications.requestPermission();if(Notification.permission==='granted')await OS.User.PushSubscription.optIn()}catch(x){}"
+            "try{if(ask)await ask;if(Notification.permission==='granted'){await OS.User.PushSubscription.optIn();for(var i=0;i<20&&!tsOn();i++)await new Promise(function(r){setTimeout(r,250)})}}catch(x){}"
             "await tsAlertsSync();tsAlertsUI();var g=window.goatcounter;if(tsOn()&&g&&g.count)g.count({path:'event/alerts-on',title:document.title,event:true})});"
             "addEventListener('load',function(){tsAlertsUI()});"
             "</script><!--/push-->")
