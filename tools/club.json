@@ -40,5 +40,6 @@
   "text": "📍 <b>New address: vbcourtreport.com</b>. If you saved this site to your home screen, delete the old icon and add it again from here, then tap ☆ on your team.",
   "until": "2027-01-17"
  },
- "github_repo": "hobbscw79/TopSelectCourtReport"
+ "github_repo": "hobbscw79/TopSelectCourtReport",
+ "onesignal_app_id": "5837640f-76c5-45a1-a931-0d2758e28270"
 }
