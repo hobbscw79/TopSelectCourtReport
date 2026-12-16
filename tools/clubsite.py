@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tournament as T  # noqa: E402
 import notify as N  # noqa: E402
+import rankings as RK  # noqa: E402
 
 API = "https://eventslegacy.ottoevent.ai/api/esw"
 esc = T.esc
@@ -305,7 +306,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
-.foot{margin-top:28px;color:var(--mut);font-size:13px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
+.foot{margin-top:28px;color:var(--mut);font-size:13px}.stats .rk small{display:block;font-size:11px;color:var(--mut)}.stats em{font-style:normal;font-size:13px}.stats em.rup{color:#5BD69A}.stats em.rdn{color:#FF8A80}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
 .arow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;font-size:15px}.arow[hidden]{display:none}
 .sw{flex:none;position:relative;width:52px;height:32px;border:0;border-radius:99px;background:#3A4F6E;cursor:pointer;padding:0;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true] i{left:23px}.sw:disabled{opacity:.45;cursor:default}
@@ -562,6 +563,37 @@ def team_options(cfg, tm, current, prefix):
     return "".join(out)
 
 
+def rank_stat(cfg, tm):
+    """Florida Region ranking (USAV), from the weekly report: '#4 · Florida 11U of 70', with the change since last week."""
+    try:
+        r = RK.for_team(cfg, tm["name"])
+    except Exception:
+        r = None
+    nat = ""
+    ap = os.path.join(cfg["_dir"], "aes_rankings.json")   # written by the weekly AES rankings check (owner's Chrome)
+    if os.path.exists(ap):
+        try:
+            aj = json.load(open(ap)); a = (aj.get("teams") or {}).get(tm["name"])
+            if a and a.get("rank"):
+                nat = (f'<small>#{a["rank"]}' + (f' of {a["of"]}' if a.get("of") else "") + f' nationally ({esc(a.get("list") or "USAV")})'
+                       + (f' · {esc(_md(aj["date"]))}' if aj.get("date") else "") + '</small>')
+        except Exception:
+            nat = ""
+    if not r:
+        return f'<span class="rk"><b>National</b>ranking{nat}</span>' if nat else ""
+    ch = r.get("change")
+    arrow = (f' <em class="rup">▲{ch}</em>' if ch and ch > 0 else f' <em class="rdn">▼{-ch}</em>' if ch and ch < 0 else "")
+    bid = f' · {esc(r["bid"])} bid' if r.get("bid") else ""
+    return (f'<span class="rk"><b>#{r["rank"]}{arrow}</b>of {r["of"]} in Florida {r["age"]}U{bid}'
+            f'<small>Region ranking · {esc(_md(r["date"]))}</small>{nat}</span>')
+
+
+def _md(d):
+    """'7/6' -> 'Jul 6' (US month/day from the report's file name)."""
+    m = re.match(r"(\d{1,2})/(\d{1,2})$", d or "")
+    return datetime.date(2000, int(m.group(1)), int(m.group(2))).strftime("%b %-d") if m else (d or "")
+
+
 def team_hub(cfg, tm, all_teams):
     ts = tm["tournaments"]
     live = [t for t in ts if status(cfg, t) == "live"]; up = [t for t in ts if status(cfg, t) == "upcoming"]; past = [t for t in ts if status(cfg, t) == "past"][::-1]
@@ -579,7 +611,7 @@ def team_hub(cfg, tm, all_teams):
     tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
 <header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
-<div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>
+<div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span>{rank_stat(cfg, tm)}</div>
 <button class="star" id="star" aria-pressed="false">☆ Add to My teams</button>{ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
@@ -961,6 +993,8 @@ def site_status(cfg, teams, reg, live_now, fails):
     by = lambda x: [{k: v for k, v in g.items() if k != "_t"} for g in sorted(x.values(), key=lambda g: (g["start"], g["name"]))]
     return {"site_title": cfg["site_title"], "registrations_scanned": reg.get("scanned"), "teams_active": len(act), "teams_total": len(teams),
             "team_list": [{"slug": tm["slug"], "name": tm["short"]} for tm in act],
+            "rankings": (lambda j: {"date": j.get("date"), "season": j.get("season"), "ours": len(j.get("teams") or {})})(
+                json.load(open(os.path.join(data_dir(cfg), "rankings.json"))) if os.path.exists(os.path.join(data_dir(cfg), "rankings.json")) else {}),
             "live_now": bool(live_now), "otto": {"ok": otto_ok, "error": otto_err, "failed_fetches": sorted(set(fails)), "upcoming": by(otto)},
             "aes": {"upcoming": by(aes)}}
 
@@ -1050,6 +1084,7 @@ async function load(){
  const m=c.match(/@@AES@@([^|]+)\\|(.*)/);
  cc+=row('ok','AES (link-out + checks in your Chrome)','scheduled checks run on your MacBook');
  cc+=row(m?'ok':'warn','Last AES update to the site',m?ago(m[1])+' · '+m[2]:'—');
+ if(st&&st.rankings)cc+=row(st.rankings.date?'ok':'warn','Florida Region rankings',st.rankings.date?('report '+esc(st.rankings.date)+' · '+st.rankings.ours+' of our teams'):'first report not posted yet');
  cc+=row(GC?'ok':'warn','Visitor stats (GoatCounter)',GC||'off');
  $('conn').innerHTML=cc;
  // events

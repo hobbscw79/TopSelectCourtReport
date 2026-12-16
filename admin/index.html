@@ -78,6 +78,7 @@ async function load(){
  const m=c.match(/@@AES@@([^|]+)\|(.*)/);
  cc+=row('ok','AES (link-out + checks in your Chrome)','scheduled checks run on your MacBook');
  cc+=row(m?'ok':'warn','Last AES update to the site',m?ago(m[1])+' · '+m[2]:'—');
+ if(st&&st.rankings)cc+=row(st.rankings.date?'ok':'warn','Florida Region rankings',st.rankings.date?('report '+esc(st.rankings.date)+' · '+st.rankings.ours+' of our teams'):'first report not posted yet');
  cc+=row(GC?'ok':'warn','Visitor stats (GoatCounter)',GC||'off');
  $('conn').innerHTML=cc;
  // events

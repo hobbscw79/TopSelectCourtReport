@@ -64,7 +64,7 @@
     "Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.":
       "Elige el equipo de tu hija. Toca ☆ en la página de un equipo para agregarlo a Mis equipos; agrega todos los que sigas.",
     "My teams": "Mis equipos", "My team": "Mi equipo", "Season complete": "Temporada terminada",
-    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "Pages": "Páginas"
+    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Pages": "Páginas"
   };
   var TIER = { Gold: "oro", Silver: "plata", Bronze: "bronce", Flight: "nivel", Flights: "niveles" };
   var MON = { Jan: "ene.", Feb: "feb.", Mar: "mar.", Apr: "abr.", May: "may.", Jun: "jun.", Jul: "jul.", Aug: "ago.", Sep: "sep.", Oct: "oct.", Nov: "nov.", Dec: "dic." };
@@ -84,6 +84,9 @@
     [/^(?:(?:Gold|Silver|Bronze|Flights?|Pools|Bracket|Final)(?:, | & |$))+$/, function (m) {
       var W = { Gold: "Oro", Silver: "Plata", Bronze: "Bronce", Flight: "Nivel", Flights: "Niveles", Pools: "Grupos", Bracket: "Llave", Final: "Final" };
       return m[0].replace(/Gold|Silver|Bronze|Flights?|Pools|Bracket|Final/g, function (w) { return W[w]; }).replace(" & ", " y "); }],
+    [/^of (\d+) in Florida (\d+U)(?: · (.+) bid)?$/, function (m) { return "de " + m[1] + " en Florida " + m[2] + (m[3] ? " · bid " + m[3] : ""); }],
+    [/^#(\d+)(?: of (\d+))? nationally \((.+)\)(?: · (.+))?$/, function (m) { return "#" + m[1] + (m[2] ? " de " + m[2] : "") + " a nivel nacional (" + m[3] + ")" + (m[4] ? " · " + dates(m[4]) : ""); }],
+    [/^Region ranking · (.+)$/, function (m) { return "Ranking regional · " + dates(m[1]); }],
     [/^Pool (\w+)$/, function (m) { return "Grupo " + m[1]; }],
     [/^(Gold|Silver|Bronze|Flight) Pool (\w+)$/, function (m) { return "Grupo " + TIER[m[1]] + " " + m[2]; }],
     [/^(Gold|Silver|Bronze) (\w)$/, function (m) { return EX[m[1]] + " " + m[2]; }],

@@ -27,10 +27,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow pypdf
       - name: Scan registration lists
         if: github.event.schedule == '17 9 * * *' || inputs.scan
         run: python tools/clubsite.py scan tools/club.json
+      - name: Florida Region rankings
+        if: github.event.schedule == '17 9 * * *' || inputs.scan
+        continue-on-error: true
+        run: python tools/rankings.py tools/club.json
       - name: Due now?
         id: due
         run: |
