@@ -416,6 +416,8 @@ def push_js(cfg):
             "try{if(ask)await ask;if(Notification.permission==='granted'){await OS.User.PushSubscription.optIn();for(var i=0;i<20&&!tsOn();i++)await new Promise(function(r){setTimeout(r,250)})}}catch(x){}"
             "await tsAlertsSync();tsAlertsUI();var g=window.goatcounter;if(tsOn()&&g&&g.count)g.count({path:'event/alerts-on',title:document.title,event:true})});"
             "addEventListener('load',function(){tsAlertsUI()});"
+            "function tsClearBadge(){try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});if(window.caches)caches.delete('ts-badge')}catch(e){}}"
+            "tsClearBadge();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')tsClearBadge()});"
             "</script><!--/push-->")
 
 
@@ -776,7 +778,12 @@ def app_files(cfg, out, teams=None):
                          {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
               open(os.path.join(out, "manifest.webmanifest"), "w"), indent=1)
     if (cfg.get("onesignal_app_id") or "").strip():  # OneSignal's own worker, in its own folder (the site's app worker keeps the root)
-        write_bytes(os.path.join(out, "push", "onesignal", "OneSignalSDKWorker.js"), b"importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n")
+        write_bytes(os.path.join(out, "push", "onesignal", "OneSignalSDKWorker.js"), (
+            "importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n"
+            "// App-icon badge: count alerts since the app was last opened (the page clears it).\n"
+            "self.addEventListener('push',function(e){e.waitUntil((async function(){try{var c=await caches.open('ts-badge');var r=await c.match('/badge-count');"
+            "var n=r?(parseInt(await r.text(),10)||0):0;n++;await c.put('/badge-count',new Response(String(n)));"
+            "if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(n)}catch(x){}})())});\n").encode())
     open(os.path.join(out, "sw.js"), "w").write("""const C='club-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icons/icon-192.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

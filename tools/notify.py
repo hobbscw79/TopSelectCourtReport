@@ -136,7 +136,7 @@ def send(cfg):
                 filters.append({"field": "tag", "key": slug, "relation": "=", "value": "1"})
             who = {"include_subscription_ids": n["subscriptions"]} if n.get("subscriptions") else {"filters": filters}
             body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"]}, "contents": {"en": n["body"]},
-                    "url": n["url"], "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
+                    "url": n["url"], "priority": 10, "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
             req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json", "Authorization": f"Key {key}"})
             try:
