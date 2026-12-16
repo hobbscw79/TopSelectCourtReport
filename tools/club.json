@@ -24,7 +24,7 @@
  },
  "legacy_root_team": "Top Select 11 Elite",
  "results_overrides": {},
- "site_url": "https://hobbscw79.github.io/TopSelect11Elite/",
+ "site_url": "https://vbcourtreport.com/",
  "league_days": {
   "27SpringUL": {
    "2027-01-23": "Week 1",
@@ -34,5 +34,10 @@
   }
  },
  "league_note": "League dates from the 11 Elite coach schedule; other age groups' league days may differ.",
- "goatcounter_code": "topselectcourtreport"
+ "goatcounter_code": "topselectcourtreport",
+ "custom_domain": "vbcourtreport.com",
+ "notice": {
+  "text": "📍 <b>New address: vbcourtreport.com</b>. If you saved this site to your home screen, delete the old icon and add it again from here, then tap ☆ on your team.",
+  "until": "2027-01-17"
+ }
 }

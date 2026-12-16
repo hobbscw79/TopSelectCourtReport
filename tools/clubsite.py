@@ -368,7 +368,17 @@ def add_disclaimer(cfg, html_page):
     return html_page.replace("</body>", disclaimer(cfg) + "</body>", 1)
 
 
+def notice(cfg):
+    """Temporary banner (e.g. a new web address), shown until cfg notice.until."""
+    n = cfg.get("notice") or {}
+    if not n.get("text") or (n.get("until") and today(cfg).isoformat() > n["until"]):
+        return ""
+    return ('<div class="notice" style="margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(242,193,78,.12);border:1px solid var(--gold);'
+            f'color:var(--ink);font-size:15px;line-height:1.4">{n["text"]}</div>')
+
+
 def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
+    body = body.replace("<main>", "<main>" + notice(cfg), 1)
     img = (cfg.get("site_url") or "").rstrip("/") + "/icons/share.png"
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
@@ -723,6 +733,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL
 e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./'))))});
 """)
     open(os.path.join(out, ".nojekyll"), "w").write("")
+    if cfg.get("custom_domain"):
+        write_bytes(os.path.join(out, "CNAME"), (cfg["custom_domain"].strip() + "\n").encode())
 
 
 # ------------------------------------------------------------------ build
