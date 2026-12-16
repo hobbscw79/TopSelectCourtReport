@@ -14,6 +14,7 @@ import concurrent.futures as cf, datetime, html, json, os, re, shutil, sys, urll
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tournament as T  # noqa: E402
+import notify as N  # noqa: E402
 
 API = "https://eventslegacy.ottoevent.ai/api/esw"
 esc = T.esc
@@ -378,6 +379,41 @@ def notice(cfg):
             f'color:var(--ink);font-size:15px;line-height:1.4">{n["text"]}</div>')
 
 
+ALERTBOX = ('<div class="inst alerts" id="alertbox" hidden><b>🔔 Game-day alerts</b><p id="alertmsg">Get a notification when schedules post, '
+            'tickets go on sale or a court changes, for the teams in My teams.</p><button id="alertbtn" hidden>Turn on alerts</button></div>')
+
+
+def push_js(cfg):
+    """OneSignal web push: a 'Turn on alerts' button; each starred team (My teams) is a tag <slug>=1 that tools/notify.py targets."""
+    app = (cfg.get("onesignal_app_id") or "").strip()
+    if not app:
+        return ""
+    return ('<!--push--><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>'
+            "window.OneSignalDeferred=window.OneSignalDeferred||[];"
+            "OneSignalDeferred.push(async function(OS){await OS.init({appId:" + json.dumps(app) + ",serviceWorkerPath:'/sw.js',serviceWorkerParam:{scope:'/'},"
+            "notifyButton:{enable:false}});window.tsOS=OS;try{OS.User.PushSubscription.addEventListener('change',function(){tsAlertsSync();tsAlertsUI()})}catch(e){}tsAlertsSync();tsAlertsUI()});"
+            "function tsMy(){var a=[];try{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}catch(e){}if(!Array.isArray(a))a=[];if(!a.length){try{var o=localStorage.getItem('myTeam');if(o)a=[o]}catch(e){}}return a}"
+            "function tsOn(){var OS=window.tsOS;return !!(OS&&OS.User&&OS.User.PushSubscription.optedIn&&window.Notification&&Notification.permission==='granted')}"
+            "window.tsAlertsSync=async function(){var OS=window.tsOS;if(!tsOn())return;var my=tsMy(),cur={};try{cur=(await OS.User.getTags())||{}}catch(e){}"
+            "var rm=Object.keys(cur).filter(function(k){return cur[k]==='1'&&my.indexOf(k)<0}),add={},n=0;my.forEach(function(k){if(cur[k]!=='1'){add[k]='1';n++}});"
+            "try{if(rm.length)await OS.User.removeTags(rm);if(n)await OS.User.addTags(add)}catch(e){}};"
+            "window.tsAlertsUI=function(){var box=document.getElementById('alertbox');if(!box)return;var btn=document.getElementById('alertbtn'),msg=document.getElementById('alertmsg');box.hidden=false;"
+            "var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;"
+            "if(ios&&!sa){btn.hidden=true;msg.textContent='On iPhone, alerts work from the home-screen app: tap Share, then \"Add to Home Screen\", open it from there and turn on alerts.';return}"
+            "if(!('Notification' in window)||!('serviceWorker' in navigator)){btn.hidden=true;msg.textContent='This browser cannot show alerts.';return}"
+            "btn.hidden=false;var my=tsMy();"
+            "if(tsOn()){btn.textContent='🔔 Alerts are on';btn.setAttribute('aria-pressed','true');msg.textContent=my.length?'You will get schedule, ticket and court-change alerts for the teams in My teams. Tap to turn them off.':'Alerts are on. Star ☆ a team to choose which alerts you get.'}"
+            "else{btn.textContent='Turn on alerts';btn.setAttribute('aria-pressed','false');msg.textContent=Notification.permission==='denied'?'Alerts are blocked for this site. Allow notifications for it in your phone or browser settings, then try again.':"
+            "'Get a notification when schedules post, tickets go on sale or a court changes, for the teams in My teams.'}};"
+            "document.addEventListener('click',async function(e){if(!e.target.closest||!e.target.closest('#alertbtn'))return;var OS=window.tsOS;if(!OS)return;"
+            "if(tsOn()){try{await OS.User.PushSubscription.optOut()}catch(x){}tsAlertsUI();return}"
+            "var me=window.tsAlertTeam,my=tsMy();if(me&&my.indexOf(me)<0){my.push(me);try{localStorage.setItem('myTeams',JSON.stringify(my))}catch(x){}document.dispatchEvent(new Event('myteams'))}"
+            "try{await OS.Notifications.requestPermission();if(Notification.permission==='granted')await OS.User.PushSubscription.optIn()}catch(x){}"
+            "await tsAlertsSync();tsAlertsUI();var g=window.goatcounter;if(tsOn()&&g&&g.count)g.count({path:'event/alerts-on',title:document.title,event:true})});"
+            "addEventListener('load',function(){tsAlertsUI()});"
+            "</script><!--/push-->")
+
+
 def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
     body = body.replace("<main>", "<main>" + notice(cfg), 1)
     img = (cfg.get("site_url") or "").rstrip("/") + "/icons/share.png"
@@ -385,7 +421,7 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats--></body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}</body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -463,6 +499,7 @@ def club_hub(cfg, teams):
 <div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
 <main><div class="cols"><div>
 <section id="mine" hidden><h2 id="mineh">My teams</h2><div id="minel"></div></section>
+{ALERTBOX if cfg.get("onesignal_app_id") else ""}
 {INSTALL}
 {wk_sec}
 </div><div>
@@ -520,6 +557,7 @@ def team_hub(cfg, tm, all_teams):
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>
 <button class="star" id="star" aria-pressed="false">☆ Add to My teams</button></div></header>
 <main>
+{ALERTBOX if cfg.get("onesignal_app_id") else ""}
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
 <div class="cols even"><div>
 <div class="pick"><label for="tsel">Pick a tournament</label><select id="tsel">{team_options(cfg, tm, None, "")}</select></div>
@@ -529,7 +567,8 @@ def team_hub(cfg, tm, all_teams):
 <script>{{const go=s=>s.addEventListener('change',()=>location.href=s.value);go(document.getElementById('tsel'));go(document.getElementById('tm'));
 """ + MYJS + f"""const b=document.getElementById('star'),me={json.dumps(tm['slug'])};
 const show=()=>{{const on=myGet().includes(me);b.setAttribute('aria-pressed',on);b.textContent=on?'★ In My teams':'☆ Add to My teams'}};show();
-b.addEventListener('click',()=>{{let a=myGet();a=a.includes(me)?a.filter(x=>x!==me):a.concat(me);mySet(a);show()}})}}</script>"""
+window.tsAlertTeam=me;document.addEventListener('myteams',show);
+b.addEventListener('click',()=>{{let a=myGet();a=a.includes(me)?a.filter(x=>x!==me):a.concat(me);mySet(a);show();window.tsAlertsSync&&tsAlertsSync();window.tsAlertsUI&&tsAlertsUI()}})}}</script>"""
     return page(cfg, f'{tm["name"]} · {cfg["season"]}', "../../", body, f'{tm["name"]}: schedule, locations and live tournament results.', tm=tm)
 
 
@@ -548,6 +587,9 @@ def inject_nav(cfg, html_page, tm, t):
     html_page = re.sub(r"<!--stats-->.*?<!--/stats-->", "", html_page, flags=re.S)
     if "</body>" in html_page and analytics(cfg):
         html_page = html_page.replace("</body>", f"<!--stats-->{analytics(cfg)}<!--/stats--></body>", 1)
+    html_page = re.sub(r"<!--push-->.*?<!--/push-->", "", html_page, flags=re.S)
+    if push_js(cfg) and "</body>" in html_page:
+        html_page = html_page.replace("</body>", push_js(cfg) + "</body>", 1)
     html_page = add_disclaimer(cfg, html_page)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
@@ -727,7 +769,8 @@ def app_files(cfg, out, teams=None):
                "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
                          {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
               open(os.path.join(out, "manifest.webmanifest"), "w"), indent=1)
-    open(os.path.join(out, "sw.js"), "w").write("""const C='club-v2';
+    push = "importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');\n" if (cfg.get("onesignal_app_id") or "").strip() else ""
+    open(os.path.join(out, "sw.js"), "w").write(push + """const C='club-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icons/icon-192.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -757,6 +800,8 @@ def build(cfg, out, force_results=False):
     teams, reg = model(cfg)
     resolve_api_ids(cfg, reg)
     T.FOCUS_CLUB = cfg["club_match"][0]
+    alerts = N.Alerts(cfg)
+    tix_by_event = {}
     d = today(cfg)
     rp = os.path.join(data_dir(cfg), "results.json")
     results = json.load(open(rp)) if os.path.exists(rp) else {}
@@ -770,6 +815,12 @@ def build(cfg, out, force_results=False):
         for t in tm["tournaments"]:
             e = reg["events"].get(t.get("event") or "", {})
             t["api_id"] = e.get("api_id") or t.get("api_id")
+            if t["end"] >= d.isoformat():
+                if t.get("ext_url"):
+                    alerts.aes(tm, t)
+                if t.get("tickets") and active(cfg, tm):
+                    g = tix_by_event.setdefault(t.get("event") or t["key"], [nice(t["name"].split(" · ")[0]), [], t["tickets"]])
+                    g[1].append(tm["slug"])
             r = results.get(f'{t["key"]}|{tm["name"]}')
             if r:
                 t.update({k: v for k, v in r.items() if k in ("result", "record", "page") and v})
@@ -786,6 +837,11 @@ def build(cfg, out, force_results=False):
                 data = cache[k]
                 if data and data["rounds"]:
                     t["page"] = True
+                    if d <= datetime.date.fromisoformat(t["end"]):
+                        try:
+                            alerts.otto(tm, t, data)
+                        except Exception as ex:
+                            print("  alert check failed", t["name"], ex)
                     live_now = live_now or status(cfg, t) == "live"
                     me = tm["name"].lower()
                     over = (data["done"] and not t.get("league")) or d > datetime.date.fromisoformat(t["end"]) + datetime.timedelta(days=1)
@@ -830,6 +886,8 @@ def build(cfg, out, force_results=False):
                 write(os.path.join(out, t["legacy_slug"], "index.html"), redirect(f'../teams/{lt["slug"]}/{t["slug"]}/'))
                 if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
+    alerts.tickets({k: tuple(v) for k, v in tix_by_event.items()})
+    alerts.save()
     app_files(cfg, out, teams)
     write(os.path.join(out, "status.json"), json.dumps(site_status(cfg, teams, reg, live_now, fails), indent=1, sort_keys=True))
     write(os.path.join(out, "admin", "index.html"), admin_page(cfg))

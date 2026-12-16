@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+Push alerts for the club site (OneSignal web push). Parents get alerts only for the teams they star in My teams
+(each starred team is a OneSignal tag: <team-slug> = "1").
+
+Alerts (each sent once):
+  posted   OTTO pools/schedule posted for a team's tournament (with its first match)
+  court    a match moved to another court (OTTO; AES via the hourly check in the owner's Chrome)
+  time     a match moved to another time (OTTO)
+  tickets  spectator tickets went on sale for a tournament
+
+build() in clubsite.py calls detect_* while it builds and writes data/outbox.json; then
+  python3 tools/notify.py send [club.json]
+delivers the outbox (needs the ONESIGNAL_API_KEY secret; without it, it only logs = dry run) and logs to data/notify_log.json.
+The first run on a new state file only records what it sees, so nothing old is announced.
+"""
+import datetime, json, os, re, sys, urllib.request
+
+
+def team_short(name):
+    return re.sub(r"^Top Select\s+", "", name)
+
+
+def _ours(data, name):
+    me = name.lower()
+    out = []
+    for rname, items in data["rounds"].items():
+        for it in items:
+            for m in it["matches"]:
+                if me in (m["t1"].lower(), m["t2"].lower()):
+                    out.append({"code": m["code"] or f'{rname}|{it["name"]}|{m["dt"]}', "pool": it["name"], "dt": m["dt"], "time": m["time"],
+                                "day": m.get("day", ""), "court": m["court"], "court_full": m.get("court_full") or m["court"],
+                                "opp": m["t2"] if m["t1"].lower() == me else m["t1"], "final": bool(m["win"])})
+    out.sort(key=lambda x: x["dt"])
+    return out
+
+
+class Alerts:
+    def __init__(self, cfg):
+        self.dir = os.path.join(cfg["_dir"], "data")
+        self.sp = os.path.join(self.dir, "notify_state.json")
+        self.fresh = not os.path.exists(self.sp)          # first run: record only, announce nothing
+        self.state = json.load(open(self.sp)) if not self.fresh else {}
+        self.out = []
+        self.base = (cfg.get("site_url") or "").rstrip("/") + "/"
+        self.on = bool((cfg.get("onesignal_app_id") or "").strip())
+
+    def _say(self, teams, title, body, url, kind, uid):
+        if not self.fresh:
+            self.out.append({"teams": sorted(set(teams)), "title": title, "body": body, "url": url, "kind": kind, "id": uid})
+
+    # ---- OTTO: schedule posted, court and time changes, per team
+    def otto(self, tm, t, data):
+        key = f'{t["key"]}|{tm["name"]}'
+        st = self.state.setdefault("m", {}).setdefault(key, {})
+        ms = _ours(data, tm["name"])
+        if not ms:
+            return
+        url = f'{self.base}teams/{tm["slug"]}/{t["slug"]}/'
+        title = f'{team_short(tm["name"])} · {t.get("short") or t["name"]}'
+        seen = st.setdefault("seen", {})
+        if not st.get("posted"):
+            st["posted"] = True
+            if not any(m["final"] for m in ms) and not data.get("done"):
+                m = ms[0]
+                self._say([tm["slug"]], title, f'Schedule is posted. First match {m["day"]} {m["time"]} · {m["court"]} vs {m["opp"]}', url, "posted", f"{key}|posted")
+        for m in ms:
+            s = seen.get(m["code"])
+            if s and not m["final"]:
+                if s.get("court") and m["court"] and s["court"] != m["court"]:
+                    self._say([tm["slug"]], title, f'Court change: {m["time"]} match vs {m["opp"]} is now on {m["court"]} (was {s["court"]})', url, "court",
+                              f'{key}|court|{m["code"]}|{m["court"]}')
+                if s.get("dt") and s["dt"] != m["dt"]:
+                    was = datetime.datetime.fromtimestamp(s["dt"] / 1000, datetime.timezone.utc).strftime("%-I:%M %p").replace("AM", "am").replace("PM", "pm")
+                    self._say([tm["slug"]], title, f'Time change: match vs {m["opp"]} is now {m["day"]} {m["time"]} on {m["court"]} (was {was})', url, "time",
+                              f'{key}|time|{m["code"]}|{m["dt"]}')
+            seen[m["code"]] = {"court": m["court"], "dt": m["dt"]}
+
+    # ---- AES: the hourly check writes "next" like "Sat 2:00 pm · Court 5 · vs X"; alert when the court for the same match changes
+    def aes(self, tm, t):
+        nxt = t.get("next") or ""
+        key = f'{t["key"]}|{tm["name"]}'
+        st = self.state.setdefault("aes", {})
+        parts = [p.strip() for p in nxt.split("·")]
+        court = next((p for p in parts if p.lower().startswith("court")), "")
+        match = " · ".join(p for p in parts if not p.lower().startswith("court") and not p.lower().startswith("works"))
+        old = st.get(key) or {}
+        if nxt and old.get("match") == match and old.get("court") and court and old["court"] != court and "tbd" not in court.lower():
+            self._say([tm["slug"]], f'{team_short(tm["name"])} · {t.get("short") or t["name"]}', f'Court change: {match} is now on {court} (was {old["court"]})',
+                      f'{self.base}teams/{tm["slug"]}/{t["slug"]}/', "court", f"{key}|aes-court|{match}|{court}")
+        if nxt:
+            st[key] = {"match": match, "court": court}
+
+    # ---- tickets on sale: one alert per tournament, to every team in it
+    def tickets(self, by_event):
+        st = self.state.setdefault("tickets", {})
+        for ev, (name, teams, tix) in by_event.items():
+            if tix and not st.get(ev):
+                st[ev] = True
+                self._say(teams, name, "Spectator tickets are on sale now. Tap to buy.", tix, "tickets", f"{ev}|tickets")
+
+    def save(self):
+        os.makedirs(self.dir, exist_ok=True)
+        json.dump(self.state, open(self.sp, "w"), indent=1, sort_keys=True)
+        ob = os.path.join(self.dir, "outbox.json")
+        old = json.load(open(ob)) if os.path.exists(ob) else []
+        if self.out or old:
+            json.dump(old + self.out, open(ob, "w"), indent=1)
+        if self.fresh:
+            print("alerts: first run, state recorded (nothing announced)")
+        elif self.out:
+            print(f"alerts: {len(self.out)} queued")
+
+
+# ------------------------------------------------------------------ delivery
+def send(cfg):
+    d = os.path.join(cfg["_dir"], "data")
+    ob = os.path.join(d, "outbox.json"); lg = os.path.join(d, "notify_log.json")
+    outbox = json.load(open(ob)) if os.path.exists(ob) else []
+    if not outbox:
+        print("no alerts"); return
+    key = os.environ.get("ONESIGNAL_API_KEY", "").strip()
+    app = (cfg.get("onesignal_app_id") or "").strip()
+    log = json.load(open(lg)) if os.path.exists(lg) else []
+    sent_ids = {x["id"] for x in log}
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    for n in outbox:
+        if n["id"] in sent_ids:
+            continue
+        status = "dry-run (no API key or app id)"
+        if key and app:
+            filters = []
+            for i, slug in enumerate(n["teams"][:90]):
+                if i:
+                    filters.append({"operator": "OR"})
+                filters.append({"field": "tag", "key": slug, "relation": "=", "value": "1"})
+            body = {"app_id": app, "target_channel": "push", "filters": filters, "headings": {"en": n["title"]}, "contents": {"en": n["body"]},
+                    "url": n["url"], "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
+            req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json", "Authorization": f"Key {key}"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    res = json.loads(r.read() or b"{}")
+                status = "sent" if res.get("id") else f'not sent: {res.get("errors")}'
+            except Exception as ex:
+                status = f"error: {str(ex)[:120]}"
+        print(f"[{status}] {n['title']}: {n['body']}")
+        log.append({**n, "at": stamp, "status": status})
+    json.dump(log[-300:], open(lg, "w"), indent=1)
+    json.dump([], open(ob, "w"))
+
+
+def test(cfg, slug):
+    """Send one test alert to followers of a team (used once, to check delivery)."""
+    if not re.fullmatch(r"[a-z0-9-]{1,60}", slug or ""):
+        print("test: bad team slug"); return
+    d = os.path.join(cfg["_dir"], "data"); os.makedirs(d, exist_ok=True)
+    ob = os.path.join(d, "outbox.json")
+    old = json.load(open(ob)) if os.path.exists(ob) else []
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
+    old.append({"teams": [slug], "title": f'{cfg["site_title"]}', "body": "Test alert: alerts are working for this team.",
+                "url": (cfg.get("site_url") or "").rstrip("/") + f"/teams/{slug}/", "kind": "test", "id": f"test|{slug}|{stamp}"})
+    json.dump(old, open(ob, "w"), indent=1)
+    send(cfg)
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import clubsite
+    cmd = sys.argv[1]
+    cfg = clubsite.load_cfg(sys.argv[2] if len(sys.argv) > 2 and sys.argv[2].endswith(".json") else None)
+    if cmd == "send":
+        send(cfg)
+    elif cmd == "test":
+        test(cfg, sys.argv[-1])

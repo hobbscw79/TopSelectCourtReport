@@ -9,6 +9,10 @@ on:
         description: "Rescan registration lists first"
         type: boolean
         default: false
+      test_alert:
+        description: "Send a test alert to followers of this team (team slug, e.g. 11-elite)"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -34,6 +38,14 @@ jobs:
       - name: Build site
         if: steps.due.outputs.run == 'yes'
         run: python tools/clubsite.py build tools/club.json .
+      - name: Send alerts
+        if: steps.due.outputs.run == 'yes'
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: |
+          python tools/notify.py send tools/club.json
+          if [ -n "$TEST_ALERT" ]; then python tools/notify.py test tools/club.json "$TEST_ALERT"; fi
       - name: Publish changes
         if: steps.due.outputs.run == 'yes'
         run: |
