@@ -422,6 +422,17 @@ def push_js(cfg):
             "</script><!--/push-->")
 
 
+I18N_HEAD = ("<!--i18n--><script>(function(){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';"
+             "if(/^es\\b/i.test(l)){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500)}})()</script>"
+             "<style>html.i18n-wait body{visibility:hidden}</style><script src=\"/i18n.js\" defer></script><!--/i18n-->")
+
+
+def add_i18n(html_page):
+    """Spanish when the phone is set to Spanish (tools/i18n.js); safe to call again on a page that has it."""
+    html_page = re.sub(r"<!--i18n-->.*?<!--/i18n-->", "", html_page, flags=re.S)
+    return html_page.replace("</head>", I18N_HEAD + "</head>", 1)
+
+
 def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
     body = body.replace("<main>", "<main>" + notice(cfg), 1)
     img = (cfg.get("site_url") or "").rstrip("/") + "/icons/share.png"
@@ -429,7 +440,7 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}</body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}</body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -600,6 +611,7 @@ def inject_nav(cfg, html_page, tm, t):
     if push_js(cfg) and "</body>" in html_page:
         html_page = html_page.replace("</body>", push_js(cfg) + "</body>", 1)
     html_page = add_disclaimer(cfg, html_page)
+    html_page = add_i18n(html_page)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
     html_page = re.sub(r"<title>.*?</title>", f"<title>{esc(ttl)}</title>", html_page, count=1, flags=re.S)
@@ -793,6 +805,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL
 e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./'))))});
 """)
     open(os.path.join(out, ".nojekyll"), "w").write("")
+    write_bytes(os.path.join(out, "i18n.js"), open(os.path.join(HERE, "i18n.js"), "rb").read())
     if cfg.get("custom_domain"):
         write_bytes(os.path.join(out, "CNAME"), (cfg["custom_domain"].strip() + "\n").encode())
 
@@ -874,11 +887,14 @@ def build(cfg, out, force_results=False):
                         t["result"] = t.get("result") or result_text(rank); t["record"] = t.get("record") or rec or ""
                         results[f'{t["key"]}|{tm["name"]}'] = {"done": True, "page": True, "result": t["result"], "record": t["record"]}
                     changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, T.render_phone(data, tm["name"], uris), tm, t))
-                    changed += write(os.path.join(folder, "bracket", "index.html"), add_disclaimer(cfg, T.render_bracket(data, tm["name"], uris)).replace("</body>", analytics(cfg) + "</body>", 1))
+                    changed += write(os.path.join(folder, "bracket", "index.html"), add_i18n(add_disclaimer(cfg, T.render_bracket(data, tm["name"], uris))).replace("</body>", analytics(cfg) + "</body>", 1))
                     continue
             if t.get("page") and os.path.exists(os.path.join(folder, "index.html")):
                 p = os.path.join(folder, "index.html")  # keep the finished results page, refresh its menu
                 changed += write(p, inject_nav(cfg, open(p).read(), tm, t))
+                bp = os.path.join(folder, "bracket", "index.html")
+                if os.path.exists(bp):
+                    changed += write(bp, add_i18n(open(bp).read()))
                 continue
             t["page"] = False
             changed += write(os.path.join(folder, "index.html"), inject_nav(cfg, pending_page(cfg, tm, t), tm, t))

@@ -17,6 +17,16 @@ The first run on a new state file only records what it sees, so nothing old is a
 import datetime, json, os, re, sys, urllib.request
 
 
+_DAY = {"Mon": "lun", "Tue": "mar", "Wed": "mié", "Thu": "jue", "Fri": "vie", "Sat": "sáb", "Sun": "dom"}
+
+
+def es(s):
+    """Day names, am/pm and 'Ct' in Spanish (for the Spanish copy of an alert)."""
+    s = re.sub(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b", lambda m: _DAY[m.group(1)], s or "")
+    s = re.sub(r"(\d{1,2}:\d{2}) ?(am|pm)\b", lambda m: m.group(1) + (" a. m." if m.group(2) == "am" else " p. m."), s)
+    return re.sub(r"\bCt (\w+)", r"Cancha \1", s)
+
+
 def team_short(name):
     return re.sub(r"^Top Select\s+", "", name)
 
@@ -45,9 +55,9 @@ class Alerts:
         self.base = (cfg.get("site_url") or "").rstrip("/") + "/"
         self.on = bool((cfg.get("onesignal_app_id") or "").strip())
 
-    def _say(self, teams, title, body, url, kind, uid):
+    def _say(self, teams, title, body, url, kind, uid, body_es=""):
         if not self.fresh:
-            self.out.append({"teams": sorted(set(teams)), "title": title, "body": body, "url": url, "kind": kind, "id": uid})
+            self.out.append({"teams": sorted(set(teams)), "title": title, "body": body, "body_es": body_es, "url": url, "kind": kind, "id": uid})
 
     # ---- OTTO: schedule posted, court and time changes, per team
     def otto(self, tm, t, data):
@@ -63,17 +73,18 @@ class Alerts:
             st["posted"] = True
             if not any(m["final"] for m in ms) and not data.get("done"):
                 m = ms[0]
-                self._say([tm["slug"]], title, f'Schedule is posted. First match {m["day"]} {m["time"]} · {m["court"]} vs {m["opp"]}', url, "posted", f"{key}|posted")
+                self._say([tm["slug"]], title, f'Schedule is posted. First match {m["day"]} {m["time"]} · {m["court"]} vs {m["opp"]}', url, "posted", f"{key}|posted",
+                          es(f'Calendario publicado. Primer partido {m["day"]} {m["time"]} · {m["court"]} vs {m["opp"]}'))
         for m in ms:
             s = seen.get(m["code"])
             if s and not m["final"]:
                 if s.get("court") and m["court"] and s["court"] != m["court"]:
                     self._say([tm["slug"]], title, f'Court change: {m["time"]} match vs {m["opp"]} is now on {m["court"]} (was {s["court"]})', url, "court",
-                              f'{key}|court|{m["code"]}|{m["court"]}')
+                              f'{key}|court|{m["code"]}|{m["court"]}', es(f'Cambio de cancha: el partido de las {m["time"]} vs {m["opp"]} ahora es en {m["court"]} (antes {s["court"]})'))
                 if s.get("dt") and s["dt"] != m["dt"]:
                     was = datetime.datetime.fromtimestamp(s["dt"] / 1000, datetime.timezone.utc).strftime("%-I:%M %p").replace("AM", "am").replace("PM", "pm")
                     self._say([tm["slug"]], title, f'Time change: match vs {m["opp"]} is now {m["day"]} {m["time"]} on {m["court"]} (was {was})', url, "time",
-                              f'{key}|time|{m["code"]}|{m["dt"]}')
+                              f'{key}|time|{m["code"]}|{m["dt"]}', es(f'Cambio de horario: el partido vs {m["opp"]} ahora es {m["day"]} {m["time"]} en {m["court"]} (antes {was})'))
             seen[m["code"]] = {"court": m["court"], "dt": m["dt"]}
 
     # ---- AES: the hourly check writes "next" like "Sat 2:00 pm · Court 5 · vs X"; alert when the court for the same match changes
@@ -87,7 +98,8 @@ class Alerts:
         old = st.get(key) or {}
         if nxt and old.get("match") == match and old.get("court") and court and old["court"] != court and "tbd" not in court.lower():
             self._say([tm["slug"]], f'{team_short(tm["name"])} · {t.get("short") or t["name"]}', f'Court change: {match} is now on {court} (was {old["court"]})',
-                      f'{self.base}teams/{tm["slug"]}/{t["slug"]}/', "court", f"{key}|aes-court|{match}|{court}")
+                      f'{self.base}teams/{tm["slug"]}/{t["slug"]}/', "court", f"{key}|aes-court|{match}|{court}",
+                      es(f'Cambio de cancha: {match} ahora es en {court.replace("Court", "Cancha")} (antes {old["court"].replace("Court", "Cancha")})'))
         if nxt:
             st[key] = {"match": match, "court": court}
 
@@ -97,7 +109,8 @@ class Alerts:
         for ev, (name, teams, tix) in by_event.items():
             if tix and not st.get(ev):
                 st[ev] = True
-                self._say(teams, name, "Spectator tickets are on sale now. Tap to buy.", tix, "tickets", f"{ev}|tickets")
+                self._say(teams, name, "Spectator tickets are on sale now. Tap to buy.", tix, "tickets", f"{ev}|tickets",
+                          "Las entradas para espectadores ya están a la venta. Toca para comprar.")
 
     def save(self):
         os.makedirs(self.dir, exist_ok=True)
@@ -135,7 +148,7 @@ def send(cfg):
                     filters.append({"operator": "OR"})
                 filters.append({"field": "tag", "key": slug, "relation": "=", "value": "1"})
             who = {"include_subscription_ids": n["subscriptions"]} if n.get("subscriptions") else {"filters": filters}
-            body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"]}, "contents": {"en": n["body"]},
+            body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"], "es": n["title"]}, "contents": {"en": n["body"], **({"es": n["body_es"]} if n.get("body_es") else {})},
                     "url": n["url"], "priority": 10, "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
             req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json", "Authorization": f"Key {key}"})
@@ -156,10 +169,10 @@ def test(cfg, who):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
     base = (cfg.get("site_url") or "").rstrip("/") + "/"
     if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", who or ""):
-        n = {"teams": [], "subscriptions": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working on this phone.",
+        n = {"teams": [], "subscriptions": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working on this phone.", "body_es": "Alerta de prueba: las alertas funcionan en este teléfono.",
              "url": base, "kind": "test", "id": f"test|device|{stamp}"}
     elif re.fullmatch(r"[a-z0-9-]{1,60}", who or ""):
-        n = {"teams": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working for this team.",
+        n = {"teams": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working for this team.", "body_es": "Alerta de prueba: las alertas funcionan para este equipo.",
              "url": base + f"teams/{who}/", "kind": "test", "id": f"test|{who}|{stamp}"}
     else:
         print("test: not a subscription id or team slug"); return
