@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       test_alert:
-        description: "Send a test alert to followers of this team (team slug, e.g. 11-elite)"
+        description: "Send a test alert: a OneSignal Subscription ID (one phone only) or a team slug (all its followers)"
         type: string
         default: ""
 permissions:

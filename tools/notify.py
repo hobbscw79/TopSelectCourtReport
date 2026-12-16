@@ -134,7 +134,8 @@ def send(cfg):
                 if i:
                     filters.append({"operator": "OR"})
                 filters.append({"field": "tag", "key": slug, "relation": "=", "value": "1"})
-            body = {"app_id": app, "target_channel": "push", "filters": filters, "headings": {"en": n["title"]}, "contents": {"en": n["body"]},
+            who = {"include_subscription_ids": n["subscriptions"]} if n.get("subscriptions") else {"filters": filters}
+            body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"]}, "contents": {"en": n["body"]},
                     "url": n["url"], "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
             req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json", "Authorization": f"Key {key}"})
@@ -150,16 +151,22 @@ def send(cfg):
     json.dump([], open(ob, "w"))
 
 
-def test(cfg, slug):
-    """Send one test alert to followers of a team (used once, to check delivery)."""
-    if not re.fullmatch(r"[a-z0-9-]{1,60}", slug or ""):
-        print("test: bad team slug"); return
+def test(cfg, who):
+    """Send one test alert. who = a OneSignal Subscription ID (that one phone only) or a team slug (everyone following that team)."""
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
+    base = (cfg.get("site_url") or "").rstrip("/") + "/"
+    if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", who or ""):
+        n = {"teams": [], "subscriptions": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working on this phone.",
+             "url": base, "kind": "test", "id": f"test|device|{stamp}"}
+    elif re.fullmatch(r"[a-z0-9-]{1,60}", who or ""):
+        n = {"teams": [who], "title": cfg["site_title"], "body": "Test alert: alerts are working for this team.",
+             "url": base + f"teams/{who}/", "kind": "test", "id": f"test|{who}|{stamp}"}
+    else:
+        print("test: not a subscription id or team slug"); return
     d = os.path.join(cfg["_dir"], "data"); os.makedirs(d, exist_ok=True)
     ob = os.path.join(d, "outbox.json")
     old = json.load(open(ob)) if os.path.exists(ob) else []
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
-    old.append({"teams": [slug], "title": f'{cfg["site_title"]}', "body": "Test alert: alerts are working for this team.",
-                "url": (cfg.get("site_url") or "").rstrip("/") + f"/teams/{slug}/", "kind": "test", "id": f"test|{slug}|{stamp}"})
+    old.append(n)
     json.dump(old, open(ob, "w"), indent=1)
     send(cfg)
 
