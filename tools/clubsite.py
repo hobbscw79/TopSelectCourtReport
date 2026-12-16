@@ -765,6 +765,7 @@ def build(cfg, out, force_results=False):
     cache = {}
     changed = 0
     live_now = False
+    fails = []
     for tm in teams:
         for t in tm["tournaments"]:
             e = reg["events"].get(t.get("event") or "", {})
@@ -781,7 +782,7 @@ def build(cfg, out, force_results=False):
                     try:
                         cache[k] = T.fetch({"event": t["api_id"], "division": t["division_id"], "overrides": (cfg.get("results_overrides") or {}).get(f"{t['api_id']}-{t['division_id']}", {})})
                     except Exception as ex:
-                        print("  fetch failed", t["name"], t["division"], ex); cache[k] = None
+                        print("  fetch failed", t["name"], t["division"], ex); cache[k] = None; fails.append(f'{t["short"]} {t["division"]}')
                 data = cache[k]
                 if data and data["rounds"]:
                     t["page"] = True
@@ -830,11 +831,141 @@ def build(cfg, out, force_results=False):
                 if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
     app_files(cfg, out, teams)
+    write(os.path.join(out, "status.json"), json.dumps(site_status(cfg, teams, reg, live_now, fails), indent=1, sort_keys=True))
+    write(os.path.join(out, "admin", "index.html"), admin_page(cfg))
     json.dump(results, open(rp, "w"), indent=1, sort_keys=True)
     json.dump({"teams": [{"name": x["name"], "slug": x["slug"], "tournaments": [{k: t.get(k) for k in ("slug", "name", "start", "end", "division", "result", "record", "page")} for t in x["tournaments"]]} for x in teams]},
               open(os.path.join(out, "season.json"), "w"), indent=1)
     print(f"built {len(teams)} teams, {sum(len(x['tournaments']) for x in teams)} tournament pages; {changed} files changed; live now: {live_now}")
     return live_now
+
+
+def site_status(cfg, teams, reg, live_now, fails):
+    """Health snapshot for the admin page. Only fields that change when something real changes (keeps the bot's commits quiet)."""
+    d = today(cfg).isoformat()
+    act = [tm for tm in teams if active(cfg, tm)]
+    otto_ok, otto_err = True, ""
+    probe = next((e for e in sorted(reg["events"].values(), key=lambda e: e["start"]) if e["end"] >= d), None)
+    try:
+        get(f'/{probe.get("api_id") or probe["list_id"]}' if probe else "/events", timeout=20)
+    except Exception as ex:
+        otto_ok, otto_err = False, str(ex)[:160]
+    otto, aes = {}, {}
+    for tm in act:
+        for t in tm["tournaments"]:
+            if t["end"] < d:
+                continue
+            if t.get("event"):
+                e = reg["events"].get(t["event"], {})
+                g = otto.setdefault(t["event"], {"name": nice(t["name"].split(" · ")[0]), "start": e.get("start", t["start"]), "end": e.get("end", t["end"]),
+                                                   "teams": 0, "schedule": bool(e.get("published") or e.get("api_id")), "tickets": bool(e.get("tickets")), "live": False})
+                g.setdefault("_t", set()).add(tm["name"]); g["teams"] = len(g["_t"]); g["live"] = g["live"] or status(cfg, t) == "live"
+            elif t.get("ext_url"):
+                g = aes.setdefault(t["ext_url"], {"name": nice(t["name"]), "start": t["start"], "end": t["end"], "teams": 0, "with_record": 0, "live": False})
+                g["teams"] += 1; g["with_record"] += 1 if (t.get("record") or t.get("next") or t.get("result")) else 0
+                g["live"] = g["live"] or status(cfg, t) == "live"
+    by = lambda x: [{k: v for k, v in g.items() if k != "_t"} for g in sorted(x.values(), key=lambda g: (g["start"], g["name"]))]
+    return {"site_title": cfg["site_title"], "registrations_scanned": reg.get("scanned"), "teams_active": len(act), "teams_total": len(teams),
+            "team_list": [{"slug": tm["slug"], "name": tm["short"]} for tm in act],
+            "live_now": bool(live_now), "otto": {"ok": otto_ok, "error": otto_err, "failed_fetches": sorted(set(fails)), "upcoming": by(otto)},
+            "aes": {"upcoming": by(aes)}}
+
+
+def admin_page(cfg):
+    """Owner dashboard (not linked anywhere, not counted in stats): visitors, site health, OTTO and AES status."""
+    th = cfg["theme"]
+    repo = cfg.get("github_repo", "")
+    gc = (cfg.get("goatcounter_code") or "").strip()
+    return ("""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin · %(title)s</title><link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Court Report Admin"><meta name="theme-color" content="%(bg)s">
+""" % {"title": esc(cfg["site_title"]), "bg": th["bg"]} + FONTS + """<style>
+:root{color-scheme:dark;--bg:%(bg)s;--card:%(card)s;--line:%(line)s;--ink:%(ink)s;--mut:%(mut)s;--gold:%(accent)s;--live:%(live)s;--ok:#5BD69A;--bad:#FF6B6B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+header{background:var(--card);border-bottom:3px solid var(--gold);padding:18px 16px;padding-top:max(18px,env(safe-area-inset-top))}header div{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2{font-family:'Space Grotesk',sans-serif;margin:0}h1{font-size:24px}h2{font-size:17px;margin-bottom:10px}header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 15px Inter,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:14px}@media(min-width:900px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.tile b{display:block;font:700 26px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}.tile small{color:var(--mut);font-size:12.5px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row span:last-child{text-align:right;color:var(--mut)}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%%;margin-right:8px;background:var(--mut)}.ok{background:var(--ok)}.bad{background:var(--bad)}.warn{background:var(--gold)}.lv{background:var(--live)}
+.st{display:flex;align-items:center;font-weight:600}.note{color:var(--mut);font-size:13px;margin:10px 0 0}a{color:var(--gold)}
+table{width:100%%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:12.5px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><div><div><h1>Court Report admin</h1><p id="upd">Loading…</p></div><button id="rf">Refresh</button></div></header>
+<main>
+<section class="wide"><h2>Visitors</h2><div class="tiles" id="vis"></div><p class="note" id="visnote"></p></section>
+<section><h2>Site health</h2><div id="health"></div></section>
+<section><h2>Connections</h2><div id="conn"></div></section>
+<section><h2>OTTO tournaments ahead</h2><div id="otto"></div></section>
+<section><h2>AES tournaments ahead</h2><div id="aes"></div></section>
+<section class="wide"><h2>Views by team</h2><div id="teams"><p class="note">Loading…</p></div></section>
+</main>
+<script>
+const REPO=%(repo)s, GC=%(gc)s, DASH=GC?'https://'+GC+'.goatcounter.com/':'';
+const $=id=>document.getElementById(id);
+const ago=t=>{if(!t)return'—';const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const fd=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const row=(dot,l,r)=>`<div class="row"><span class="st"><i class="dot ${dot}"></i>${l}</span><span>${r}</span></div>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function gcount(path,q){if(!GC)return null;try{const r=await fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json'+(q||''));if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return parseInt(String(j.count).replace(/\\D/g,''))||0}catch(e){return null}}
+const fmt=n=>n===null?'—':n.toLocaleString();
+async function visitors(){
+ const t=today(),wk=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+ const items=[['Visits today','TOTAL','?start='+t],['Visits, last 7 days','TOTAL','?start='+wk],['Visits, all time','TOTAL',''],['New devices (since Dec 16)','event/new-device',''],
+  ['Home-screen app opens','event/app-open',''],['My teams taps','event/my-teams-tap',''],['Ticket taps','event/tickets',''],['AES link taps','event/aes-link',''],
+  ['Directions taps','event/directions',''],['Bracket opens','event/bracket-open',''],['Install taps','event/install-tap',''],['My team card taps','event/my-team-card','']];
+ const v=await Promise.all(items.map(i=>gcount(i[1],i[2])));
+ $('vis').innerHTML=items.map((i,k)=>`<div class="tile"><b>${fmt(v[k])}</b><small>${i[0]}</small></div>`).join('');
+ $('visnote').innerHTML=v.every(x=>x===null)?'Visitor numbers need one GoatCounter setting: Settings → "Allow adding visitor counts on your website". '+(DASH?`<a href="${DASH}">Open GoatCounter</a>`:''):
+  `“Visits” = one person in one sitting. “New devices” ≈ different people (a parent on phone + laptop counts twice). Full detail: <a href="${DASH}">GoatCounter dashboard</a>.`;
+ return v;
+}
+async function gh(path){const r=await fetch('https://api.github.com/repos/'+REPO+path,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
+async function load(){
+ $('upd').textContent='Loading…';
+ let st=null;try{st=await (await fetch('../status.json?'+Date.now(),{cache:'no-store'})).json()}catch(e){}
+ visitors();
+ // health
+ let h='',c='';
+ try{const runs=(await gh('/actions/workflows/update.yml/runs?per_page=20')).workflow_runs||[];
+  const last=runs[0],ok=runs.filter(r=>r.conclusion==='success').length,bad=runs.filter(r=>r.conclusion==='failure').length;
+  const lastok=runs.find(r=>r.conclusion==='success');
+  const stale=lastok?(Date.now()-new Date(lastok.updated_at))/6e4>45:true;
+  h+=row(bad?'bad':stale?'warn':'ok','Automatic updates',last?(last.status!=='completed'?'running now':(last.conclusion==='success'?'last OK ':'last FAILED ')+ago(last.updated_at)):'—');
+  h+=row(bad?'bad':'ok','Last 20 update runs',`${ok} OK${bad?', '+bad+' failed':''}`);
+  const pg=(await gh('/actions/runs?per_page=10')).workflow_runs.find(r=>r.name==='pages build and deployment');
+  if(pg)h+=row(pg.conclusion==='success'?'ok':pg.status!=='completed'?'warn':'bad','Website publish',pg.status!=='completed'?'publishing…':(pg.conclusion==='success'?'OK ':'FAILED ')+ago(pg.updated_at));
+  const cm=await gh('/commits?per_page=1');if(cm[0])h+=row('ok','Last data change',ago(cm[0].commit.committer.date));
+  const ae=await gh('/commits?path=tools/manual_events.json&per_page=1');if(ae[0])c+='@@AES@@'+ae[0].commit.committer.date+'|'+esc(ae[0].commit.message.split('\\n')[0]);
+ }catch(e){h+=row('warn','GitHub status','couldn’t load ('+esc(e.message)+')')}
+ if(st){h+=row(st.live_now?'lv':'ok','Tournament live now',st.live_now?'yes':'no');h+=row('ok','Active teams',st.teams_active+' of '+st.teams_total);
+  h+=row(st.registrations_scanned?((Date.now()-new Date(st.registrations_scanned.replace('Z',':00Z')))/36e5>30?'warn':'ok'):'warn','Daily entry-list scan',st.registrations_scanned?ago(st.registrations_scanned.replace('Z',':00Z')):'—');}
+ $('health').innerHTML=h;
+ // connections
+ let cc='';
+ if(st){cc+=row(st.otto.ok?'ok':'bad','OTTO / SportWrench data',st.otto.ok?'connected':'not reachable: '+esc(st.otto.error));
+  if(st.otto.failed_fetches.length)cc+=row('bad','OTTO results that failed to load',esc(st.otto.failed_fetches.join(', ')));}
+ else cc+=row('warn','OTTO / SportWrench data','status file not built yet');
+ const m=c.match(/@@AES@@([^|]+)\\|(.*)/);
+ cc+=row('ok','AES (link-out + checks in your Chrome)','scheduled checks run on your MacBook');
+ cc+=row(m?'ok':'warn','Last AES update to the site',m?ago(m[1])+' · '+m[2]:'—');
+ cc+=row(GC?'ok':'warn','Visitor stats (GoatCounter)',GC||'off');
+ $('conn').innerHTML=cc;
+ // events
+ const ev=(list,kind)=>list.length?'<table><tr><th>Event</th><th>Dates</th><th class=n>Teams</th><th>'+(kind==='o'?'Schedule':'Results')+'</th></tr>'+list.slice(0,10).map(e=>`<tr><td>${e.live?'<i class="dot lv"></i>':''}${esc(e.name)}</td><td>${fd(e.start)}${e.end===e.start?'':e.end.slice(0,7)===e.start.slice(0,7)?'–'+(+e.end.slice(8)):'–'+fd(e.end)}</td><td class=n>${e.teams}</td><td>${kind==='o'?(e.schedule?'posted':'pending')+(e.tickets?' · 🎟':''):(e.with_record?e.with_record+' of '+e.teams:'—')}</td></tr>`).join('')+'</table>'+(list.length>10?`<p class="note">+${list.length-10} more</p>`:''):'<p class="note">None scheduled.</p>';
+ if(st){$('otto').innerHTML=ev(st.otto.upcoming,'o');$('aes').innerHTML=ev(st.aes.upcoming,'a');
+  const tv=await Promise.all(st.team_list.map(t=>gcount('/teams/'+t.slug)));
+  const rows=st.team_list.map((t,i)=>[t.name,tv[i]]).sort((a,b)=>(b[1]??-1)-(a[1]??-1));
+  $('teams').innerHTML=tv.every(x=>x===null)?'<p class="note">Needs the GoatCounter setting above.</p>':'<table><tr><th>Team</th><th class=n>Team-page visits (new address)</th></tr>'+rows.map(r=>`<tr><td>${esc(r[0])}</td><td class=n>${fmt(r[1])}</td></tr>`).join('')+'</table>';}
+ $('upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+}
+$('rf').addEventListener('click',load);load();setInterval(load,5*60e3);
+</script></body></html>""" % {"bg": th["bg"], "card": th["card"], "line": th["line"], "ink": th["ink"], "mut": th["mut"], "accent": th["accent"], "live": th["live"],
+                              "repo": json.dumps(repo), "gc": json.dumps(gc)})
 
 
 def due(cfg):
