@@ -305,7 +305,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
-.foot{margin-top:28px;color:var(--mut);font-size:13px}
+.foot{margin-top:28px;color:var(--mut);font-size:13px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:960px){main,header>div{max-width:1200px}main{padding:0 32px 48px}header{padding-left:32px;padding-right:32px}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -383,6 +383,9 @@ ALERTBOX = ('<div class="inst alerts" id="alertbox" hidden><b>🔔 Game-day aler
             'tickets go on sale or a court changes, for the teams in My teams.</p><button id="alertbtn" hidden>Turn on alerts</button></div>')
 
 
+ALERTPILL = '<button class="apill" id="alertpill" hidden>🔔 Alerts on</button>'
+
+
 def push_js(cfg):
     """OneSignal web push: a 'Turn on alerts' button; each starred team (My teams) is a tag <slug>=1 that tools/notify.py targets."""
     app = (cfg.get("onesignal_app_id") or "").strip()
@@ -401,12 +404,13 @@ def push_js(cfg):
             "var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;"
             "if(ios&&!sa){btn.hidden=true;msg.textContent='On iPhone, alerts work from the home-screen app: tap Share, then \"Add to Home Screen\", open it from there and turn on alerts.';return}"
             "if(!('Notification' in window)||!('serviceWorker' in navigator)){btn.hidden=true;msg.textContent='This browser cannot show alerts.';return}"
-            "btn.hidden=false;var my=tsMy();"
+            "btn.hidden=false;var my=tsMy(),pill=document.getElementById('alertpill');if(pill)pill.hidden=!tsOn();if(tsOn()&&!window.tsManage){box.hidden=true;return}"
             "if(tsOn()){btn.textContent='🔔 Alerts are on';btn.setAttribute('aria-pressed','true');msg.textContent=my.length?'You will get schedule, ticket and court-change alerts for the teams in My teams. Tap to turn them off.':'Alerts are on. Star ☆ a team to choose which alerts you get.'}"
             "else{btn.textContent='Turn on alerts';btn.setAttribute('aria-pressed','false');msg.textContent=Notification.permission==='denied'?'Alerts are blocked for this site. Allow notifications for it in your phone or browser settings, then try again.':"
             "'Get a notification when schedules post, tickets go on sale or a court changes, for the teams in My teams.'}};"
+            "document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#alertpill'))return;window.tsManage=!window.tsManage;tsAlertsUI();var bx=document.getElementById('alertbox');if(window.tsManage&&bx&&!bx.hidden)bx.scrollIntoView({behavior:'smooth',block:'center'})});"
             "document.addEventListener('click',async function(e){if(!e.target.closest||!e.target.closest('#alertbtn'))return;var OS=window.tsOS;if(!OS)return;"
-            "if(tsOn()){try{await OS.User.PushSubscription.optOut()}catch(x){}tsAlertsUI();return}"
+            "if(tsOn()){try{await OS.User.PushSubscription.optOut()}catch(x){}window.tsManage=false;tsAlertsUI();return}"
             "var me=window.tsAlertTeam,my=tsMy();if(me&&my.indexOf(me)<0){my.push(me);try{localStorage.setItem('myTeams',JSON.stringify(my))}catch(x){}document.dispatchEvent(new Event('myteams'))}"
             "try{await OS.Notifications.requestPermission();if(Notification.permission==='granted')await OS.User.PushSubscription.optIn()}catch(x){}"
             "await tsAlertsSync();tsAlertsUI();var g=window.goatcounter;if(tsOn()&&g&&g.count)g.count({path:'event/alerts-on',title:document.title,event:true})});"
@@ -505,6 +509,7 @@ def club_hub(cfg, teams):
 </div><div>
 <section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
 </div></div>
+{ALERTPILL if cfg.get("onesignal_app_id") else ""}
 <p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
 <script>{{const S={json.dumps(summary)};const myGet=()=>{{let a=[];try{{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}}catch(e){{}}if(!Array.isArray(a))a=[];if(!a.length){{try{{const o=localStorage.getItem('myTeam');if(o)a=[o]}}catch(e){{}}}}return a}};const mySet=a=>{{try{{localStorage.setItem('myTeams',JSON.stringify(a));localStorage.removeItem('myTeam')}}catch(e){{}}}};
@@ -555,7 +560,7 @@ def team_hub(cfg, tm, all_teams):
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
 <header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>
-<button class="star" id="star" aria-pressed="false">☆ Add to My teams</button></div></header>
+<button class="star" id="star" aria-pressed="false">☆ Add to My teams</button>{(" " + ALERTPILL) if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
 {ALERTBOX if cfg.get("onesignal_app_id") else ""}
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
