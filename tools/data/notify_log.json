@@ -46,5 +46,17 @@
   "id": "test|11-elite|202612162201",
   "at": "2026-12-16T22:01Z",
   "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "11-elite"
+  ],
+  "title": "Top Select Court Report",
+  "body": "Test alert: alerts are working for this team.",
+  "url": "https://vbcourtreport.com/teams/11-elite/",
+  "kind": "test",
+  "id": "test|11-elite|202612162205",
+  "at": "2026-12-16T22:05Z",
+  "status": "sent"
  }
 ]
