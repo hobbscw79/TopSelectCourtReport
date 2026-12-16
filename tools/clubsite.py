@@ -319,6 +319,7 @@ def analytics(cfg):
     return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
             "<script>(function(){function ev(n,t){var g=window.goatcounter;if(g&&g.count){g.count({path:'event/'+n,title:t||document.title,event:true})}}"
             "addEventListener('load',function(){if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;try{if(sessionStorage.getItem('appOpen'))return;sessionStorage.setItem('appOpen','1')}catch(e){}setTimeout(function(){ev('app-open')},1500)});"
+            "addEventListener('load',function(){setTimeout(function(){var g=window.goatcounter;if(!(g&&g.count))return;try{if(localStorage.getItem('tsFirstSeen'))return;localStorage.setItem('tsFirstSeen',String(Date.now()))}catch(e){return}ev('new-device')},2000)});"
             "document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',c=a.className||'',id=a.id||'';"
             "if(/tixb/.test(c)||a.closest('.tix'))ev('tickets');else if(/google\\.com\\/maps/.test(h))ev('directions');else if(/advancedeventsystems/.test(h))ev('aes-link');"
             "else if(/bview/.test(c))ev('bracket-open');else if(id==='star')ev('my-teams-tap');else if(id==='instbtn')ev('install-tap');else if(/mine-card/.test(c))ev('my-team-card')},true)})();</script>")
