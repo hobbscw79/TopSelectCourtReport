@@ -82,5 +82,18 @@
   "id": "test|11-elite|202612162213",
   "at": "2026-12-16T22:13Z",
   "status": "sent"
+ },
+ {
+  "teams": [
+   "11-elite"
+  ],
+  "title": "Top Select Court Report",
+  "body": "Test alert: alerts are working for this team.",
+  "body_es": "Alerta de prueba: las alertas funcionan para este equipo.",
+  "url": "https://vbcourtreport.com/teams/11-elite/",
+  "kind": "test",
+  "id": "test|11-elite|202612162250",
+  "at": "2026-12-16T22:50Z",
+  "status": "sent"
  }
 ]
