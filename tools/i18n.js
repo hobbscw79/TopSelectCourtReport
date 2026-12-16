@@ -64,7 +64,8 @@
     "Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.":
       "Elige el equipo de tu hija. Toca ☆ en la página de un equipo para agregarlo a Mis equipos; agrega todos los que sigas.",
     "My teams": "Mis equipos", "My team": "Mi equipo", "Season complete": "Temporada terminada",
-    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Florida ranking": "Ranking de Florida", "First report in January": "Primer reporte en enero", "Pages": "Páginas"
+    "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Florida rankings": "Rankings de Florida", "Florida rankings ›": "Rankings de Florida ›", "USA Volleyball Florida Region · girls": "USA Volleyball, Región Florida · niñas",
+    "The Florida Region posts its first girls ranking report after the first Level I tournament, usually in mid-January. This page fills in automatically.": "La Región Florida publica su primer reporte de ranking de niñas después del primer torneo de Nivel I, normalmente a mediados de enero. Esta página se llena sola.", "Florida ranking": "Ranking de Florida", "First report in January": "Primer reporte en enero", "Pages": "Páginas"
   };
   var TIER = { Gold: "oro", Silver: "plata", Bronze: "bronce", Flight: "nivel", Flights: "niveles" };
   var MON = { Jan: "ene.", Feb: "feb.", Mar: "mar.", Apr: "abr.", May: "may.", Jun: "jun.", Jul: "jul.", Aug: "ago.", Sep: "sep.", Oct: "oct.", Nov: "nov.", Dec: "dic." };
@@ -86,6 +87,13 @@
       return m[0].replace(/Gold|Silver|Bronze|Flights?|Pools|Bracket|Final/g, function (w) { return W[w]; }).replace(" & ", " y "); }],
     [/^of (\d+) in Florida (\d+U)(?: · (.+) bid)?$/, function (m) { return "de " + m[1] + " en Florida " + m[2] + (m[3] ? " · bid " + m[3] : ""); }],
     [/^#(\d+)(?: of (\d+))? nationally \((.+)\)(?: · (.+))?$/, function (m) { return "#" + m[1] + (m[2] ? " de " + m[2] : "") + " a nivel nacional (" + m[3] + ")" + (m[4] ? " · " + dates(m[4]) : ""); }],
+    [/^of (\d+)$/, function (m) { return "de " + m[1]; }],
+    [/^National \((.+)\)$/, function (m) { return "Nacional (" + m[1] + ")"; }],
+    [/^(Open|National|USA|American|Liberty|Freedom|Patriot) bid$/, function (m) { return "bid " + m[1]; }],
+    [/^Report (.+) · (\d+) teams$/, function (m) { return "Reporte " + dates(m[1]) + " · " + m[2] + " equipos"; }],
+    [/^From the Florida Region of USA Volleyball weekly ranking report \($/, function () { return "Del reporte semanal de ranking de la Región Florida de USA Volleyball ("; }],
+    [/^official PDF$/, function () { return "PDF oficial"; }],
+    [/^\)\. Top Select teams in gold; ▲▼ = change since the previous report\.$/, function () { return "). Equipos de Top Select en dorado; ▲▼ = cambio desde el reporte anterior."; }],
     [/^Region ranking · (.+)$/, function (m) { return "Ranking regional · " + dates(m[1]); }],
     [/^Pool (\w+)$/, function (m) { return "Grupo " + m[1]; }],
     [/^(Gold|Silver|Bronze|Flight) Pool (\w+)$/, function (m) { return "Grupo " + TIER[m[1]] + " " + m[2]; }],

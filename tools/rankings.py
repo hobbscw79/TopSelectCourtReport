@@ -85,8 +85,9 @@ def update(cfg, season=None):
         if r:
             ours[norm(alias)] = r
     prev = old.get("teams") if old.get("season") == sc and old.get("report") else old.get("prev", {})
+    prev_codes = {r["code"]: r["rank"] for r in old.get("all") or []} if old.get("season") == sc else {}
     out = {"season": sc, "report": url, "date": date, "fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-           "rows": len(rows), "teams": ours, "prev": prev or {}}
+           "rows": len(rows), "teams": ours, "prev": prev or {}, "all": rows, "prev_codes": prev_codes or old.get("prev_codes", {})}
     json.dump(out, open(p, "w"), indent=1, sort_keys=True)
     print(f"rankings: report {date}: {len(rows)} teams read, {len(ours)} of ours")
 
@@ -101,7 +102,7 @@ def for_team(cfg, name):
     if not r:
         return None
     was = (j.get("prev") or {}).get(norm(name))
-    return {"rank": r["rank"], "of": r["of"], "age": r["age"], "date": j.get("date") or "", "bid": r.get("bid") or "",
+    return {"rank": r["rank"], "of": r["of"], "age": r["age"], "date": j.get("date") or "", "bid": r.get("bid") or "", "code": r.get("code") or "",
             "change": (was["rank"] - r["rank"]) if was and was.get("age") == r["age"] else None}
 
 

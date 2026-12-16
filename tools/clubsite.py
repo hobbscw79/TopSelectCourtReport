@@ -306,7 +306,9 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
-.foot{margin-top:28px;color:var(--mut);font-size:13px}.stats .rk small{display:block;font-size:11px;color:var(--mut)}.stats em{font-style:normal;font-size:13px}.stats em.rup{color:#5BD69A}.stats em.rdn{color:#FF8A80}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
+.foot{margin-top:28px;color:var(--mut);font-size:13px}.rkbox{display:grid;gap:6px;margin-top:14px;max-width:440px}.rkl{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px;row-gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rkn{color:var(--ink);font-size:14px;font-weight:600}.rkv{white-space:nowrap;text-align:right}.rkl b{font:700 20px 'Space Grotesk',sans-serif}.rko{color:var(--mut);font-size:14px}
+.rkl em{font-style:normal;font-size:13px;font-weight:700}.rkl em.rup{color:#5BD69A}.rkl em.rdn{color:#FF8A80}.rkl small{grid-column:1/-1;color:var(--mut);font-size:12px}a.rkl{color:inherit;text-decoration:none}a.rkl:active{border-color:var(--gold)}.rkgo{color:var(--gold);font-weight:700;margin-left:4px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
 .arow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;font-size:15px}.arow[hidden]{display:none}
 .sw{flex:none;position:relative;width:52px;height:32px;border:0;border-radius:99px;background:#3A4F6E;cursor:pointer;padding:0;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true] i{left:23px}.sw:disabled{opacity:.45;cursor:default}
@@ -529,7 +531,7 @@ def club_hub(cfg, teams):
 {INSTALL}
 {wk_sec}
 </div><div>
-<section><h2>Teams</h2><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
+<section><h2>Teams</h2><p style="margin:0 0 10px"><a href="rankings/" style="font-weight:700">Florida rankings ›</a></p><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
 </div></div>
 <p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>
@@ -564,32 +566,77 @@ def team_options(cfg, tm, current, prefix):
 
 
 def rank_stat(cfg, tm):
-    """Florida Region ranking (USAV), from the weekly report: '#4 · Florida 11U of 70', with the change since last week."""
+    """Rankings under the team's stats, one line each: Florida Region (weekly report) and national (AES check)."""
     try:
         r = RK.for_team(cfg, tm["name"])
     except Exception:
         r = None
-    nat = ""
+    a, adate = None, ""
     ap = os.path.join(cfg["_dir"], "aes_rankings.json")   # written by the weekly AES rankings check (owner's Chrome)
     if os.path.exists(ap):
         try:
-            aj = json.load(open(ap)); a = (aj.get("teams") or {}).get(tm["name"])
-            if a and a.get("rank"):
-                nat = (f'<small>#{a["rank"]}' + (f' of {a["of"]}' if a.get("of") else "") + f' nationally ({esc(a.get("list") or "USAV")})'
-                       + (f' · {esc(_md(aj["date"]))}' if aj.get("date") else "") + '</small>')
+            aj = json.load(open(ap)); a = (aj.get("teams") or {}).get(tm["name"]); adate = aj.get("date") or ""
         except Exception:
-            nat = ""
-    if not r:
-        if nat:
-            return f'<span class="rk"><b>National</b>ranking{nat}</span>'
+            a = None
+
+    def line(label, rank, of="", extra="", note="", href=""):
+        tag = f'a class="rkl" href="{esc(href)}"' if href else 'div class="rkl"'
+        return (f'<{tag}><span class="rkn">{esc(label)}</span><span class="rkv"><b>{rank}</b>'
+                + (f' <span class="rko">of {of}</span>' if of else "") + (f' {extra}' if extra else "") + (' <span class="rkgo">›</span>' if href else "") + '</span>'
+                + (f'<small>{esc(note)}</small>' if note else "") + f'</{tag.split()[0]}>')
+    rows = []
+    if r:
+        ch = r.get("change")
+        arrow = (f'<em class="rup">▲{ch}</em>' if ch and ch > 0 else f'<em class="rdn">▼{-ch}</em>' if ch and ch < 0 else "")
+        note = " · ".join(x for x in (f'{r["bid"]} bid' if r.get("bid") else "", _md(r["date"])) if x)
+        rows.append(line(f'Florida {r["age"]}U', f'#{r["rank"]}', r["of"], arrow, note, f'../../rankings/?t={r.get("code", "")}'))
+    if a and a.get("rank"):
+        rows.append(line(f'National ({a.get("list") or "USAV"})', f'#{a["rank"]}', a.get("of") or "", "", _md(adate)))
+    if not rows:
         rp = os.path.join(data_dir(cfg), "rankings.json")
-        waiting = os.path.exists(rp) and not (json.load(open(rp)).get("report"))
-        return '<span class="rk"><b>—</b>Florida ranking<small>First report in January</small></span>' if waiting else ""
-    ch = r.get("change")
-    arrow = (f' <em class="rup">▲{ch}</em>' if ch and ch > 0 else f' <em class="rdn">▼{-ch}</em>' if ch and ch < 0 else "")
-    bid = f' · {esc(r["bid"])} bid' if r.get("bid") else ""
-    return (f'<span class="rk"><b>#{r["rank"]}{arrow}</b>of {r["of"]} in Florida {r["age"]}U{bid}'
-            f'<small>Region ranking · {esc(_md(r["date"]))}</small>{nat}</span>')
+        if os.path.exists(rp) and not json.load(open(rp)).get("report"):
+            rows.append(line("Florida ranking", "—", note="First report in January"))
+    return f'<div class="rkbox">{"".join(rows)}</div>' if rows else ""
+
+
+def rankings_page(cfg):
+    """Full Florida Region girls rankings, one tab per age; ?t=<team code> opens that team's age and scrolls to it."""
+    rp = os.path.join(data_dir(cfg), "rankings.json")
+    j = json.load(open(rp)) if os.path.exists(rp) else {}
+    rows = j.get("all") or []
+    match = [m.lower() for m in cfg["club_match"]]
+    prev = j.get("prev_codes") or {}
+    ages = sorted({r["age"] for r in rows})
+    tabs = "".join(f'<button class="rtab" data-a="{a}" aria-pressed="false">{a}U</button>' for a in ages)
+    tables = []
+    for a in ages:
+        trs = []
+        for r in sorted((x for x in rows if x["age"] == a), key=lambda x: x["rank"]):
+            ours = any(m in r["name"].lower() for m in match)
+            was = prev.get(r["code"]); ch = (was - r["rank"]) if was else 0
+            arrow = f'<em class="rup">▲{ch}</em>' if ch > 0 else (f'<em class="rdn">▼{-ch}</em>' if ch < 0 else "")
+            trs.append(f'<tr id="{esc(r["code"])}"{" class=ours" if ours else ""}><td class="rn">{r["rank"]}</td><td>{esc(r["name"])}'
+                       + (f' <span class="bid">{esc(r["bid"])}</span>' if r.get("bid") else "") + f'</td><td class="rc">{arrow}</td></tr>')
+        tables.append(f'<table class="rt" data-a="{a}" hidden><thead><tr><th>#</th><th>Team</th><th></th></tr></thead><tbody>{"".join(trs)}</tbody></table>')
+    when = _md(j.get("date") or "")
+    head = (f'<header><div><p>USA Volleyball Florida Region · girls</p><h1>Florida rankings</h1>'
+            f'<small style="color:var(--mut)">{"Report " + esc(when) + " · " + str(len(rows)) + " teams" if rows else "First report in January"}</small></div></header>')
+    body = (nav(cfg, "../", "Club") + head + '<style>.rtabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;position:sticky;top:64px;background:var(--bg);z-index:5}'
+            '.rtab{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,sans-serif}'
+            '.rtab[aria-pressed=true]{background:var(--gold);color:#0E1A2B;border-color:var(--gold)}.rt{width:100%;border-collapse:collapse;margin-top:6px}'
+            '.rt td,.rt th{padding:10px 6px;border-top:1px solid var(--line);text-align:left;font-size:15px}.rt th{color:var(--mut);font-size:12.5px;font-weight:600}'
+            '.rn{width:44px;font-variant-numeric:tabular-nums;color:var(--mut)}.rc{width:44px;text-align:right}.rt em{font-style:normal;font-size:13px;font-weight:700}'
+            '.rt em.rup{color:#5BD69A}.rt em.rdn{color:#FF8A80}.rt tr.ours td{color:var(--gold);font-weight:700}.rt tr.me td{background:rgba(242,193,78,.16)}'
+            '.bid{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--ink);font-size:11.5px;font-weight:700}'
+            '.rnote{color:var(--mut);font-size:13px;margin-top:18px}</style>'
+            f'<main><div class="rtabs" id="rtabs">{tabs}</div>{"".join(tables) or "<p class=empty>The Florida Region posts its first girls ranking report after the first Level I tournament, usually in mid-January. This page fills in automatically.</p>"}'
+            + (f'<p class="rnote">From the Florida Region of USA Volleyball weekly ranking report (<a href="{esc(j.get("report") or "")}">official PDF</a>). Top Select teams in gold; ▲▼ = change since the previous report.</p>' if rows else "")
+            + '</main><script>(function(){var q=new URLSearchParams(location.search).get("t")||"",bs=[].slice.call(document.querySelectorAll(".rtab")),ts=[].slice.call(document.querySelectorAll(".rt"));'
+            'function show(a){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.a==a)});ts.forEach(function(t){t.hidden=t.dataset.a!=a})}'
+            'bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.a);scrollTo(0,0)})});'
+            'var row=q&&document.getElementById(q);if(row){show(row.closest("table").dataset.a);row.classList.add("me");setTimeout(function(){row.scrollIntoView({block:"center"})},60)}'
+            'else if(bs.length)show(bs[0].dataset.a)})()</script>')
+    return page(cfg, f'Florida rankings · {cfg["site_title"]}', "../", body, "Florida Region (USA Volleyball) girls rankings, every age group.")
 
 
 def _md(d):
@@ -615,7 +662,7 @@ def team_hub(cfg, tm, all_teams):
     tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
 <header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
-<div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span>{rank_stat(cfg, tm)}</div>
+<div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>{rank_stat(cfg, tm)}
 <button class="star" id="star" aria-pressed="false">☆ Add to My teams</button>{ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
@@ -958,6 +1005,7 @@ def build(cfg, out, force_results=False):
                 write(os.path.join(out, t["legacy_slug"], "index.html"), redirect(f'../teams/{lt["slug"]}/{t["slug"]}/'))
                 if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
+    changed += write(os.path.join(out, "rankings", "index.html"), rankings_page(cfg))
     alerts.tickets({k: tuple(v) for k, v in tix_by_event.items()})
     alerts.save()
     app_files(cfg, out, teams)
