@@ -599,7 +599,38 @@ def rank_stat(cfg, tm):
     return f'<div class="rkbox">{"".join(rows)}</div>' if rows else ""
 
 
-def rankings_page(cfg):
+def club_ranks(cfg, teams, rows):
+    """The club's own teams, grouped by age, each with its Florida rank (or a dash until it shows up in a report)."""
+    groups = {}
+    for tm in teams:
+        if not active(cfg, tm):
+            continue
+        r = None
+        try:
+            r = RK.for_team(cfg, tm["name"])
+        except Exception:
+            pass
+        age = (r or {}).get("age") or (team_age(tm["name"]) if team_age(tm["name"]) < 99 else None)
+        if age:
+            groups.setdefault(int(age), []).append((tm, r))
+    out = []
+    for a in sorted(groups):
+        items = sorted(groups[a], key=lambda x: ((x[1] or {}).get("rank") or 9999, x[0]["name"]))
+        lis = []
+        for tm, r in items:
+            if r:
+                ch = r.get("change") or 0
+                arrow = f' <em class="rup">▲{ch}</em>' if ch > 0 else (f' <em class="rdn">▼{-ch}</em>' if ch < 0 else "")
+                val = f'<a class="crk" href="?t={esc(r["code"])}"><b>#{r["rank"]}</b> of {r["of"]}{arrow} ›</a>' + (f'<span class="bid">{esc(r["bid"])}</span>' if r.get("bid") else "")
+            else:
+                val = f'<span class="crk none">{"Not ranked" if rows else "—"}</span>'
+            lis.append(f'<li><a class="cn" href="../teams/{esc(tm["slug"])}/">{esc(tm["name"])}</a><span class="cv">{val}</span></li>')
+        out.append(f'<div class="cag"><h3>{a}U</h3><ul>{"".join(lis)}</ul></div>')
+    note = "" if rows else '<p class="rnote" style="margin-top:4px">Ranks fill in with the first Florida Region report, usually in mid-January.</p>'
+    return (f'<section class="crs" data-a="club"><h2>{esc(cfg["short_name"])} by age group</h2>{note}{"".join(out)}</section>') if out else ""
+
+
+def rankings_page(cfg, teams=()):
     """Full Florida Region girls rankings, one tab per age; ?t=<team code> opens that team's age and scrolls to it."""
     rp = os.path.join(data_dir(cfg), "rankings.json")
     j = json.load(open(rp)) if os.path.exists(rp) else {}
@@ -607,7 +638,8 @@ def rankings_page(cfg):
     match = [m.lower() for m in cfg["club_match"]]
     prev = j.get("prev_codes") or {}
     ages = sorted({r["age"] for r in rows})
-    tabs = "".join(f'<button class="rtab" data-a="{a}" aria-pressed="false">{a}U</button>' for a in ages)
+    tabs = (f'<button class="rtab" data-a="club" aria-pressed="false">{esc(cfg["short_name"])}</button>' if rows else "") + "".join(f'<button class="rtab" data-a="{a}" aria-pressed="false">{a}U</button>' for a in ages)
+    mine = club_ranks(cfg, teams, rows)
     tables = []
     for a in ages:
         trs = []
@@ -628,11 +660,14 @@ def rankings_page(cfg):
             '.rn{width:44px;font-variant-numeric:tabular-nums;color:var(--mut)}.rc{width:44px;text-align:right}.rt em{font-style:normal;font-size:13px;font-weight:700}'
             '.rt em.rup{color:#5BD69A}.rt em.rdn{color:#FF8A80}.rt tr.ours td{color:var(--gold);font-weight:700}.rt tr.me td{background:rgba(242,193,78,.16)}'
             '.bid{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--ink);font-size:11.5px;font-weight:700}'
-            '.rnote{color:var(--mut);font-size:13px;margin-top:18px}</style>'
-            f'<main><div class="rtabs" id="rtabs">{tabs}</div>{"".join(tables) or "<p class=empty>The Florida Region posts its first girls ranking report after the first Level I tournament, usually in mid-January. This page fills in automatically.</p>"}'
+            '.rnote{color:var(--mut);font-size:13px;margin-top:18px}.crs h2{margin:16px 0 2px}.cag h3{margin:16px 0 4px;color:var(--gold);font-size:15px}'
+            '.cag ul{list-style:none;margin:0;padding:0}.cag li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}'
+            '.cag .cn{color:var(--ink);text-decoration:none;font-weight:600}.cv{display:flex;align-items:center;gap:4px;white-space:nowrap}.crk{color:var(--ink);text-decoration:none}.crk.none{color:var(--mut)}'
+            '.crk em{font-style:normal;font-size:13px;font-weight:700}.crk em.rup{color:#5BD69A}.crk em.rdn{color:#FF8A80}</style>'
+            f'<main>{"" if rows else mine}<div class="rtabs" id="rtabs"{"" if rows else " hidden"}>{tabs}</div>{mine if rows else ""}{"".join(tables) or "<p class=rnote>Full age-group tables appear here once the report is out. This page fills in automatically.</p>"}'
             + (f'<p class="rnote">From the Florida Region of USA Volleyball weekly ranking report (<a href="{esc(j.get("report") or "")}">official PDF</a>). Top Select teams in gold; ▲▼ = change since the previous report.</p>' if rows else "")
             + '</main><script>(function(){var q=new URLSearchParams(location.search).get("t")||"",bs=[].slice.call(document.querySelectorAll(".rtab")),ts=[].slice.call(document.querySelectorAll(".rt"));'
-            'function show(a){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.a==a)});ts.forEach(function(t){t.hidden=t.dataset.a!=a})}'
+            'ts=ts.concat([].slice.call(document.querySelectorAll(".rtabs~.crs")));function show(a){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.a==a)});ts.forEach(function(t){t.hidden=t.dataset.a!=a})}'
             'bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.a);scrollTo(0,0)})});'
             'var row=q&&document.getElementById(q);if(row){show(row.closest("table").dataset.a);row.classList.add("me");setTimeout(function(){row.scrollIntoView({block:"center"})},60)}'
             'else if(bs.length)show(bs[0].dataset.a)})()</script>')
@@ -1005,7 +1040,7 @@ def build(cfg, out, force_results=False):
                 write(os.path.join(out, t["legacy_slug"], "index.html"), redirect(f'../teams/{lt["slug"]}/{t["slug"]}/'))
                 if os.path.isdir(os.path.join(out, t["legacy_slug"], "bracket")):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
-    changed += write(os.path.join(out, "rankings", "index.html"), rankings_page(cfg))
+    changed += write(os.path.join(out, "rankings", "index.html"), rankings_page(cfg, teams))
     alerts.tickets({k: tuple(v) for k, v in tix_by_event.items()})
     alerts.save()
     app_files(cfg, out, teams)
