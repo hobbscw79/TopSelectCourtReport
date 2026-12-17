@@ -710,7 +710,7 @@ def team_hub(cfg, tm, all_teams):
     upsec = f'<section><h2>Upcoming</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in rest)}</section>' if rest else ("" if feature else '<section><h2>Upcoming</h2><p class="empty">Nothing on the schedule yet.</p></section>')
     tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
-<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><h1>{two_line(cfg, tm['name'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div><button class="star" id="star" aria-pressed="false" aria-label="Add to My teams" title="Add to My teams">☆</button></div>
+<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><h1>{esc(tm['short'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div><button class="star" id="star" aria-pressed="false" aria-label="Add to My teams" title="Add to My teams">☆</button></div>
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>{rank_stat(cfg, tm)}
 {ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
