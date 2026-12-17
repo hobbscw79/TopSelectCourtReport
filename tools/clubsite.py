@@ -950,12 +950,59 @@ e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches
 
 
 # ------------------------------------------------------------------ build
+DEFAULT_THEME = {"bg": "#0E1A2B", "card": "#16263D", "line": "#253B5C", "ink": "#F3F0E8", "mut": "#AEBCCE", "accent": "#F2C14E", "live": "#FF8A3D"}
+RETHEME = None  # (compiled pattern, mapping) when the club's colors differ from the navy/gold the pages were drawn in
+
+
+def _rgb(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _hex(c):
+    return "#%02X%02X%02X" % tuple(max(0, min(255, round(x))) for x in c)
+
+
+def _mix(a, b, t):
+    """t=0 -> a, t=1 -> b"""
+    a, b = _rgb(a), _rgb(b); return _hex(tuple(a[i] + (b[i] - a[i]) * t for i in range(3)))
+
+
+def set_theme(cfg):
+    """Pages are written in the default navy/gold; for another club, swap every one of those colors for the club's own."""
+    global RETHEME
+    th = dict(DEFAULT_THEME, **(cfg.get("theme") or {}))
+    if all(th[k].upper() == DEFAULT_THEME[k].upper() for k in DEFAULT_THEME):
+        RETHEME = None; return
+    bg, card, line, ink, mut, ac = th["bg"], th["card"], th["line"], th["ink"], th["mut"], th["accent"]
+    m = {"#0E1A2B": bg, "#16263D": card, "#253B5C": line, "#F3F0E8": ink, "#AEBCCE": mut, "#F2C14E": ac, "#FF8A3D": th["live"],
+         "#F7D374": _mix(ac, "#FFFFFF", .22), "#F8D77E": _mix(ac, "#FFFFFF", .28), "#F7D98A": _mix(ac, "#FFFFFF", .35), "#FFD97A": _mix(ac, "#FFFFFF", .3),
+         "#EDB93F": _mix(ac, "#000000", .08), "#C9B07A": _mix(ac, mut, .45), "#FFF6DA": _mix(ac, "#FFFFFF", .85), "#5A4A12": _mix(ac, "#000000", .65),
+         "#3B3216": _mix(ac, "#000000", .75), "#5a4b1e": _mix(ac, "#000000", .65),
+         "#182B4B": _mix(card, "#FFFFFF", .03), "#17294A": _mix(card, "#FFFFFF", .03), "#1A2F52": _mix(card, "#FFFFFF", .05), "#1C3357": _mix(card, "#FFFFFF", .06),
+         "#1E3352": _mix(card, ac, .12), "#12213A": _mix(bg, card, .5), "#0B1524": _mix(bg, "#000000", .2), "#0F1F35": _mix(bg, card, .3),
+         "#1A2C46": _mix(card, line, .3), "#22385A": _mix(line, card, .3), "#3B5B86": _mix(line, mut, .3), "#5B6F8C": _mix(line, mut, .5), "#3A4F6E": _mix(line, mut, .25)}
+    r, g, b = _rgb(ac); br, bgg, bb = _rgb(bg); dr, dg, db = _rgb(_mix(bg, "#000000", .2))
+    m["rgba(242,193,78,"] = f"rgba({r},{g},{b},"; m["rgba(14,26,43,"] = f"rgba({br},{bgg},{bb},"; m["rgba(11,21,36,"] = f"rgba({dr},{dg},{db},"
+    m = {k.upper() if k.startswith("#") else k: v for k, v in m.items()}
+    pat = re.compile("|".join(re.escape(k) for k in sorted(m, key=len, reverse=True)), re.I)
+    RETHEME = (pat, m)
+
+
+def retheme(text):
+    if not RETHEME or not text:
+        return text
+    pat, m = RETHEME
+    return pat.sub(lambda x: m.get(x.group(0).upper()) or m.get(x.group(0).lower()) or m.get(x.group(0)) or x.group(0), text)
+
+
 STAMP = re.compile(r"Updated [A-Z][a-z]{2}[^<]*?(?:am|pm)")
 
 
 def write(path, text):
     """Write only when something other than the 'Updated …' stamp changed (keeps commits quiet)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if path.endswith(".html"):
+        text = retheme(text)
     if os.path.exists(path):
         old = open(path).read()
         if STAMP.sub("", old) == STAMP.sub("", text) and old.replace("{UPDATED}", "") == old:
@@ -965,6 +1012,7 @@ def write(path, text):
 
 
 def build(cfg, out, force_results=False):
+    set_theme(cfg)
     teams, reg = model(cfg)
     resolve_api_ids(cfg, reg)
     T.FOCUS_CLUB = cfg["club_match"][0]
