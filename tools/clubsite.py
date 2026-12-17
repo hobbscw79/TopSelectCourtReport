@@ -1094,7 +1094,7 @@ const fd=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{month:'short',day
 const row=(dot,l,r)=>`<div class="row"><span class="st"><i class="dot ${dot}"></i>${l}</span><span>${r}</span></div>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-async function gcount(path,q){if(!GC)return null;try{const r=await fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json'+(q||''));if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return parseInt(String(j.count).replace(/\\D/g,''))||0}catch(e){return null}}
+async function gcount(path,q){if(!GC)return null;try{const r=await fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json'+(q||'?start=2025-01-01')+'&_='+Math.floor(Date.now()/60000));if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return parseInt(String(j.count).replace(/\\D/g,''))||0}catch(e){return null}}
 const fmt=n=>n===null?'—':n.toLocaleString();
 async function visitors(){
  const t=today(),wk=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
