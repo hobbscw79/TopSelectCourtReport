@@ -1151,12 +1151,80 @@ def site_status(cfg, teams, reg, live_now, fails):
             "aes": {"upcoming": by(aes)}}
 
 
+ADMIN_LOCK = r'''<style>
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#lock form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+#lock h1{font-size:22px;margin-bottom:4px}#lock p{color:var(--mut);font-size:14px;margin:0 0 14px}
+#lock input[type=password]{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;margin-bottom:10px}
+#lock label.rm{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:14px}#lock button{width:100%}
+#lockerr{color:var(--bad);font-size:13px;min-height:18px;margin:8px 0 0}
+body.locked main,body.locked header{visibility:hidden}
+.bars{display:grid;gap:7px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.bar i{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.bar i b{display:block;height:100%;background:var(--gold);border-radius:99px}
+.bar span:last-of-type{color:var(--mut);font-variant-numeric:tabular-nums}
+.hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:90px}.hrs i{background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.hl{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center;font-size:12px;color:var(--mut)}.wk b{display:block;color:var(--ink);font-size:15px}
+</style>
+<div id="lock"><form id="lockf" autocomplete="on"><h1>Court Report admin</h1><p>Enter the admin password.</p>
+<input type="text" name="username" value="admin" autocomplete="username" hidden>
+<input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>
+<label class="rm"><input type="checkbox" id="rem" checked> Remember on this device</label><button type="submit">Unlock</button><p id="lockerr"></p></form></div>'''
+
+ADMIN_SECTIONS = r'''<section class="wide" id="det" hidden><h2>Visitors, last 30 days</h2><p class="note" id="detnote" style="margin:0 0 10px"></p>
+<div class="tiles" id="dettiles"></div></section>
+<section id="s-dev" hidden><h2>Devices</h2><div class="bars" id="b-sys"></div><h2 style="margin-top:16px">Browsers</h2><div class="bars" id="b-br"></div></section>
+<section id="s-ref" hidden><h2>Where visitors came from</h2><div class="bars" id="b-ref"></div><p class="note">“(none)” = typed in, a home-screen app, or a texted link that didn't pass a source.</p></section>
+<section id="s-loc" hidden><h2>Location (state)</h2><div class="bars" id="b-st"></div><h2 style="margin-top:16px">Country</h2><div class="bars" id="b-loc"></div><p class="note">GoatCounter records state or country only, never a town or address.</p></section>
+<section id="s-lang" hidden><h2>Language</h2><div class="bars" id="b-lang"></div><h2 style="margin-top:16px">Screen</h2><div class="bars" id="b-size"></div></section>
+<section class="wide" id="s-time" hidden><h2>Busy times</h2><div class="hrs" id="hrs"></div><div class="hl"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div><div class="wk" id="wk"></div></section>
+<section class="wide" id="s-pages" hidden><h2>Most viewed pages</h2><div class="bars" id="b-pages"></div></section>
+<section class="wide" id="s-alerts" hidden><h2>Alerts delivered</h2><div id="alerts"></div></section>'''
+
+ADMIN_JS = r'''<script>
+(function(){const B=document.body;B.classList.add('locked');const L=document.getElementById('lock'),F=document.getElementById('lockf'),PW=document.getElementById('pw'),ER=document.getElementById('lockerr');
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(e,pw){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(e.salt),iterations:e.iter,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(e.iv)},k,ub(e.data))))}
+async function getEnc(){try{const r=await fetch('stats.enc.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bars(id,list,lab){const el=document.getElementById(id);list=(list||[]).filter(x=>x.count>0);if(!list.length){el.innerHTML='<p class="note" style="margin:0">No data yet.</p>';return}
+const tot=list.reduce((a,b)=>a+b.count,0),mx=Math.max(...list.map(x=>x.count));
+el.innerHTML=list.slice(0,10).map(x=>`<div class="bar"><span>${esc(lab?lab(x):x.name)}</span><span>${x.count.toLocaleString()} · ${Math.round(x.count*100/tot)}%</span><i><b style="width:${Math.max(3,x.count*100/mx)}%"></b></i></div>`).join('')}
+function show(id){document.getElementById(id).hidden=false}
+function render(s){const tz=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+document.getElementById('detnote').textContent='Updated '+tz(s.generated)+' · refreshes about once an hour'+(s.note?' · '+s.note:'');
+const pv=(s.pages||[]).filter(p=>!p.event).reduce((a,p)=>a+p.count,0),ev=(s.pages||[]).filter(p=>p.event);
+const evc=n=>(ev.find(p=>p.path==='event/'+n)||{}).count||0;
+const sys=s.systems||[],mob=sys.filter(x=>/ios|android/i.test(x.name)).reduce((a,b)=>a+b.count,0),allsys=sys.reduce((a,b)=>a+b.count,0);
+const es=(s.languages||[]).filter(x=>/^es|spanish/i.test(x.id||x.name)).reduce((a,b)=>a+b.count,0),alll=(s.languages||[]).reduce((a,b)=>a+b.count,0);
+const t=[[s.total_30d??'—','Visits'],[pv||'—','Page views (top pages)'],[allsys?Math.round(mob*100/allsys)+'%':'—','On phones'],[alll?Math.round(es*100/alll)+'%':'—','Spanish-language'],
+[evc('new-device'),'New devices'],[evc('app-open'),'Home-screen app opens'],[evc('alerts-on'),'Alerts turned on'],[evc('tickets'),'Ticket taps']];
+document.getElementById('dettiles').innerHTML=t.map(x=>`<div class="tile"><b>${typeof x[0]==='number'?x[0].toLocaleString():x[0]}</b><small>${x[1]}</small></div>`).join('');show('det');
+if(s.systems){bars('b-sys',s.systems);bars('b-br',s.browsers);show('s-dev')}
+if(s.toprefs){bars('b-ref',s.toprefs,x=>x.name||'(none)');show('s-ref')}
+if(s.locations){bars('b-st',s.us_states||[]);bars('b-loc',s.locations);show('s-loc')}
+if(s.languages||s.sizes){bars('b-lang',s.languages||[]);bars('b-size',s.sizes||[]);show('s-lang')}
+if(s.hours){const mx=Math.max(1,...s.hours);document.getElementById('hrs').innerHTML=s.hours.map((n,h)=>`<i title="${h}:00 · ${n}" style="height:${n*100/mx}%"></i>`).join('');
+const dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];document.getElementById('wk').innerHTML=(s.weekdays||[]).map((n,i)=>`<div><b>${n}</b>${dn[i]}</div>`).join('');show('s-time')}
+if(s.pages){bars('b-pages',s.pages.filter(p=>!p.event).map(p=>({name:(p.title||p.path).replace(/ · .*Court Report$/,'')+'  '+p.path,count:p.count})));show('s-pages')}
+if(s.alerts&&s.alerts.length){document.getElementById('alerts').innerHTML='<table><tr><th>When</th><th>Alert</th><th class=n>Reached</th><th class=n>Tapped</th></tr>'+s.alerts.map(a=>`<tr><td>${a.at?tz(typeof a.at==='number'?a.at*1000:a.at):''}</td><td>${esc(a.text)}</td><td class=n>${a.sent}</td><td class=n>${a.opened}</td></tr>`).join('')+'</table>';show('s-alerts')}}
+async function unlock(pw,remember){const e=await getEnc();
+if(!e){if(pw){B.classList.remove('locked');L.remove();return true}return false}
+try{const s=await dec(e,pw);if(remember)try{localStorage.setItem('crAdminPw',pw)}catch(x){}B.classList.remove('locked');L.remove();render(s);window.tsRender=()=>getEnc().then(x=>x&&dec(x,pw).then(render));return true}
+catch(x){try{localStorage.removeItem('crAdminPw')}catch(y){}return false}}
+F.addEventListener('submit',async ev=>{ev.preventDefault();ER.textContent='Checking…';if(!(await unlock(PW.value,document.getElementById('rem').checked))){ER.textContent='That password didn’t work.';PW.select()}});
+let saved=null;try{saved=localStorage.getItem('crAdminPw')}catch(e){}if(saved)unlock(saved,true);else PW.focus();
+setInterval(()=>{if(window.tsRender)window.tsRender()},10*60e3)})();
+</script>'''
+
+
 def admin_page(cfg):
     """Owner dashboard (not linked anywhere, not counted in stats): visitors, site health, OTTO and AES status."""
     th = cfg["theme"]
     repo = cfg.get("github_repo", "")
     gc = (cfg.get("goatcounter_code") or "").strip()
-    return ("""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    html_out = ("""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Admin · %(title)s</title><link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Court Report Admin"><meta name="theme-color" content="%(bg)s">
 """ % {"title": esc(cfg["site_title"]), "bg": th["bg"]} + FONTS + """<style>
@@ -1258,6 +1326,8 @@ addEventListener('touchend',async()=>{if(y0===null)return;y0=null;
 $('rf').addEventListener('click',()=>location.reload());load();setInterval(load,5*60e3);
 </script></body></html>""" % {"bg": th["bg"], "card": th["card"], "line": th["line"], "ink": th["ink"], "mut": th["mut"], "accent": th["accent"], "live": th["live"],
                               "repo": json.dumps(repo), "gc": json.dumps(gc)})
+    html_out = html_out.replace("<body>", "<body>\n" + ADMIN_LOCK, 1).replace('<p class="note" id="visnote"></p></section>', '<p class="note" id="visnote"></p></section>\n' + ADMIN_SECTIONS, 1).replace("</body>", ADMIN_JS + "</body>", 1)
+    return html_out
 
 
 def due(cfg):

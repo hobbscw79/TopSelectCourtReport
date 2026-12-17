@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow pypdf
+      - run: pip install pillow pypdf cryptography
       - name: Scan registration lists
         if: github.event.schedule == '17 9 * * *' || inputs.scan
         run: python tools/clubsite.py scan tools/club.json
@@ -42,6 +42,14 @@ jobs:
       - name: Build site
         if: steps.due.outputs.run == 'yes'
         run: python tools/clubsite.py build tools/club.json .
+      - name: Admin visitor details
+        if: steps.due.outputs.run == 'yes'
+        continue-on-error: true
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python tools/admin_stats.py tools/club.json .
       - name: Send alerts
         if: steps.due.outputs.run == 'yes'
         env:
