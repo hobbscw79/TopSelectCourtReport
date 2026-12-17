@@ -530,7 +530,7 @@ def club_hub(cfg, teams):
                      + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small>{esc(tm["_next"])}</small></a>' for tm in lst)
                      + '</div></div>' for a, lst in sorted(ages.items()))
     n_ev = len({t.get("event") or t["slug"] for tm in teams for t in tm["tournaments"]})
-    body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(cfg['site_title'])}</h1></div></div>
+    body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(cfg['site_title']).rsplit(' ', 1)[0] + '&nbsp;' + esc(cfg['site_title']).rsplit(' ', 1)[-1] if ' ' in cfg['site_title'] else esc(cfg['site_title'])}</h1></div></div>
 <div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
 <main><div class="cols"><div>
 <section id="mine" hidden><h2 id="mineh">My teams</h2><div id="minel"></div></section>
