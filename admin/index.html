@@ -95,7 +95,7 @@ const set=v=>{h=v;P.style.height=v+'px';P.querySelector('i').style.transform='ro
 addEventListener('touchstart',e=>{if(!busy&&scrollY<=0&&e.touches.length===1){y0=e.touches[0].clientY;h=0}else y0=null},{passive:true});
 addEventListener('touchmove',e=>{if(y0===null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){if(h)set(0);return}set(Math.min(MAX,dy*0.5))},{passive:true});
 addEventListener('touchend',async()=>{if(y0===null)return;y0=null;
- if(h>=GO){busy=true;P.classList.add('spin');P.style.height='52px';T.textContent='Refreshing…';try{await load()}catch(e){}P.classList.remove('spin');busy=false}
+ if(h>=GO){busy=true;P.classList.add('spin');P.style.height='52px';T.textContent='Refreshing…';try{location.reload();return}catch(e){}P.classList.remove('spin');busy=false}
  P.style.transition='height .2s';set(0);setTimeout(()=>{P.style.transition=''},250)});}
-$('rf').addEventListener('click',load);load();setInterval(load,5*60e3);
+$('rf').addEventListener('click',()=>location.reload());load();setInterval(load,5*60e3);
 </script></body></html>
