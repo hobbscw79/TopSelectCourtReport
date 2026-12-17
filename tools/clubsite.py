@@ -309,10 +309,10 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .foot{margin-top:28px;color:var(--mut);font-size:13px}.rkbox{display:grid;gap:6px;margin-top:14px;max-width:440px}.rkl{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px;row-gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .rkn{color:var(--ink);font-size:14px;font-weight:600}.rkv{white-space:nowrap;text-align:right}.rkl b{font:700 20px 'Space Grotesk',sans-serif}.rko{color:var(--mut);font-size:14px}
 .rkl em{font-style:normal;font-size:13px;font-weight:700}.rkl em.rup{color:#5BD69A}.rkl em.rdn{color:#FF8A80}.rkl small{grid-column:1/-1;color:var(--mut);font-size:12px}a.rkl{color:inherit;text-decoration:none}a.rkl:active{border-color:var(--gold)}.rkgo{color:var(--gold);font-weight:700;margin-left:4px}.apill{display:inline-flex;align-items:center;min-height:36px;margin-top:12px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.apill[hidden]{display:none}
-.arow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;font-size:15px}.arow[hidden]{display:none}
-.sw{flex:none;position:relative;width:52px;height:32px;border:0;border-radius:99px;background:#3A4F6E;cursor:pointer;padding:0;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
-.sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true] i{left:23px}.sw:disabled{opacity:.45;cursor:default}
-.anote{margin:8px 0 0;max-width:420px;color:var(--mut);font-size:13px}.anote[hidden]{display:none}
+.arow{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:var(--mut);font-weight:600;font-size:13px}.arow[hidden]{display:none}
+.sw{flex:none;position:relative;width:38px;height:22px;border:0;border-radius:99px;background:#3A4F6E;cursor:pointer;padding:0;transition:background .2s}.sw::before{content:"";position:absolute;inset:-11px -4px}.sw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true] i{left:18px}.sw:disabled{opacity:.45;cursor:default}
+.anote{margin:6px 0 0;max-width:420px;color:var(--mut);font-size:12.5px}.anote[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:960px){main,header>div{max-width:1200px}main{padding:0 32px 48px}header{padding-left:32px;padding-right:32px}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -386,7 +386,7 @@ def notice(cfg):
             f'color:var(--ink);font-size:15px;line-height:1.4">{n["text"]}</div>')
 
 
-ALERTROW = ('<div class="arow" id="arow" hidden><span>🔔 Alerts for this team</span>'
+ALERTROW = ('<div class="arow" id="arow" hidden><span>🔔 Alerts</span>'
             '<button class="sw" id="aswitch" role="switch" aria-checked="false" aria-label="Alerts for this team"><i></i></button></div>'
             '<p class="anote" id="anote" hidden></p>')
 
@@ -417,7 +417,7 @@ def push_js(cfg):
             "row.hidden=false;sw.disabled=false;var on=tsOn()&&tsAT().indexOf(me)>=0;sw.setAttribute('aria-checked',on?'true':'false');"
             "if(Notification.permission==='denied')say(ios?'Alerts are turned off for this app. On iPhone: Settings, then Notifications, then Top Select, turn on Allow Notifications, then come back and turn the switch on. If Top Select is not in that list, delete this app icon, add it to your Home Screen again from Safari and tap Allow when asked.':"
             "'Alerts are blocked for this site. Allow notifications for it in your browser settings (the lock or settings icon by the address), then turn the switch on.');"
-            "else say(on?'You will get alerts when the schedule posts, tickets go on sale or a court changes.':'')};"
+            "else say(on?'Schedule, tickets and court changes.':'')};"
             "document.addEventListener('click',async function(e){if(!e.target.closest||!e.target.closest('#aswitch'))return;var OS=window.tsOS,me=window.tsAlertTeam;if(!OS||!me)return;"
             "var a=tsAT(),on=tsOn()&&a.indexOf(me)>=0;"
             "if(on){tsSetAT(a.filter(function(x){return x!==me}));tsAlertsUI();await tsAlertsSync();return}"

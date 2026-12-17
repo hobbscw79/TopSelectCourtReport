@@ -43,7 +43,7 @@
     "Add this to your home screen for one-tap access to schedules and live results.": "Agrégala a tu pantalla de inicio para ver calendarios y resultados en vivo con un toque.",
     "Add the club app to your home screen; it opens to My teams.": "Agrega la app del club a tu pantalla de inicio; abre en Mis equipos.",
     "Add the club app (opens to My teams): tap the Share button in Safari, then \"Add to Home Screen\".": "Agrega la app del club (abre en Mis equipos): toca Compartir en Safari y luego \"Agregar a inicio\".",
-    "🔔 Alerts for this team": "🔔 Alertas de este equipo", "Alerts for this team": "Alertas de este equipo",
+    "🔔 Alerts for this team": "🔔 Alertas de este equipo", "🔔 Alerts": "🔔 Alertas", "Schedule, tickets and court changes.": "Calendario, entradas y cambios de cancha.", "Alerts for this team": "Alertas de este equipo",
     "You will get alerts when the schedule posts, tickets go on sale or a court changes.": "Recibirás alertas cuando se publique el calendario, salgan las entradas o cambie una cancha.",
     "On iPhone, alerts work from the home-screen app: tap Share, then \"Add to Home Screen\", and open it from there.": "En iPhone, las alertas funcionan desde la app en la pantalla de inicio: toca Compartir, luego \"Agregar a inicio\", y ábrela desde ahí.",
     "Alerts are turned off for this app. On iPhone: Settings, then Notifications, then Top Select, turn on Allow Notifications, then come back and turn the switch on. If Top Select is not in that list, delete this app icon, add it to your Home Screen again from Safari and tap Allow when asked.":
