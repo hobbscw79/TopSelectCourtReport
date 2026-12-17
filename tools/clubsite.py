@@ -301,7 +301,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
 .age{margin-top:18px}.age h3{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chip{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
-.chip b{font-family:'Space Grotesk',sans-serif;font-size:17px}.chip small{color:var(--mut);font-size:12px}.chip.mine{border-color:var(--gold)}.chip.live{border-color:var(--live)}
+.chip b{font-family:'Space Grotesk',sans-serif;font-size:17px}.chip small{color:var(--mut);font-size:12px}.chip{justify-content:flex-start}.chip .nx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;line-height:1.45}.chip .nd{color:var(--ink);opacity:.85;font-weight:600;margin-top:2px}.mine-card .nx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mine-card .nd{font-weight:700;margin-top:2px}.chip.mine{border-color:var(--gold)}.chip.live{border-color:var(--live)}
 .mine-card{display:flex;gap:14px;align-items:center;margin-top:10px;padding:16px;background:var(--gold);color:#0E1A2B;border-radius:18px;text-decoration:none}.mine-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}.mine-card small{display:block;font-size:14px}.mine-card .go{margin-left:auto;font-size:28px;font-weight:700}
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
 .star{flex:none;align-self:flex-start;margin-left:auto;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);font:400 26px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:.75}.star[aria-pressed=true]{color:var(--gold);opacity:1}.star:focus:not(:focus-visible){outline:none}
@@ -535,10 +535,11 @@ def club_hub(cfg, teams):
         ages.setdefault(tm["age"], []).append(tm)
         nxt = next((t for t in tm["tournaments"] if t["end"] >= di), None)
         live = nxt and status(cfg, nxt) == "live"
-        summary[tm["slug"]] = {"n": tm["short"], "a": app_name(cfg, tm), "s": ("Live now: " if live else "Next: ") + f'{nice(nxt["name"])} · {dates(nxt)}' if nxt else "Season complete"}
-        tm["_next"] = summary[tm["slug"]]["s"]; tm["_live"] = live
+        summary[tm["slug"]] = {"n": tm["short"], "a": app_name(cfg, tm), "s": (("Live now: " if live else "Next: ") + nice(nxt["name"])) if nxt else "Season complete",
+                               "d": dates(nxt) if nxt else ""}
+        tm["_next"] = summary[tm["slug"]]["s"]; tm["_nextd"] = summary[tm["slug"]]["d"]; tm["_live"] = live
     agesec = "".join(f'<div class="age"><h3>{a}U</h3><div class="chips">'
-                     + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small>{esc(tm["_next"])}</small></a>' for tm in lst)
+                     + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small class="nx">{esc(tm["_next"])}</small><small class="nd">{esc(tm["_nextd"])}</small></a>' for tm in lst)
                      + '</div></div>' for a, lst in sorted(ages.items()))
     n_ev = len({t.get("event") or t["slug"] for tm in teams for t in tm["tournaments"]})
     body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><h1>{two_line(cfg, cfg['site_title'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div></div>
@@ -555,8 +556,8 @@ def club_hub(cfg, teams):
 <script>{{const S={json.dumps(summary)};const myGet=()=>{{let a=[];try{{a=JSON.parse(localStorage.getItem('myTeams')||'[]')}}catch(e){{}}if(!Array.isArray(a))a=[];if(!a.length){{try{{const o=localStorage.getItem('myTeam');if(o)a=[o]}}catch(e){{}}}}return a}};const mySet=a=>{{try{{localStorage.setItem('myTeams',JSON.stringify(a));localStorage.removeItem('myTeam')}}catch(e){{}}}};
 const my=myGet().filter(x=>S[x]);
 if(my.length){{const L=document.getElementById('minel');document.getElementById('mineh').textContent=my.length>1?'My teams':'My team';
-my.forEach(m=>{{const a=document.createElement('a');a.className='mine-card';a.href='teams/'+m+'/';a.innerHTML='<div><b></b><small></small></div><span class="go" aria-hidden="true">&#8250;</span>';
-a.querySelector('b').textContent=S[m].n;a.querySelector('small').textContent=S[m].s;L.appendChild(a);document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}});
+my.forEach(m=>{{const a=document.createElement('a');a.className='mine-card';a.href='teams/'+m+'/';a.innerHTML='<div><b></b><small class="nx"></small><small class="nd"></small></div><span class="go" aria-hidden="true">&#8250;</span>';
+a.querySelector('b').textContent=S[m].n;a.querySelector('.nx').textContent=S[m].s;a.querySelector('.nd').textContent=S[m].d;L.appendChild(a);document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}});
 document.getElementById('mine').hidden=false;document.getElementById('pickhint').hidden=true;
 const im=document.getElementById('instmsg'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if(my.length===1){{const m=my[0],tp='teams/'+m+'/';document.getElementById('man').href=tp+'manifest.webmanifest';document.getElementById('ati').href=tp+'icons/icon-180.png';document.getElementById('amt').content=S[m].a;
