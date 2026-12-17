@@ -2142,13 +2142,13 @@
   },
   "27280": {
    "address": "9800 International Dr",
-   "api_id": null,
+   "api_id": "73c74ab83",
    "city": "Orlando",
    "end": "2027-01-10",
    "key": "27280",
-   "list_id": "27280",
+   "list_id": "73c74ab83",
    "name": "2027 Florida USAV Gold Series",
-   "published": false,
+   "published": true,
    "short": "27 Gold Series",
    "start": "2027-01-09",
    "state": "FL",
@@ -2381,5 +2381,5 @@
    "website": "http://jvctournaments.com/FCPower_Champs"
   }
  },
- "scanned": "2026-12-16T09:58Z"
+ "scanned": "2026-12-17T09:55Z"
 }
