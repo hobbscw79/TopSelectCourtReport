@@ -11,7 +11,7 @@ Reads (all optional; the step is skipped when one is missing):
 
 Writes <site>/admin/stats.enc.json: AES-GCM encrypted, key from the password with PBKDF2-SHA256.
 Nothing in it names anyone: GoatCounter keeps no personal data.
-Runs at most once every 55 minutes (the workflow calls it on every build).
+Runs at most once every 14 minutes (the workflow calls it on every build).
 """
 import base64, datetime, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -34,6 +34,24 @@ def gc(code, token, path, **q):
                 time.sleep(3); continue
             body = ex.read()[:200].decode("utf-8", "replace")
             raise RuntimeError(f"{path}: HTTP {ex.code} {body}") from None
+
+
+def local_series(stats, off, today):
+    """GoatCounter hours are UTC; regroup into the club's local days. Returns ({date: n}, [24 hourly for today])."""
+    days, hours = {}, [0] * 24
+    for d in stats or []:
+        day = datetime.date.fromisoformat(d["day"])
+        hourly = d.get("hourly") or []
+        if not hourly and d.get("daily"):
+            days[day.isoformat()] = days.get(day.isoformat(), 0) + d["daily"]; continue
+        for h, n in enumerate(hourly):
+            if not n:
+                continue
+            t = datetime.datetime(day.year, day.month, day.day, h) + datetime.timedelta(hours=off)
+            k = t.date().isoformat(); days[k] = days.get(k, 0) + n
+            if k == today:
+                hours[t.hour] += n
+    return days, hours
 
 
 def rows(j):
@@ -63,6 +81,10 @@ def collect(cfg):
                 hours[t.hour] += n; days[t.weekday()] += n
         out["hours"] = hours; out["weekdays"] = days
         out["daily"] = [{"day": d["day"], "count": d.get("daily", 0)} for d in tot.get("stats") or []]
+        today = (end + datetime.timedelta(hours=off)).date().isoformat()
+        out["today"] = today; out["series"] = {}; out["hourly_today"] = {}
+        d0, h0 = local_series(tot.get("stats"), off, today)
+        out["series"]["TOTAL"] = d0; out["hourly_today"]["TOTAL"] = h0
         for page in ("systems", "browsers", "sizes", "locations", "languages", "toprefs"):
             try:
                 out[page] = rows(gc(code, token, f"stats/{page}", limit=15, **s30))
@@ -76,8 +98,13 @@ def collect(cfg):
             except Exception:
                 pass
         try:
-            hits = gc(code, token, "stats/hits", limit=40, **s30).get("hits") or []
+            hits = gc(code, token, "stats/hits", limit=100, **s30).get("hits") or []
             out["pages"] = [{"path": h.get("path"), "title": h.get("title") or "", "count": h.get("count", 0), "event": bool(h.get("event"))} for h in hits]
+            for h in hits:
+                dd, hh = local_series(h.get("stats"), off, out["today"])
+                out["series"][h.get("path")] = dd
+                if any(hh):
+                    out["hourly_today"][h.get("path")] = hh
         except Exception as ex:
             out["pages"] = []; out.setdefault("errors", []).append(f"hits: {str(ex)[:80]}")
     else:
@@ -120,7 +147,7 @@ def main():
     if os.path.exists(dest) and "--force" not in a:
         try:
             age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(json.load(open(dest)).get("t", ""), "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)).total_seconds()
-            if age < 55 * 60:
+            if age < 14 * 60:
                 print("admin stats: fresh, skipped"); return
         except Exception:
             pass

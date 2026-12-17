@@ -156,9 +156,69 @@ if(s.pages){bars('b-pages',s.pages.filter(p=>!p.event).map(p=>({name:(p.title||p
 if(s.alerts&&s.alerts.length){document.getElementById('alerts').innerHTML='<table><tr><th>When</th><th>Alert</th><th class=n>Reached</th><th class=n>Tapped</th></tr>'+s.alerts.map(a=>`<tr><td>${a.at?tz(typeof a.at==='number'?a.at*1000:a.at):''}</td><td>${esc(a.text)}</td><td class=n>${a.sent}</td><td class=n>${a.opened}</td></tr>`).join('')+'</table>';show('s-alerts')}}
 async function unlock(pw,remember){const e=await getEnc();
 if(!e){if(pw){B.classList.remove('locked');L.remove();return true}return false}
-try{const s=await dec(e,pw);if(remember)try{localStorage.setItem('crAdminPw',pw)}catch(x){}B.classList.remove('locked');L.remove();render(s);window.tsRender=()=>getEnc().then(x=>x&&dec(x,pw).then(render));return true}
+try{const s=await dec(e,pw);if(remember)try{localStorage.setItem('crAdminPw',pw)}catch(x){}B.classList.remove('locked');L.remove();window.tsStats=s;render(s);window.tsRender=()=>getEnc().then(x=>x&&dec(x,pw).then(y=>{window.tsStats=y;render(y)}));return true}
 catch(x){try{localStorage.removeItem('crAdminPw')}catch(y){}return false}}
 F.addEventListener('submit',async ev=>{ev.preventDefault();ER.textContent='Checking…';if(!(await unlock(PW.value,document.getElementById('rem').checked))){ER.textContent='That password didn’t work.';PW.select()}});
 let saved=null;try{saved=localStorage.getItem('crAdminPw')}catch(e){}if(saved)unlock(saved,true);else PW.focus();
-setInterval(()=>{if(window.tsRender)window.tsRender()},10*60e3)})();
+setInterval(()=>{if(window.tsRender)window.tsRender()},5*60e3)})();
+</script><style>
+.tile{cursor:pointer;position:relative}.tile:active{border-color:var(--gold)}.tile::after{content:"›";position:absolute;right:10px;top:8px;color:var(--mut);font-size:16px}
+#teams tr[data-p]{cursor:pointer}#teams tr[data-p]:active td{color:var(--gold)}
+#dd{position:fixed;inset:0;z-index:40;background:rgba(5,10,18,.72);display:flex;align-items:flex-end;justify-content:center}#dd[hidden]{display:none}
+#dd .sh{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#dd{align-items:center}#dd .sh{border-radius:22px;border-bottom:1px solid var(--line)}}
+#dd .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#dd h2{margin:0;font-size:20px}#dd .x{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:20px}
+#dd .ex{color:var(--mut);font-size:14px;margin:6px 0 14px}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.nums div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.nums b{display:block;font:700 22px 'Space Grotesk',sans-serif}.nums small{color:var(--mut);font-size:12px}
+.ch{display:grid;gap:2px;align-items:end;height:120px;margin-top:6px}.ch i{background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;position:relative}.ch i.we{opacity:.65}.ch i.td{background:#fff}
+.chl{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}#dd h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}
+.tip{color:var(--mut);font-size:12px;min-height:16px;margin-top:4px}
+</style>
+<div id="dd" hidden role="dialog" aria-modal="true"><div class="sh"><div class="hd"><h2 id="ddt"></h2><button class="x" id="ddx" aria-label="Close">×</button></div><p class="ex" id="dde"></p><div id="ddb"></div></div></div>
+<script>
+(function(){
+const INFO={
+'TOTAL':['Visits','A visit is one person using the site in one sitting. If the same parent comes back a few hours later, that counts as another visit. "Today" runs from midnight Eastern.'],
+'event/new-device':['New devices','The first time a phone, tablet or computer opens the site. A rough count of new people; a parent on a phone and a laptop counts twice. Counting started Dec 16.'],
+'event/app-open':['Home-screen app opens','Times someone opened the site from the icon on their home screen (once per sitting). A sign families treat it as an app.'],
+'event/my-teams-tap':['My teams taps','Taps on the ☆ star that adds or removes a team from My teams.'],
+'event/tickets':['Ticket taps','Taps on a spectator ticket button or link.'],
+'event/aes-link':['AES link taps','Taps that open an AES tournament page (for events not run on OTTO).'],
+'event/directions':['Directions taps','Taps on a map or directions link to a venue.'],
+'event/bracket-open':['Bracket opens','Times the full pool and bracket view was opened.'],
+'event/install-tap':['Install taps','Taps on the Install button (Android and desktop Chrome). iPhone installs happen through the Share menu and are not counted here.'],
+'event/my-team-card':['My team card taps','Taps on a gold My team card on the club home page to jump to that team.'],
+'event/alerts-on':['Alerts turned on','Times a phone switched on alerts for a team.']};
+const LIVE={'Visits today':'TOTAL','Visits, last 7 days':'TOTAL','Visits, all time':'TOTAL','New devices (since Dec 16)':'event/new-device','Home-screen app opens':'event/app-open','My teams taps':'event/my-teams-tap','Ticket taps':'event/tickets','AES link taps':'event/aes-link','Directions taps':'event/directions','Bracket opens':'event/bracket-open','Install taps':'event/install-tap','My team card taps':'event/my-team-card','Visits':'TOTAL','New devices':'event/new-device','Alerts turned on':'event/alerts-on'};
+const BRK={'On phones':['systems','Devices','Share of visits from phones and tablets (iPhone/iPad and Android) in the last 30 days.'],'Spanish-language':['languages','Language','Share of visits from browsers set to Spanish (the site switches to Spanish for them automatically).'],'Page views (top pages)':['pages','Most viewed pages','Page views across the most viewed pages in the last 30 days.']};
+const D=document.getElementById('dd'),T=document.getElementById('ddt'),E=document.getElementById('dde'),B=document.getElementById('ddb');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function days(n){const out=[],t=new Date();for(let i=n-1;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);out.push(d)}return out}
+function chart(vals,labels,hi){const mx=Math.max(1,...vals.map(v=>v||0));return `<div class="ch" style="grid-template-columns:repeat(${vals.length},1fr)">`+vals.map((v,i)=>`<i class="${hi&&hi[i]||''}" data-t="${esc(labels[i])}: ${v||0}" style="height:${(v||0)*100/mx}%"></i>`).join('')+'</div>'}
+function wire(){B.querySelectorAll('.ch').forEach(c=>{const tip=c.nextElementSibling&&c.nextElementSibling.nextElementSibling;c.addEventListener('click',e=>{const t=e.target.closest('i');if(t&&tip)tip.textContent=t.dataset.t})})}
+function open(){D.hidden=false;document.body.style.overflow='hidden'}function close(){D.hidden=true;document.body.style.overflow=''}
+document.getElementById('ddx').addEventListener('click',close);D.addEventListener('click',e=>{if(e.target===D)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function series(key){const s=window.tsStats;return s&&s.series?(s.series[key]||{}):null}
+function showKey(key,title){const s=window.tsStats,[t,ex]=INFO[key]||[title||key,''];T.textContent=title||t;E.textContent=ex||'';
+ const se=series(key);if(!se){B.innerHTML='<p class="note">Details appear once the admin password is set and the stats refresh (about every 15 minutes).</p>';open();return}
+ const ds=days(30),v=ds.map(d=>se[iso(d)]||0),sum=a=>a.reduce((x,y)=>x+y,0);
+ let h=`<div class="nums"><div><b>${(se[s.today]||0).toLocaleString()}</b><small>Today</small></div><div><b>${sum(v.slice(-7)).toLocaleString()}</b><small>Last 7 days</small></div><div><b>${sum(v).toLocaleString()}</b><small>Last 30 days</small></div></div>`;
+ const hr=(s.hourly_today||{})[key];
+ if(hr&&hr.some(x=>x)){h+=`<h3>Today by hour</h3>`+chart(hr,hr.map((_,i)=>(i%12||12)+(i<12?' am':' pm')))+`<div class="chl"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div><div class="tip">Tap a bar for the number.</div>`}
+ h+=`<h3>Last 30 days</h3>`+chart(v,ds.map(d=>d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})),ds.map((d,i)=>i===ds.length-1?'td':(d.getDay()%6===0?'we':'')))+`<div class="chl"><span>${ds[0].toLocaleDateString([], {month:'short',day:'numeric'})}</span><span>Today</span></div><div class="tip">Tap a bar for the number. Lighter bars = weekends.</div>`;
+ if(key==='TOTAL'&&s.pages){const top=s.pages.filter(p=>!p.event).slice(0,8);h+=`<h3>Top pages, last 30 days</h3><div class="bars">`+top.map(p=>`<div class="bar"><span>${esc((p.title||p.path).replace(/ · .*$/,''))}</span><span>${p.count.toLocaleString()}</span></div>`).join('')+'</div>'}
+ B.innerHTML=h;wire();open()}
+function showBrk(lab){const s=window.tsStats,[k,t,ex]=BRK[lab];T.textContent=t;E.textContent=ex;
+ if(!s||!s[k]){B.innerHTML='<p class="note">Details appear once the stats refresh.</p>';open();return}
+ const list=k==='pages'?s.pages.filter(p=>!p.event).map(p=>({name:(p.title||p.path).replace(/ · .*$/,'')+'  '+p.path,count:p.count})):s[k];
+ const tot=list.reduce((a,b)=>a+b.count,0)||1,mx=Math.max(1,...list.map(x=>x.count));
+ B.innerHTML='<div class="bars">'+list.slice(0,15).map(x=>`<div class="bar"><span>${esc(x.name)}</span><span>${x.count.toLocaleString()} · ${Math.round(x.count*100/tot)}%</span><i><b style="width:${Math.max(3,x.count*100/mx)}%"></b></i></div>`).join('')+'</div>';open()}
+document.addEventListener('click',e=>{const tile=e.target.closest('.tile');if(tile){const lab=(tile.querySelector('small')||{}).textContent||'';if(LIVE[lab])return showKey(LIVE[lab],lab);if(BRK[lab])return showBrk(lab)}
+ const tr=e.target.closest('#teams tr[data-p]');if(tr){INFO[tr.dataset.p]=[tr.dataset.n+' page views','Visits to this team\'s page, including its tournament pages’ home. Today runs from midnight Eastern.'];showKey(tr.dataset.p,tr.dataset.n)}});
+// team rows: tag them with their page path once the table is drawn
+new MutationObserver(()=>{const rows=document.querySelectorAll('#teams tr');if(!rows.length||!window.tsTeamList)return;rows.forEach(r=>{const td=r.querySelector('td');if(!td||r.dataset.p)return;const t=window.tsTeamList.find(x=>x.name===td.textContent);if(t){r.dataset.p='/teams/'+t.slug+'/';r.dataset.n=t.name}})}).observe(document.getElementById('teams'),{childList:true,subtree:true});
+fetch('../status.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{window.tsTeamList=j.team_list;document.getElementById('teams').dispatchEvent(new Event('x'))}).catch(()=>{});
+// "Visits today" from Eastern midnight once the private stats are unlocked (GoatCounter's live counter counts from midnight UTC)
+setInterval(()=>{const s=window.tsStats;if(!s||!s.series)return;document.querySelectorAll('#vis .tile').forEach(t=>{const l=t.querySelector('small');if(l&&l.textContent==='Visits today'){const b=t.querySelector('b'),n=(s.series.TOTAL||{})[s.today];if(n!=null&&b.textContent!==n.toLocaleString())b.textContent=n.toLocaleString()}})},1500);
+})();
 </script></body></html>
