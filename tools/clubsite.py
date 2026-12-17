@@ -545,7 +545,7 @@ def club_hub(cfg, teams):
 {INSTALL}
 {wk_sec}
 </div><div>
-<section><h2>Teams</h2><p style="margin:0 0 10px"><a href="rankings/" style="font-weight:700">Florida rankings ›</a></p><p class="empty" id="pickhint">Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
+<section><h2>Teams</h2><p style="margin:0 0 10px"><a href="rankings/" style="font-weight:700">Florida rankings ›</a></p><p class="empty" id="pickhint">Pick your team. Tap ☆ on a team page to add it to My teams; add as many as you follow.</p>{agesec}</section>
 </div></div>
 <p class="foot">Schedules come from each tournament's registration list and update daily; results update about every 20 minutes during play. Updated {{UPDATED}}.</p>
 </main>

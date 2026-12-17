@@ -61,8 +61,8 @@
     "Live now ": "En vivo ahora", "Upcoming ": "Próximo", "Entry pending": "Inscripción pendiente",
     "Nothing on the schedule yet.": "Aún no hay nada en el calendario.", "This week": "Esta semana", "Playing this week": "Juegan esta semana",
     "Teams": "Equipos", "teams": "equipos", "team": "equipo", "tournaments": "torneos", "No tournaments in the next 7 days.": "No hay torneos en los próximos 7 días.",
-    "Pick your daughter's team. Tap ☆ on a team page to add it to My teams; add as many as you follow.":
-      "Elige el equipo de tu hija. Toca ☆ en la página de un equipo para agregarlo a Mis equipos; agrega todos los que sigas.",
+    "Pick your team. Tap ☆ on a team page to add it to My teams; add as many as you follow.":
+      "Elige tu equipo. Toca ☆ en la página de un equipo para agregarlo a Mis equipos; agrega todos los que sigas.",
     "My teams": "Mis equipos", "My team": "Mi equipo", "Season complete": "Temporada terminada",
     "Today": "Hoy", "Tomorrow": "Mañana", "Finished": "Terminado", "Club": "Club", "Navigation": "Navegación", "National": "Nacional", "ranking": "ranking", "Florida rankings": "Rankings de Florida", "Florida rankings ›": "Rankings de Florida ›", "USA Volleyball Florida Region · girls": "USA Volleyball, Región Florida · niñas",
     "The Florida Region posts its first girls ranking report after the first Level I tournament, usually in mid-January. This page fills in automatically.": "La Región Florida publica su primer reporte de ranking de niñas después del primer torneo de Nivel I, normalmente a mediados de enero. Esta página se llena sola.", "Florida ranking": "Ranking de Florida", "First report in January": "Primer reporte en enero", "Not ranked": "Sin ranking", "Ranks fill in with the first Florida Region report, usually in mid-January.": "Los rankings aparecen con el primer reporte de la Región Florida, normalmente a mediados de enero.", "Full age-group tables appear here once the report is out. This page fills in automatically.": "Las tablas completas por edad aparecen aquí cuando salga el reporte. Esta página se llena sola.", "Pages": "Páginas"
