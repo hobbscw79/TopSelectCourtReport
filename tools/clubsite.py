@@ -417,7 +417,7 @@ def push_js(cfg):
             "row.hidden=false;sw.disabled=false;var on=tsOn()&&tsAT().indexOf(me)>=0;sw.setAttribute('aria-checked',on?'true':'false');"
             "if(Notification.permission==='denied')say(ios?'Alerts are turned off for this app. On iPhone: Settings, then Notifications, then Top Select, turn on Allow Notifications, then come back and turn the switch on. If Top Select is not in that list, delete this app icon, add it to your Home Screen again from Safari and tap Allow when asked.':"
             "'Alerts are blocked for this site. Allow notifications for it in your browser settings (the lock or settings icon by the address), then turn the switch on.');"
-            "else say(on?'Schedule, tickets and court changes.':'')};"
+            "else say(on?'Schedule, tickets and court changes':'')};"
             "document.addEventListener('click',async function(e){if(!e.target.closest||!e.target.closest('#aswitch'))return;var OS=window.tsOS,me=window.tsAlertTeam;if(!OS||!me)return;"
             "var a=tsAT(),on=tsOn()&&a.indexOf(me)>=0;"
             "if(on){tsSetAT(a.filter(function(x){return x!==me}));tsAlertsUI();await tsAlertsSync();return}"
