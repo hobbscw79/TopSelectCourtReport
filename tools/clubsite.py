@@ -501,6 +501,14 @@ def active(cfg, tm):
     return any(t["end"] >= cut for t in tm["tournaments"])
 
 
+def two_line(cfg, title):
+    """Club name on top, the rest (Court Report, or the team) underneath."""
+    club = cfg["short_name"]
+    if title.lower().startswith(club.lower() + " "):
+        return f'<span style="display:block">{esc(title[:len(club)])}</span><span style="display:block">{esc(title[len(club) + 1:])}</span>'
+    return esc(title)
+
+
 def club_hub(cfg, teams):
     teams = [tm for tm in teams if active(cfg, tm)]
     d = today(cfg); wk = (d + datetime.timedelta(days=6)).isoformat(); di = d.isoformat()
@@ -530,7 +538,7 @@ def club_hub(cfg, teams):
                      + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small>{esc(tm["_next"])}</small></a>' for tm in lst)
                      + '</div></div>' for a, lst in sorted(ages.items()))
     n_ev = len({t.get("event") or t["slug"] for tm in teams for t in tm["tournaments"]})
-    body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><h1>{esc(cfg['site_title']).rsplit(' ', 1)[0] + '&nbsp;' + esc(cfg['site_title']).rsplit(' ', 1)[-1] if ' ' in cfg['site_title'] else esc(cfg['site_title'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div></div>
+    body = f"""<header><div><div class="brand"><img class="clogo" src="icons/club-logo.png" alt="{esc(cfg['short_name'])} logo" width="68" height="68"><div><h1>{two_line(cfg, cfg['site_title'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div></div>
 <div class="stats"><span><b>{len(teams)}</b>teams</span><span><b>{n_ev}</b>tournaments</span></div></div></header>
 <main><div class="cols"><div>
 <section id="mine" hidden><h2 id="mineh">My teams</h2><div id="minel"></div></section>
@@ -702,7 +710,7 @@ def team_hub(cfg, tm, all_teams):
     upsec = f'<section><h2>Upcoming</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in rest)}</section>' if rest else ("" if feature else '<section><h2>Upcoming</h2><p class="empty">Nothing on the schedule yet.</p></section>')
     tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
-<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><h1>{esc(tm['name'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div><button class="star" id="star" aria-pressed="false" aria-label="Add to My teams" title="Add to My teams">☆</button></div>
+<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><h1>{two_line(cfg, tm['name'])}</h1><p class="ssn">{esc(cfg['season'])} season</p></div><button class="star" id="star" aria-pressed="false" aria-label="Add to My teams" title="Add to My teams">☆</button></div>
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>{rank_stat(cfg, tm)}
 {ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
