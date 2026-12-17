@@ -13,7 +13,7 @@ Writes <site>/admin/stats.enc.json: AES-GCM encrypted, key from the password wit
 Nothing in it names anyone: GoatCounter keeps no personal data.
 Runs at most once every 55 minutes (the workflow calls it on every build).
 """
-import base64, datetime, json, os, sys, time, urllib.parse, urllib.request
+import base64, datetime, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -32,7 +32,8 @@ def gc(code, token, path, **q):
         except urllib.error.HTTPError as ex:
             if ex.code == 429 and attempt < 2:
                 time.sleep(3); continue
-            raise
+            body = ex.read()[:200].decode("utf-8", "replace")
+            raise RuntimeError(f"{path}: HTTP {ex.code} {body}") from None
 
 
 def rows(j):
@@ -47,7 +48,10 @@ def collect(cfg):
         end = datetime.datetime.now(datetime.timezone.utc)
         rng = {"30d": end - datetime.timedelta(days=30), "7d": end - datetime.timedelta(days=7)}
         s30 = {"start": rng["30d"].strftime("%Y-%m-%dT%H:%M:%SZ"), "end": end.strftime("%Y-%m-%dT%H:%M:%SZ")}
-        tot = gc(code, token, "stats/total", **s30)
+        try:
+            tot = gc(code, token, "stats/total", **s30)
+        except Exception as ex:
+            tot = {}; out.setdefault("errors", []).append(str(ex)[:200])
         out["total_30d"] = tot.get("total"); out["events_30d"] = tot.get("total_events")
         # busy times: GoatCounter stores hours in UTC; shift to the club's time
         off = cfg.get("timezone_offset_hours", -5)
