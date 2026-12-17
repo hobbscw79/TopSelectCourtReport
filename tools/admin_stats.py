@@ -110,8 +110,9 @@ def encrypt(obj, password):
 
 def main():
     a = sys.argv[1:]
-    cfg = clubsite.load_cfg(a[0] if len(a) > 1 else None)
-    out_root = a[-1]
+    pos = [x for x in a if not x.startswith("--")]
+    cfg = clubsite.load_cfg(pos[0] if len(pos) > 1 else None)
+    out_root = pos[-1]
     pw = os.environ.get("ADMIN_PASSWORD", "")
     if not pw:
         print("admin stats: no ADMIN_PASSWORD secret, skipped"); return
