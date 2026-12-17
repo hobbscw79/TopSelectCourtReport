@@ -9,6 +9,10 @@ on:
         description: "Rescan registration lists first"
         type: boolean
         default: false
+      admin_stats:
+        description: "Refresh the admin visitor details now"
+        type: boolean
+        default: false
       test_alert:
         description: "Send a test alert: a OneSignal Subscription ID (one phone only) or a team slug (all its followers)"
         type: string
@@ -49,7 +53,7 @@ jobs:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-        run: python tools/admin_stats.py tools/club.json .
+        run: python tools/admin_stats.py tools/club.json . ${{ inputs.admin_stats && '--force' || '' }}
       - name: Send alerts
         if: steps.due.outputs.run == 'yes'
         env:

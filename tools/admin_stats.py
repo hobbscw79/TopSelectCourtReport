@@ -123,7 +123,7 @@ def main():
     enc = encrypt(stats, pw); enc["t"] = stats["generated"]
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     json.dump(enc, open(dest, "w"))
-    print("admin stats: written", "(" + "; ".join(stats.get("errors", [])) + ")" if stats.get("errors") else "")
+    print("admin stats: written;", "GoatCounter key set" if os.environ.get("GOATCOUNTER_TOKEN") else "no GoatCounter key yet", "(" + "; ".join(stats.get("errors", [])) + ")" if stats.get("errors") else "")
 
 
 if __name__ == "__main__":
