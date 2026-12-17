@@ -443,6 +443,22 @@ I18N_HEAD = ("<!--i18n--><script>(function(){var l=(navigator.languages&&navigat
              "<style>html.i18n-wait body{visibility:hidden}</style><script src=\"/i18n.js\" defer></script><!--/i18n-->")
 
 
+PTR = ("<!--ptr--><div id=\"tsptr\" aria-live=\"polite\" style=\"position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;z-index:60;display:flex;align-items:flex-end;justify-content:center;"
+       "background:var(--bg,#0E1A2B);color:var(--gold,#F2C14E);font:700 14px Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top)\"><span style=\"padding:0 0 12px;display:flex;align-items:center;gap:8px\">"
+       "<i style=\"width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block\"></i><b id=\"tsptrt\">Pull to refresh</b></span></div>"
+       "<style>#tsptr.spin i{animation:tsspin .8s linear infinite}@keyframes tsspin{to{transform:rotate(360deg)}}</style><script>(function(){"
+       # coming back to a page (Back button / app switch) always shows the latest: stars, My teams, scores
+       "addEventListener('pageshow',function(e){if(e.persisted)location.reload()});"
+       # pull down to refresh inside the home-screen app (Safari's own pull-to-refresh isn't there)
+       "if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;"
+       "var P=document.getElementById('tsptr'),T=document.getElementById('tsptrt'),I=P.querySelector('i'),y0=null,h=0,GO=64;"
+       "function set(v){h=v;P.style.height=v+'px';I.style.transform='rotate('+(v*4)+'deg)';T.textContent=v>=GO?'Release to refresh':'Pull to refresh'}"
+       "addEventListener('touchstart',function(e){if(scrollY<=0&&e.touches.length===1&&!e.target.closest('.sc,.bview,select,input')){y0=e.touches[0].clientY;h=0}else y0=null},{passive:true});"
+       "addEventListener('touchmove',function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;if(d<=0||scrollY>0){if(h)set(0);return}set(Math.min(100,d*.5))},{passive:true});"
+       "addEventListener('touchend',function(){if(y0===null)return;y0=null;if(h>=GO){P.classList.add('spin');P.style.height='56px';T.textContent='Refreshing…';location.reload();return}"
+       "P.style.transition='height .2s';set(0);setTimeout(function(){P.style.transition=''},250)})})()</script><!--/ptr-->")
+
+
 def add_i18n(html_page):
     """Spanish when the phone is set to Spanish (tools/i18n.js); safe to call again on a page that has it."""
     html_page = re.sub(r"<!--i18n-->.*?<!--/i18n-->", "", html_page, flags=re.S)
@@ -459,7 +475,7 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{POLISH}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}</body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{POLISH}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}{PTR}</body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -751,6 +767,7 @@ def inject_nav(cfg, html_page, tm, t):
     if push_js(cfg) and "</body>" in html_page:
         html_page = html_page.replace("</body>", push_js(cfg) + "</body>", 1)
     html_page = add_disclaimer(cfg, html_page)
+    html_page = re.sub(r"<!--ptr-->.*?<!--/ptr-->", "", html_page, flags=re.S).replace("</body>", PTR + "</body>", 1)
     html_page = add_i18n(html_page)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)
