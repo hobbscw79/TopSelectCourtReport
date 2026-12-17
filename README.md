@@ -1,6 +1,6 @@
 # Top Select Court Report
 
-**Live site:** https://vbcourtreport.com/
+**Live site:** https://topselect.vbcourtreport.com/ (product page: https://vbcourtreport.com/)
 
 
 Schedules, live results and pool/bracket pages for every team in a volleyball club, built from the OTTO EVENT / SportWrench public tournament data.

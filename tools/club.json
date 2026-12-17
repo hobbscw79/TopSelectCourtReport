@@ -24,7 +24,7 @@
  },
  "legacy_root_team": "Top Select 11 Elite",
  "results_overrides": {},
- "site_url": "https://vbcourtreport.com/",
+ "site_url": "https://topselect.vbcourtreport.com/",
  "league_days": {
   "27SpringUL": {
    "2027-01-23": "Week 1",
@@ -35,7 +35,7 @@
  },
  "league_note": "League dates from the 11 Elite coach schedule; other age groups' league days may differ.",
  "goatcounter_code": "topselectcourtreport",
- "custom_domain": "vbcourtreport.com",
+ "custom_domain": "topselect.vbcourtreport.com",
  "github_repo": "hobbscw79/TopSelectCourtReport",
  "onesignal_app_id": "5837640f-76c5-45a1-a931-0d2758e28270"
 }
