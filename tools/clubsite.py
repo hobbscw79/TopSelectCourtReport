@@ -304,7 +304,7 @@ select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var
 .chip b{font-family:'Space Grotesk',sans-serif;font-size:17px}.chip small{color:var(--mut);font-size:12px}.chip.mine{border-color:var(--gold)}.chip.live{border-color:var(--live)}
 .mine-card{display:flex;gap:14px;align-items:center;margin-top:10px;padding:16px;background:var(--gold);color:#0E1A2B;border-radius:18px;text-decoration:none}.mine-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}.mine-card small{display:block;font-size:14px}.mine-card .go{margin-left:auto;font-size:28px;font-weight:700}
 .wk .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wk .tm a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;position:relative;z-index:1}
-.star{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}.star[aria-pressed=true]{background:var(--gold);color:#0E1A2B}
+.star{flex:none;align-self:flex-start;margin-left:auto;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);font:400 26px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:.75}.star[aria-pressed=true]{color:var(--gold);opacity:1}.star:focus:not(:focus-visible){outline:none}
 .inst{margin-top:16px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px}.inst p{margin:4px 0 0;color:var(--mut);font-size:14px}.inst button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:#0E1A2B;font:700 16px Inter,system-ui,sans-serif}
 .foot{margin-top:28px;color:var(--mut);font-size:13px}.rkbox{display:grid;gap:6px;margin-top:14px;max-width:440px}.rkl{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px;row-gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .rkn{color:var(--ink);font-size:14px;font-weight:600}.rkv{white-space:nowrap;text-align:right}.rkl b{font:700 20px 'Space Grotesk',sans-serif}.rko{color:var(--mut);font-size:14px}
@@ -696,9 +696,9 @@ def team_hub(cfg, tm, all_teams):
     upsec = f'<section><h2>Upcoming</h2>{"".join(card(cfg, t, t["slug"] + "/") for t in rest)}</section>' if rest else ("" if feature else '<section><h2>Upcoming</h2><p class="empty">Nothing on the schedule yet.</p></section>')
     tsel = "".join(f'<option value="../{esc(x["slug"])}/"{" selected" if x is tm else ""}>{esc(x["short"])}</option>' for x in all_teams if x is tm or active(cfg, x))
     body = f"""{nav(cfg, "../../", "Club", f'<label for="tm">Team</label><select id="tm">{tsel}</select>')}
-<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div></div>
+<header><div><div class="brand"><img class="clogo" src="../../icons/club-logo.png" alt="" width="68" height="68"><div><p>{esc(cfg['season'])} season</p><h1>{esc(tm['name'])}</h1></div><button class="star" id="star" aria-pressed="false" aria-label="Add to My teams" title="Add to My teams">☆</button></div>
 <div class="stats"><span><b>{len(past) + len(live)}</b>played</span><span><b>{w}–{l}</b>match record</span><span><b>{titles}</b>{"title" if titles == 1 else "titles"}</span><span><b>{len(up)}</b>upcoming</span></div>{rank_stat(cfg, tm)}
-<button class="star" id="star" aria-pressed="false">☆ Add to My teams</button>{ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
+{ALERTROW if cfg.get("onesignal_app_id") else ""}</div></header>
 <main>
 {INSTALL.replace('<p id="instmsg"', f'<p id="instmsg" data-team="{esc(tm["short"])}"')}
 <div class="cols even"><div>
@@ -708,7 +708,7 @@ def team_hub(cfg, tm, all_teams):
 </main>
 <script>{{const go=s=>s.addEventListener('change',()=>location.href=s.value);go(document.getElementById('tsel'));go(document.getElementById('tm'));
 """ + MYJS + f"""const b=document.getElementById('star'),me={json.dumps(tm['slug'])};
-const show=()=>{{const on=myGet().includes(me);b.setAttribute('aria-pressed',on);b.textContent=on?'★ In My teams':'☆ Add to My teams'}};show();
+const show=()=>{{const on=myGet().includes(me);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',on?'In My teams (tap to remove)':'Add to My teams');b.title=b.getAttribute('aria-label')}};show();
 window.tsAlertTeam=me;document.addEventListener('myteams',show);
 b.addEventListener('click',()=>{{let a=myGet();a=a.includes(me)?a.filter(x=>x!==me):a.concat(me);mySet(a);show()}})}}</script>"""
     return page(cfg, f'{tm["name"]} · {cfg["season"]}', "../../", body, f'{tm["name"]}: schedule, locations and live tournament results.', tm=tm)
