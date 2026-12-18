@@ -8,6 +8,7 @@ Alerts (each sent once):
   court    a match moved to another court (OTTO; AES via the hourly check in the owner's Chrome)
   time     a match moved to another time (OTTO)
   tickets  spectator tickets went on sale for a tournament
+  rank     a team's Florida Region ranking is new or changed (weekly report); held until 8 AM local time
 
 build() in clubsite.py calls detect_* while it builds and writes data/outbox.json; then
   python3 tools/notify.py send [club.json]
@@ -112,6 +113,39 @@ class Alerts:
                 self._say(teams, name, "Spectator tickets are on sale now. Tap to buy.", tix, "tickets", f"{ev}|tickets",
                           "Las entradas para espectadores ya están a la venta. Toca para comprar.")
 
+    # ---- Florida Region ranking: first ranking, or a new rank in a newer report; delivered no earlier than 8 AM local
+    def rank(self, tm, r, off=-5):
+        if not r or not r.get("rank"):
+            return
+        st = self.state.setdefault("rank", {})
+        old = st.get(tm["slug"]) or {}
+        if old.get("date") == r.get("date"):
+            return
+        st[tm["slug"]] = {"rank": r["rank"], "of": r.get("of"), "date": r.get("date")}
+        if old.get("rank") == r["rank"]:
+            return
+        of = f' of {r["of"]}' if r.get("of") else ""
+        de = f' de {r["of"]}' if r.get("of") else ""
+        if old.get("rank"):
+            up = old["rank"] - r["rank"]
+            arrow = f'▲{up}' if up > 0 else f'▼{-up}'
+            body = f'Now #{r["rank"]}{of} in the Florida {r["age"]}U rankings ({arrow} from #{old["rank"]}).'
+            body_es = f'Ahora #{r["rank"]}{de} en el ranking de Florida {r["age"]}U ({arrow}, antes #{old["rank"]}).'
+        else:
+            body = f'First Florida ranking of the season: #{r["rank"]}{of} in {r["age"]}U.'
+            body_es = f'Primer ranking de Florida de la temporada: #{r["rank"]}{de} en {r["age"]}U.'
+        if r.get("bid"):
+            body += f' {r["bid"]} bid.'; body_es += f' Bid {r["bid"]}.'
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=off)))
+        at = now.replace(hour=8, minute=0, second=0, microsecond=0)
+        if now.hour >= 20:
+            at += datetime.timedelta(days=1)
+        n0 = len(self.out)
+        self._say([tm["slug"]], f'{team_short(tm["name"])} · Florida ranking', body, f'{self.base}rankings/?t={r.get("code", "")}', "rank",
+                  f'{tm["slug"]}|rank|{r.get("date")}', body_es)
+        if len(self.out) > n0 and now < at:
+            self.out[-1]["send_after"] = at.isoformat()
+
     def save(self):
         os.makedirs(self.dir, exist_ok=True)
         json.dump(self.state, open(self.sp, "w"), indent=1, sort_keys=True)
@@ -150,6 +184,8 @@ def send(cfg):
             who = {"include_subscription_ids": n["subscriptions"]} if n.get("subscriptions") else {"filters": filters}
             body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"], "es": n["title"]}, "contents": {"en": n["body"], **({"es": n["body_es"]} if n.get("body_es") else {})},
                     "url": n["url"], "priority": 10, "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
+            if n.get("send_after"):
+                body["send_after"] = n["send_after"]; body["ttl"] = 18 * 3600
             req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json", "Authorization": f"Key {key}"})
             try:

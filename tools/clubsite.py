@@ -1125,6 +1125,12 @@ def build(cfg, out, force_results=False):
                     write(os.path.join(out, t["legacy_slug"], "bracket", "index.html"), redirect(f'../../teams/{lt["slug"]}/{t["slug"]}/bracket/'))
     changed += write(os.path.join(out, "rankings", "index.html"), rankings_page(cfg, teams))
     alerts.tickets({k: tuple(v) for k, v in tix_by_event.items()})
+    for tm in teams:
+        if active(cfg, tm):
+            try:
+                alerts.rank(tm, RK.for_team(cfg, tm["name"]), cfg.get("timezone_offset_hours", -5))
+            except Exception as ex:
+                print("  rank alert check failed", tm["name"], ex)
     alerts.save()
     app_files(cfg, out, teams)
     write(os.path.join(out, "status.json"), json.dumps(site_status(cfg, teams, reg, live_now, fails), indent=1, sort_keys=True))

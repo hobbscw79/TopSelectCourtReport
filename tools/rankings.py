@@ -45,18 +45,41 @@ def latest_report(html, season):
     return (best[1], best[2]) if best else (None, None)
 
 
+ROW2 = re.compile(r"^\s*(\d+)(\s?)(\S.*?)\s+(G(\d{2})[A-Z0-9]{3,8}FL)\s+(?:([A-Z]{2,5})\s+)?(\d+)\s+([\d.]+)")
+
+
+def _split_rank(digits, spaced, prev, count):
+    """The PDF sometimes glues the rank to a team name that starts with digits ("1407 11 Blue" = #1 "407 11 Blue").
+    Ranks run in order within an age group (ties repeat), so the right split is the one giving the previous
+    rank or the next place."""
+    if spaced and len(digits) <= 3:
+        return int(digits), ""
+    opts = [(int(digits[:i]), digits[i:]) for i in range(1, min(3, len(digits)) + 1)]
+    for want in (count + 1, prev):
+        for rk, rest in opts:
+            if rk == want:
+                return rk, rest
+    ok = [o for o in opts if prev <= o[0] <= count + 1]
+    return (ok[-1] if ok else opts[0])
+
+
 def parse(pdf_bytes):
     from pypdf import PdfReader
-    rows, size = [], {}
+    rows, seen = [], {}
     for p in PdfReader(io.BytesIO(pdf_bytes)).pages:
         for line in (p.extract_text() or "").splitlines():
-            m = ROW.match(line)
-            if m:
-                rank, name, code, age = int(m.group(1)), " ".join(m.group(2).split()), m.group(3), int(m.group(4))
-                rows.append({"rank": rank, "name": name, "code": code, "age": age, "bid": BIDS.get(m.group(5) or "", m.group(5) or "")})
-                size[age] = max(size.get(age, 0), rank)
+            m = ROW2.match(line)
+            if not m:
+                continue
+            age = int(m.group(5))
+            prev, count = seen.get(age, (0, 0))
+            rank, lead = _split_rank(m.group(1), bool(m.group(2)), prev, count)
+            name = " ".join(((lead + " " if lead and m.group(2) else lead) + m.group(3)).split())
+            rows.append({"rank": rank, "name": name, "code": m.group(4), "age": age,
+                         "bid": BIDS.get(m.group(6) or "", m.group(6) or "")})
+            seen[age] = (rank, count + 1)
     for r in rows:
-        r["of"] = size[r["age"]]
+        r["of"] = seen[r["age"]][1]
     return rows
 
 

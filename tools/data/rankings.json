@@ -1,5852 +1,5868 @@
 {
  "all": [
   {
-   "age": 18,
-   "bid": "",
-   "code": "G18TSVBA1FL",
+   "rank": 1,
    "name": "Top Select 18 Elite",
-   "of": 534,
-   "rank": 1
-  },
-  {
+   "code": "G18TSVBA1FL",
    "age": 18,
    "bid": "",
-   "code": "G18OPUVB1FL",
+   "of": 56
+  },
+  {
+   "rank": 2,
    "name": "OPU 18-1",
-   "of": 534,
-   "rank": 2
-  },
-  {
+   "code": "G18OPUVB1FL",
    "age": 18,
    "bid": "",
-   "code": "G18TRIBE1FL",
+   "of": 56
+  },
+  {
+   "rank": 3,
    "name": "Tribe 18 VKTRY Cardinal",
-   "of": 534,
-   "rank": 3
-  },
-  {
+   "code": "G18TRIBE1FL",
    "age": 18,
    "bid": "",
-   "code": "G18COUNT1FL",
+   "of": 56
+  },
+  {
+   "rank": 4,
    "name": "Countdown 18 Elite Black",
-   "of": 534,
-   "rank": 4
-  },
-  {
+   "code": "G18COUNT1FL",
    "age": 18,
    "bid": "",
-   "code": "G18SPVBC1FL",
+   "of": 56
+  },
+  {
+   "rank": 4,
    "name": "St. Pete 18 Teal",
-   "of": 534,
-   "rank": 4
-  },
-  {
+   "code": "G18SPVBC1FL",
    "age": 18,
    "bid": "",
-   "code": "G18MIAVA1FL",
+   "of": 56
+  },
+  {
+   "rank": 4,
    "name": "MVA 18 Alvaro",
-   "of": 534,
-   "rank": 4
-  },
-  {
+   "code": "G18MIAVA1FL",
    "age": 18,
    "bid": "",
-   "code": "G18JTAAV1FL",
+   "of": 56
+  },
+  {
+   "rank": 7,
    "name": "Jupiter Elite 18E",
-   "of": 534,
-   "rank": 7
-  },
-  {
+   "code": "G18JTAAV1FL",
    "age": 18,
    "bid": "",
-   "code": "G18TRIBE2FL",
+   "of": 56
+  },
+  {
+   "rank": 7,
    "name": "Tribe 18 VKTRY Navy",
-   "of": 534,
-   "rank": 7
-  },
-  {
+   "code": "G18TRIBE2FL",
    "age": 18,
    "bid": "",
-   "code": "G18RULUV1FL",
+   "of": 56
+  },
+  {
+   "rank": 9,
    "name": "RULU 18 Premier",
-   "of": 534,
-   "rank": 9
-  },
-  {
+   "code": "G18RULUV1FL",
    "age": 18,
    "bid": "",
-   "code": "G18WPVCB1FL",
+   "of": 56
+  },
+  {
+   "rank": 10,
+   "name": "Tre Mann Elite / Buffalo Stampeders 18 1",
+   "code": "G18BUFLO1FL",
+   "age": 18,
+   "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 10,
    "name": "WPVC 18 Armour Black",
-   "of": 534,
-   "rank": 10
-  },
-  {
+   "code": "G18WPVCB1FL",
    "age": 18,
    "bid": "",
-   "code": "G18PREPV1FL",
+   "of": 56
+  },
+  {
+   "rank": 12,
    "name": "PREP 18 BLACK JAY",
-   "of": 534,
-   "rank": 12
-  },
-  {
+   "code": "G18PREPV1FL",
    "age": 18,
    "bid": "",
-   "code": "G18TRIBE3FL",
+   "of": 56
+  },
+  {
+   "rank": 12,
    "name": "Tribe 18 VKTRY White",
-   "of": 534,
-   "rank": 12
-  },
-  {
+   "code": "G18TRIBE3FL",
    "age": 18,
    "bid": "",
-   "code": "G18USASO1FL",
+   "of": 56
+  },
+  {
+   "rank": 12,
    "name": "USA SOUTH 18 Premier Purple",
-   "of": 534,
-   "rank": 12
-  },
-  {
+   "code": "G18USASO1FL",
    "age": 18,
    "bid": "",
-   "code": "G18WFIRE1FL",
+   "of": 56
+  },
+  {
+   "rank": 12,
    "name": "Wildfire 18 Elite Red Rezart",
-   "of": 534,
-   "rank": 12
-  },
-  {
+   "code": "G18WFIRE1FL",
    "age": 18,
    "bid": "",
-   "code": "G18COUNT2FL",
+   "of": 56
+  },
+  {
+   "rank": 16,
    "name": "Countdown 18 Elite Blue",
-   "of": 534,
-   "rank": 16
-  },
-  {
+   "code": "G18COUNT2FL",
    "age": 18,
    "bid": "",
-   "code": "G18UNITE1FL",
+   "of": 56
+  },
+  {
+   "rank": 16,
    "name": "TAMPA UNITED VBA 18 BLACK",
-   "of": 534,
-   "rank": 16
-  },
-  {
+   "code": "G18UNITE1FL",
    "age": 18,
    "bid": "",
-   "code": "G18BULLS1FL",
+   "of": 56
+  },
+  {
+   "rank": 18,
    "name": "VOLLEYBULLS 18 GOLD",
-   "of": 534,
-   "rank": 18
-  },
-  {
+   "code": "G18BULLS1FL",
    "age": 18,
    "bid": "",
-   "code": "G18LUMAD1FL",
+   "of": 56
+  },
+  {
+   "rank": 18,
    "name": "LuMaDe 18 Black",
-   "of": 534,
-   "rank": 18
-  },
-  {
+   "code": "G18LUMAD1FL",
    "age": 18,
    "bid": "",
-   "code": "G18TROPI1FL",
+   "of": 56
+  },
+  {
+   "rank": 18,
    "name": "Tropics G18 Elite Jeanelle",
-   "of": 534,
-   "rank": 18
-  },
-  {
+   "code": "G18TROPI1FL",
    "age": 18,
    "bid": "",
-   "code": "G18WELLN1FL",
+   "of": 56
+  },
+  {
+   "rank": 18,
    "name": "WSA Gators 18 Elite",
-   "of": 534,
-   "rank": 18
-  },
-  {
+   "code": "G18WELLN1FL",
    "age": 18,
    "bid": "",
-   "code": "G18GJVBC1FL",
+   "of": 56
+  },
+  {
+   "rank": 22,
    "name": "GJ 18 ADIDAS",
-   "of": 534,
-   "rank": 22
-  },
-  {
+   "code": "G18GJVBC1FL",
    "age": 18,
    "bid": "",
-   "code": "G18JAXJR1FL",
+   "of": 56
+  },
+  {
+   "rank": 22,
    "name": "JJVA 18 Teal",
-   "of": 534,
-   "rank": 22
-  },
-  {
+   "code": "G18JAXJR1FL",
    "age": 18,
    "bid": "",
-   "code": "G18SKYLN1FL",
+   "of": 56
+  },
+  {
+   "rank": 24,
    "name": "Jax Skyline 18 Royal",
-   "of": 534,
-   "rank": 24
-  },
-  {
+   "code": "G18SKYLN1FL",
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 25,
+   "name": "772 VBC 18 Gold",
    "code": "G18SSTWO1FL",
-   "name": "72 VBC 18 Gold",
-   "of": 534,
-   "rank": 257
-  },
-  {
    "age": 18,
    "bid": "",
-   "code": "G18WPVCB2FL",
+   "of": 56
+  },
+  {
+   "rank": 25,
    "name": "WPVC 18 Armour Orange",
-   "of": 534,
-   "rank": 25
-  },
-  {
+   "code": "G18WPVCB2FL",
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 27,
+   "name": "18 RAFA NONA PREMIER",
    "code": "G18SPART2FL",
-   "name": "8 RAFA NONA PREMIER",
-   "of": 534,
-   "rank": 271
-  },
-  {
    "age": 18,
    "bid": "",
-   "code": "G18LIMIT1FL",
+   "of": 56
+  },
+  {
+   "rank": 28,
    "name": "No Limits 18 National",
-   "of": 534,
-   "rank": 28
-  },
-  {
+   "code": "G18LIMIT1FL",
    "age": 18,
    "bid": "",
-   "code": "G18BOMER11FL",
+   "of": 56
+  },
+  {
+   "rank": 28,
    "name": "BVA Davie 18 N Mary",
-   "of": 534,
-   "rank": 28
-  },
-  {
+   "code": "G18BOMER11FL",
    "age": 18,
    "bid": "",
-   "code": "G18TKIWI1FL",
+   "of": 56
+  },
+  {
+   "rank": 28,
    "name": "TEAM Kiwi 18 Graphite",
-   "of": 534,
-   "rank": 28
-  },
-  {
+   "code": "G18TKIWI1FL",
    "age": 18,
    "bid": "",
-   "code": "G18MSLCT1FL",
+   "of": 56
+  },
+  {
+   "rank": 31,
    "name": "MSVC 18 NATIONAL REID",
-   "of": 534,
-   "rank": 31
-  },
-  {
+   "code": "G18MSLCT1FL",
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 32,
+   "name": "18 TOMAS NONA PREMIER",
    "code": "G18SPART1FL",
-   "name": "8 TOMAS NONA PREMIER",
-   "of": 534,
-   "rank": 321
-  },
-  {
    "age": 18,
    "bid": "",
-   "code": "G18TKIWI2FL",
+   "of": 56
+  },
+  {
+   "rank": 32,
    "name": "TEAM Kiwi 18 Columbia",
-   "of": 534,
-   "rank": 32
-  },
-  {
+   "code": "G18TKIWI2FL",
    "age": 18,
    "bid": "",
-   "code": "G18ALLIN1FL",
+   "of": 56
+  },
+  {
+   "rank": 34,
    "name": "AVA 18 Damian",
-   "of": 534,
-   "rank": 34
-  },
-  {
+   "code": "G18ALLIN1FL",
    "age": 18,
    "bid": "",
-   "code": "G18MOMET1FL",
+   "of": 56
+  },
+  {
+   "rank": 34,
    "name": "Momentum 18 Gold",
-   "of": 534,
-   "rank": 34
-  },
-  {
+   "code": "G18MOMET1FL",
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 36,
+   "name": "407 18 Blue Adidas",
    "code": "G18FORVB2FL",
-   "name": "07 18 Blue Adidas",
-   "of": 534,
-   "rank": 364
-  },
-  {
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 37,
+   "name": "863 POWERHOUSE 17/18u",
    "code": "G18HOUSE1FL",
-   "name": "63 POWERHOUSE 17/18u",
-   "of": 534,
-   "rank": 378
-  },
-  {
    "age": 18,
    "bid": "",
-   "code": "G18MWVBC1FL",
+   "of": 56
+  },
+  {
+   "rank": 37,
    "name": "Miami Wave U18 Aqua",
-   "of": 534,
-   "rank": 37
-  },
-  {
+   "code": "G18MWVBC1FL",
    "age": 18,
    "bid": "",
-   "code": "G18PREPV2FL",
+   "of": 56
+  },
+  {
+   "rank": 37,
    "name": "PREP 18 RED KAMI",
-   "of": 534,
-   "rank": 37
-  },
-  {
+   "code": "G18PREPV2FL",
    "age": 18,
    "bid": "",
-   "code": "G18WFIRE2FL",
+   "of": 56
+  },
+  {
+   "rank": 37,
    "name": "Wildfire 17/18 Premier Red Fernando",
-   "of": 534,
-   "rank": 37
-  },
-  {
+   "code": "G18WFIRE2FL",
    "age": 18,
    "bid": "",
-   "code": "G18FEVBC1FL",
+   "of": 56
+  },
+  {
+   "rank": 41,
    "name": "DME 18U Volt",
-   "of": 534,
-   "rank": 41
-  },
-  {
+   "code": "G18FEVBC1FL",
    "age": 18,
    "bid": "",
-   "code": "G18JAXJR2FL",
+   "of": 56
+  },
+  {
+   "rank": 41,
    "name": "JJVA 18 Black",
-   "of": 534,
-   "rank": 41
-  },
-  {
+   "code": "G18JAXJR2FL",
    "age": 18,
    "bid": "",
-   "code": "G18FHYPE1FL",
+   "of": 56
+  },
+  {
+   "rank": 43,
    "name": "FL HYPE 18 Navy",
-   "of": 534,
-   "rank": 43
-  },
-  {
+   "code": "G18FHYPE1FL",
    "age": 18,
    "bid": "",
-   "code": "G18LUMAD2FL",
+   "of": 56
+  },
+  {
+   "rank": 44,
    "name": "LuMaDe 17/18 Black",
-   "of": 534,
-   "rank": 44
-  },
-  {
+   "code": "G18LUMAD2FL",
    "age": 18,
    "bid": "",
-   "code": "G18ATOMV1FL",
+   "of": 56
+  },
+  {
+   "rank": 45,
    "name": "ATOM 18 RED",
-   "of": 534,
-   "rank": 45
-  },
-  {
+   "code": "G18ATOMV1FL",
    "age": 18,
    "bid": "",
-   "code": "G18MHYPE2FL",
+   "of": 56
+  },
+  {
+   "rank": 46,
    "name": "Miami Hype 18U Power",
-   "of": 534,
-   "rank": 46
-  },
-  {
+   "code": "G18MHYPE2FL",
    "age": 18,
    "bid": "",
-   "code": "G18HVAVC1FL",
+   "of": 56
+  },
+  {
+   "rank": 46,
    "name": "HVA 18",
-   "of": 534,
-   "rank": 46
-  },
-  {
+   "code": "G18HVAVC1FL",
    "age": 18,
    "bid": "",
-   "code": "G18UNITE2FL",
+   "of": 56
+  },
+  {
+   "rank": 48,
    "name": "TAMPA UNITED VBA 18 RED",
-   "of": 534,
-   "rank": 48
-  },
-  {
+   "code": "G18UNITE2FL",
    "age": 18,
    "bid": "",
-   "code": "G18NMBVB2FL",
+   "of": 56
+  },
+  {
+   "rank": 49,
    "name": "NMB 17U-18U Travel Pink Luis",
-   "of": 534,
-   "rank": 49
-  },
-  {
+   "code": "G18NMBVB2FL",
    "age": 18,
    "bid": "",
-   "code": "G18PINES1FL",
+   "of": 56
+  },
+  {
+   "rank": 49,
    "name": "LEGACY 17/18U-P KOREE",
-   "of": 534,
-   "rank": 49
-  },
-  {
+   "code": "G18PINES1FL",
    "age": 18,
    "bid": "",
-   "code": "G18ILAND1FL",
+   "of": 56
+  },
+  {
+   "rank": 51,
    "name": "IEV 18U Blue",
-   "of": 534,
-   "rank": 51
-  },
-  {
+   "code": "G18ILAND1FL",
    "age": 18,
    "bid": "",
-   "code": "G18TAINA1FL",
+   "of": 56
+  },
+  {
+   "rank": 51,
    "name": "TVC 17-18 ADIDAS T",
-   "of": 534,
-   "rank": 51
-  },
-  {
+   "code": "G18TAINA1FL",
    "age": 18,
    "bid": "",
+   "of": 56
+  },
+  {
+   "rank": 53,
+   "name": "407 18 Orange Molten",
    "code": "G18FORVB3FL",
-   "name": "07 18 Orange Molten",
-   "of": 534,
-   "rank": 534
-  },
-  {
    "age": 18,
    "bid": "",
-   "code": "G18DNAVB1FL",
+   "of": 56
+  },
+  {
+   "rank": 54,
    "name": "DNA 18G",
-   "of": 534,
-   "rank": 54
-  },
-  {
+   "code": "G18DNAVB1FL",
    "age": 18,
    "bid": "",
-   "code": "G18WFIRE3FL",
+   "of": 56
+  },
+  {
+   "rank": 54,
    "name": "Wildfire 17/18 Premier Black Tameeka",
-   "of": 534,
-   "rank": 54
-  },
-  {
+   "code": "G18WFIRE3FL",
    "age": 18,
    "bid": "",
-   "code": "G18VLTGV1FL",
+   "of": 56
+  },
+  {
+   "rank": 56,
    "name": "VoltageVB 17U-18U",
-   "of": 534,
-   "rank": 56
+   "code": "G18VLTGV1FL",
+   "age": 18,
+   "bid": "",
+   "of": 56
   },
   {
-   "age": 17,
-   "bid": "",
-   "code": "G17TRIBE1FL",
+   "rank": 1,
    "name": "Tribe 17 VKTRY Cardinal",
-   "of": 751,
-   "rank": 1
-  },
-  {
+   "code": "G17TRIBE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17MIAVA1FL",
+   "of": 82
+  },
+  {
+   "rank": 2,
    "name": "MVA 17 Freideman",
-   "of": 751,
-   "rank": 2
-  },
-  {
+   "code": "G17MIAVA1FL",
    "age": 17,
    "bid": "",
-   "code": "G17JAXJR1FL",
+   "of": 82
+  },
+  {
+   "rank": 3,
    "name": "JJVA 17 Teal",
-   "of": 751,
-   "rank": 3
-  },
-  {
+   "code": "G17JAXJR1FL",
    "age": 17,
    "bid": "",
-   "code": "G17MHYPE1FL",
+   "of": 82
+  },
+  {
+   "rank": 4,
    "name": "Miami Hype 17U Prime1",
-   "of": 751,
-   "rank": 4
-  },
-  {
+   "code": "G17MHYPE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TRIBE2FL",
+   "of": 82
+  },
+  {
+   "rank": 4,
    "name": "Tribe 17 VKTRY Navy",
-   "of": 751,
-   "rank": 4
-  },
-  {
+   "code": "G17TRIBE2FL",
    "age": 17,
    "bid": "",
-   "code": "G17FEVBC1FL",
+   "of": 82
+  },
+  {
+   "rank": 6,
    "name": "DME 17U Volt",
-   "of": 751,
-   "rank": 6
-  },
-  {
+   "code": "G17FEVBC1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TSVBA1FL",
+   "of": 82
+  },
+  {
+   "rank": 6,
    "name": "Top Select 17 Elite",
-   "of": 751,
-   "rank": 6
-  },
-  {
+   "code": "G17TSVBA1FL",
    "age": 17,
    "bid": "",
-   "code": "G17SKYLN1FL",
+   "of": 82
+  },
+  {
+   "rank": 8,
    "name": "Jax Skyline 17 Royal",
-   "of": 751,
-   "rank": 8
-  },
-  {
+   "code": "G17SKYLN1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FLUTD1FL",
+   "of": 82
+  },
+  {
+   "rank": 9,
    "name": "FTL 17U Fusion Cuba",
-   "of": 751,
-   "rank": 9
-  },
-  {
+   "code": "G17FLUTD1FL",
    "age": 17,
    "bid": "",
-   "code": "G17JTAAV1FL",
+   "of": 82
+  },
+  {
+   "rank": 9,
    "name": "Jupiter Elite 17E",
-   "of": 751,
-   "rank": 9
-  },
-  {
+   "code": "G17JTAAV1FL",
    "age": 17,
    "bid": "",
-   "code": "G17MIAVA2FL",
+   "of": 82
+  },
+  {
+   "rank": 9,
    "name": "MVA 17 Isa",
-   "of": 751,
-   "rank": 9
-  },
-  {
+   "code": "G17MIAVA2FL",
    "age": 17,
    "bid": "",
-   "code": "G17WFIRE1FL",
+   "of": 82
+  },
+  {
+   "rank": 9,
    "name": "Wildfire 17 Elite Red Jason",
-   "of": 751,
-   "rank": 9
-  },
-  {
+   "code": "G17WFIRE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17GJVBC1FL",
+   "of": 82
+  },
+  {
+   "rank": 13,
    "name": "GJ 17 ADIDAS",
-   "of": 751,
-   "rank": 13
-  },
-  {
+   "code": "G17GJVBC1FL",
    "age": 17,
    "bid": "",
-   "code": "G17SPVBC1FL",
+   "of": 82
+  },
+  {
+   "rank": 13,
    "name": "St. Pete 17 Teal",
-   "of": 751,
-   "rank": 13
-  },
-  {
+   "code": "G17SPVBC1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TKIWI1FL",
+   "of": 82
+  },
+  {
+   "rank": 15,
    "name": "TEAM Kiwi 17 Graphite",
-   "of": 751,
-   "rank": 15
-  },
-  {
+   "code": "G17TKIWI1FL",
    "age": 17,
    "bid": "",
-   "code": "G17WPVCB1FL",
+   "of": 82
+  },
+  {
+   "rank": 16,
    "name": "WPVC 17 Armour Black",
-   "of": 751,
-   "rank": 16
-  },
-  {
+   "code": "G17WPVCB1FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 17,
+   "name": "407 17 Orange Adidas",
    "code": "G17FORVB1FL",
-   "name": "07 17 Orange Adidas",
-   "of": 751,
-   "rank": 174
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17HTIDE1FL",
+   "of": 82
+  },
+  {
+   "rank": 18,
    "name": "High Tide 17 Elite",
-   "of": 751,
-   "rank": 18
-  },
-  {
+   "code": "G17HTIDE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17MHYPE2FL",
+   "of": 82
+  },
+  {
+   "rank": 18,
    "name": "Miami Hype 17U Prime2",
-   "of": 751,
-   "rank": 18
-  },
-  {
+   "code": "G17MHYPE2FL",
    "age": 17,
    "bid": "",
-   "code": "G17MWVBC1FL",
+   "of": 82
+  },
+  {
+   "rank": 18,
    "name": "Miami Wave U17 Aqua",
-   "of": 751,
-   "rank": 18
-  },
-  {
+   "code": "G17MWVBC1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TRIBE3FL",
+   "of": 82
+  },
+  {
+   "rank": 18,
    "name": "Tribe 17 VKTRY White",
-   "of": 751,
-   "rank": 18
-  },
-  {
+   "code": "G17TRIBE3FL",
    "age": 17,
    "bid": "",
-   "code": "G17LIGHT1FL",
+   "of": 82
+  },
+  {
+   "rank": 22,
    "name": "OVA 17 Black",
-   "of": 751,
-   "rank": 22
-  },
-  {
+   "code": "G17LIGHT1FL",
    "age": 17,
    "bid": "",
-   "code": "G17HUNTR2FL",
+   "of": 82
+  },
+  {
+   "rank": 23,
    "name": "Hunter's 17U Red Travel C. Jeremy",
-   "of": 751,
-   "rank": 23
-  },
-  {
+   "code": "G17HUNTR2FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 24,
+   "name": "772 VBC 17 Gold",
    "code": "G17SSTWO1FL",
-   "name": "72 VBC 17 Gold",
-   "of": 751,
-   "rank": 247
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17TSVBA2FL",
+   "of": 82
+  },
+  {
+   "rank": 24,
    "name": "Top Select 17 Top Blue",
-   "of": 751,
-   "rank": 24
-  },
-  {
+   "code": "G17TSVBA2FL",
    "age": 17,
    "bid": "",
-   "code": "G17HONUV1FL",
+   "of": 82
+  },
+  {
+   "rank": 26,
    "name": "Honu 17 Aloha",
-   "of": 751,
-   "rank": 26
-  },
-  {
+   "code": "G17HONUV1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FLUTD2FL",
+   "of": 82
+  },
+  {
+   "rank": 27,
    "name": "FTL 17U Fusion Lia",
-   "of": 751,
-   "rank": 27
-  },
-  {
+   "code": "G17FLUTD2FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 28,
+   "name": "305VBC 17N Jorge",
    "code": "G17THREE1FL",
-   "name": "05VBC 17N Jorge",
-   "of": 751,
-   "rank": 283
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17ESIVB1FL",
+   "of": 82
+  },
+  {
+   "rank": 29,
    "name": "Elite 17 National Tiago",
-   "of": 751,
-   "rank": 29
-  },
-  {
+   "code": "G17ESIVB1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FLUTD3FL",
+   "of": 82
+  },
+  {
+   "rank": 30,
    "name": "FTL 17U Fusion Olivia",
-   "of": 751,
-   "rank": 30
-  },
-  {
+   "code": "G17FLUTD3FL",
    "age": 17,
    "bid": "",
-   "code": "G17TRIBE4FL",
+   "of": 82
+  },
+  {
+   "rank": 30,
    "name": "Tribe 17 Premier Cardinal",
-   "of": 751,
-   "rank": 30
-  },
-  {
+   "code": "G17TRIBE4FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 32,
+   "name": "17 Select",
    "code": "G17SUNCO1FL",
-   "name": "7 Select",
-   "of": 751,
-   "rank": 321
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17WPVCB2FL",
+   "of": 82
+  },
+  {
+   "rank": 33,
    "name": "WPVC 17 Armour Orange",
-   "of": 751,
-   "rank": 33
-  },
-  {
+   "code": "G17WPVCB2FL",
    "age": 17,
    "bid": "",
-   "code": "G17TKIWI2FL",
+   "of": 82
+  },
+  {
+   "rank": 34,
    "name": "TEAM Kiwi 17 Columbia",
-   "of": 751,
-   "rank": 34
-  },
-  {
+   "code": "G17TKIWI2FL",
    "age": 17,
    "bid": "",
-   "code": "G17MHYPE3FL",
+   "of": 82
+  },
+  {
+   "rank": 35,
    "name": "Miami Hype 17U Power1",
-   "of": 751,
-   "rank": 35
-  },
-  {
+   "code": "G17MHYPE3FL",
    "age": 17,
    "bid": "",
-   "code": "G17MHYPE4FL",
+   "of": 82
+  },
+  {
+   "rank": 35,
    "name": "Miami Hype 17U Power2",
-   "of": 751,
-   "rank": 35
-  },
-  {
+   "code": "G17MHYPE4FL",
    "age": 17,
    "bid": "",
-   "code": "G17PREMR1FL",
+   "of": 82
+  },
+  {
+   "rank": 35,
    "name": "Premier 17 Lime",
-   "of": 751,
-   "rank": 35
-  },
-  {
+   "code": "G17PREMR1FL",
    "age": 17,
    "bid": "",
-   "code": "G17WFIRE2FL",
+   "of": 82
+  },
+  {
+   "rank": 35,
    "name": "Wildfire 17 Elite Black Chala",
-   "of": 751,
-   "rank": 35
-  },
-  {
+   "code": "G17WFIRE2FL",
    "age": 17,
    "bid": "",
-   "code": "G17QUANT1FL",
+   "of": 82
+  },
+  {
+   "rank": 39,
    "name": "QVA 17 Hydrogen",
-   "of": 751,
-   "rank": 39
-  },
-  {
+   "code": "G17QUANT1FL",
    "age": 17,
    "bid": "",
-   "code": "G17UNITE1FL",
+   "of": 82
+  },
+  {
+   "rank": 39,
    "name": "TAMPA UNITED VBA 17 BLACK",
-   "of": 751,
-   "rank": 39
-  },
-  {
+   "code": "G17UNITE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17BUFLO1FL",
+   "of": 82
+  },
+  {
+   "rank": 41,
    "name": "Buffalo Stampeders 17 1",
-   "of": 751,
-   "rank": 41
-  },
-  {
+   "code": "G17BUFLO1FL",
    "age": 17,
    "bid": "",
-   "code": "G17JAXJR2FL",
+   "of": 82
+  },
+  {
+   "rank": 41,
    "name": "JJVA 17 Black",
-   "of": 751,
-   "rank": 41
-  },
-  {
+   "code": "G17JAXJR2FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 43,
+   "name": "407 17 Blue Adidas",
    "code": "G17FORVB2FL",
-   "name": "07 17 Blue Adidas",
-   "of": 751,
-   "rank": 434
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17BULLS1FL",
+   "of": 82
+  },
+  {
+   "rank": 44,
    "name": "VOLLEYBULLS 17 GOLD",
-   "of": 751,
-   "rank": 44
-  },
-  {
+   "code": "G17BULLS1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FLUTD4FL",
+   "of": 82
+  },
+  {
+   "rank": 44,
    "name": "FTL 17U Fusion Bryan",
-   "of": 751,
-   "rank": 44
-  },
-  {
+   "code": "G17FLUTD4FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 44,
+   "name": "305VBC 17N Danny",
    "code": "G17THREE2FL",
-   "name": "05VBC 17N Danny",
-   "of": 751,
-   "rank": 443
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17UOTVB1FL",
+   "of": 82
+  },
+  {
+   "rank": 44,
    "name": "UPONTOP 17 Elite",
-   "of": 751,
-   "rank": 44
-  },
-  {
+   "code": "G17UOTVB1FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 48,
+   "name": "17 HECTOR NONA PREMIER",
    "code": "G17SPART1FL",
-   "name": "7 HECTOR NONA PREMIER",
-   "of": 751,
-   "rank": 481
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17PEAKV1FL",
+   "of": 82
+  },
+  {
+   "rank": 49,
    "name": "Peak 17U",
-   "of": 751,
-   "rank": 49
-  },
-  {
+   "code": "G17PEAKV1FL",
    "age": 17,
    "bid": "",
-   "code": "G17SKYLN2FL",
+   "of": 82
+  },
+  {
+   "rank": 50,
    "name": "Jax Skyline 17 Black",
-   "of": 751,
-   "rank": 50
-  },
-  {
+   "code": "G17SKYLN2FL",
    "age": 17,
    "bid": "",
-   "code": "G17STARS1FL",
+   "of": 82
+  },
+  {
+   "rank": 51,
    "name": "FSVC 17U NIKE",
-   "of": 751,
-   "rank": 51
-  },
-  {
+   "code": "G17STARS1FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 51,
+   "name": "305VBC 17S Marin",
    "code": "G17THREE3FL",
-   "name": "05VBC 17S Marin",
-   "of": 751,
-   "rank": 513
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17WELLN1FL",
+   "of": 82
+  },
+  {
+   "rank": 51,
    "name": "WSA Gators 17 Elite",
-   "of": 751,
-   "rank": 51
-  },
-  {
+   "code": "G17WELLN1FL",
    "age": 17,
    "bid": "",
-   "code": "G17GARDN1FL",
+   "of": 82
+  },
+  {
+   "rank": 54,
    "name": "WGVC 17 1ELITE EMILIO",
-   "of": 751,
-   "rank": 54
-  },
-  {
+   "code": "G17GARDN1FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 55,
+   "name": "407 17 White Adidas",
    "code": "G17FORVB3FL",
-   "name": "07 17 White Adidas",
-   "of": 751,
-   "rank": 554
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17HUNTR1FL",
+   "of": 82
+  },
+  {
+   "rank": 55,
    "name": "Hunter's 17U Black",
-   "of": 751,
-   "rank": 55
-  },
-  {
+   "code": "G17HUNTR1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FHYPE1FL",
+   "of": 82
+  },
+  {
+   "rank": 57,
    "name": "FL HYPE 17 Blue",
-   "of": 751,
-   "rank": 57
-  },
-  {
+   "code": "G17FHYPE1FL",
    "age": 17,
    "bid": "",
-   "code": "G17GJVBC2FL",
+   "of": 82
+  },
+  {
+   "rank": 58,
    "name": "GJ 17 PREMIER",
-   "of": 751,
-   "rank": 58
-  },
-  {
+   "code": "G17GJVBC2FL",
    "age": 17,
    "bid": "",
-   "code": "G17LVBCO1FL",
+   "of": 82
+  },
+  {
+   "rank": 58,
    "name": "LVC 17 1",
-   "of": 751,
-   "rank": 58
-  },
-  {
+   "code": "G17LVBCO1FL",
    "age": 17,
    "bid": "",
-   "code": "G17MIAVA3FL",
+   "of": 82
+  },
+  {
+   "rank": 60,
    "name": "MVA 17 Eduardo",
-   "of": 751,
-   "rank": 60
-  },
-  {
+   "code": "G17MIAVA3FL",
    "age": 17,
    "bid": "",
-   "code": "G17ONLYV2FL",
+   "of": 82
+  },
+  {
+   "rank": 61,
    "name": "OWV 17 PURPLE ELITE",
-   "of": 751,
-   "rank": 61
-  },
-  {
+   "code": "G17ONLYV2FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 62,
+   "name": "17 HC NT Windermere",
    "code": "G17HCVBA1FL",
-   "name": "7 HC NT Windermere",
-   "of": 751,
-   "rank": 621
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17TSVBA3FL",
+   "of": 82
+  },
+  {
+   "rank": 62,
    "name": "Top Select 17 Top White",
-   "of": 751,
-   "rank": 62
-  },
-  {
+   "code": "G17TSVBA3FL",
    "age": 17,
    "bid": "",
-   "code": "G17EVISN1FL",
+   "of": 82
+  },
+  {
+   "rank": 64,
    "name": "Elite Vision 17 1",
-   "of": 751,
-   "rank": 64
-  },
-  {
+   "code": "G17EVISN1FL",
    "age": 17,
    "bid": "",
-   "code": "G17PINES1FL",
+   "of": 82
+  },
+  {
+   "rank": 64,
    "name": "LEGACY 17U-P SHANIRA",
-   "of": 751,
-   "rank": 64
-  },
-  {
+   "code": "G17PINES1FL",
    "age": 17,
    "bid": "",
-   "code": "G17SOFLO1FL",
+   "of": 82
+  },
+  {
+   "rank": 64,
    "name": "SoFLO 16/17U NATIONAL",
-   "of": 751,
-   "rank": 64
-  },
-  {
+   "code": "G17SOFLO1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TRIBE5FL",
+   "of": 82
+  },
+  {
+   "rank": 64,
    "name": "Tribe 17 Premier Navy",
-   "of": 751,
-   "rank": 64
-  },
-  {
+   "code": "G17TRIBE5FL",
    "age": 17,
    "bid": "",
-   "code": "G17ESIVB2FL",
+   "of": 82
+  },
+  {
+   "rank": 68,
    "name": "Elite 17 Premier Kat",
-   "of": 751,
-   "rank": 68
-  },
-  {
+   "code": "G17ESIVB2FL",
    "age": 17,
    "bid": "",
-   "code": "G17NFEAR1FL",
+   "of": 82
+  },
+  {
+   "rank": 68,
    "name": "NFC 17 1",
-   "of": 751,
-   "rank": 68
-  },
-  {
+   "code": "G17NFEAR1FL",
    "age": 17,
    "bid": "",
-   "code": "G17TKIWI3FL",
+   "of": 82
+  },
+  {
+   "rank": 70,
    "name": "TEAM Kiwi 17 White",
-   "of": 751,
-   "rank": 70
-  },
-  {
+   "code": "G17TKIWI3FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 71,
+   "name": "407 17 Orange Molten",
    "code": "G17FORVB4FL",
-   "name": "07 17 Orange Molten",
-   "of": 751,
-   "rank": 714
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17UNITE2FL",
+   "of": 82
+  },
+  {
+   "rank": 72,
    "name": "TAMPA UNITED VBA 17 RED",
-   "of": 751,
-   "rank": 72
-  },
-  {
+   "code": "G17UNITE2FL",
    "age": 17,
    "bid": "",
-   "code": "G17JAXJR3FL",
+   "of": 82
+  },
+  {
+   "rank": 73,
    "name": "JJVA 17 Gold",
-   "of": 751,
-   "rank": 73
-  },
-  {
+   "code": "G17JAXJR3FL",
    "age": 17,
    "bid": "",
-   "code": "G17SPIKE1FL",
+   "of": 82
+  },
+  {
+   "rank": 74,
    "name": "SVC 16 17 Caro",
-   "of": 751,
-   "rank": 74
-  },
-  {
+   "code": "G17SPIKE1FL",
    "age": 17,
    "bid": "",
+   "of": 82
+  },
+  {
+   "rank": 75,
+   "name": "1915 VC 17 BLACK",
    "code": "G17EXCEL1FL",
-   "name": "915 VC 17 BLACK",
-   "of": 751,
-   "rank": 751
-  },
-  {
    "age": 17,
    "bid": "",
-   "code": "G17TAINA1FL",
+   "of": 82
+  },
+  {
+   "rank": 75,
    "name": "TVC 17U ADIDAS P",
-   "of": 751,
-   "rank": 75
-  },
-  {
+   "code": "G17TAINA1FL",
    "age": 17,
    "bid": "",
-   "code": "G17FLUTD5FL",
+   "of": 82
+  },
+  {
+   "rank": 77,
    "name": "FTL 17U Nuclear Danny",
-   "of": 751,
-   "rank": 77
-  },
-  {
+   "code": "G17FLUTD5FL",
    "age": 17,
    "bid": "",
-   "code": "G17TROPI1FL",
+   "of": 82
+  },
+  {
+   "rank": 78,
    "name": "Tropics G17 Black",
-   "of": 751,
-   "rank": 78
-  },
-  {
+   "code": "G17TROPI1FL",
    "age": 17,
    "bid": "",
-   "code": "G17VIPER1FL",
+   "of": 82
+  },
+  {
+   "rank": 78,
    "name": "VIPERS 17 ELITE",
-   "of": 751,
-   "rank": 78
-  },
-  {
+   "code": "G17VIPER1FL",
    "age": 17,
    "bid": "",
-   "code": "G17BCVBC1FL",
+   "of": 82
+  },
+  {
+   "rank": 80,
    "name": "Black Creek VBC 17 1",
-   "of": 751,
-   "rank": 80
-  },
-  {
+   "code": "G17BCVBC1FL",
    "age": 17,
    "bid": "",
-   "code": "G17PROZO1FL",
+   "of": 82
+  },
+  {
+   "rank": 80,
    "name": "PROZONE 17 Blue",
-   "of": 751,
-   "rank": 80
-  },
-  {
+   "code": "G17PROZO1FL",
    "age": 17,
    "bid": "",
-   "code": "G17HONUV2FL",
+   "of": 82
+  },
+  {
+   "rank": 80,
    "name": "Honu 17 Koa",
-   "of": 751,
-   "rank": 80
+   "code": "G17HONUV2FL",
+   "age": 17,
+   "bid": "",
+   "of": 82
   },
   {
-   "age": 16,
-   "bid": "",
-   "code": "G16TRIBE1FL",
+   "rank": 1,
    "name": "Tribe 16 VKTRY Cardinal",
-   "of": 964,
-   "rank": 1
-  },
-  {
+   "code": "G16TRIBE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16WPVCB1FL",
+   "of": 129
+  },
+  {
+   "rank": 2,
    "name": "WPVC 16 Armour Black",
-   "of": 964,
-   "rank": 2
-  },
-  {
+   "code": "G16WPVCB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TRIBE2FL",
+   "of": 129
+  },
+  {
+   "rank": 3,
    "name": "Tribe 16 VKTRY Navy",
-   "of": 964,
-   "rank": 3
-  },
-  {
+   "code": "G16TRIBE2FL",
    "age": 16,
    "bid": "",
-   "code": "G16GJVBC1FL",
+   "of": 129
+  },
+  {
+   "rank": 4,
    "name": "GJ 16 ADIDAS",
-   "of": 964,
-   "rank": 4
-  },
-  {
+   "code": "G16GJVBC1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MHYPE1FL",
+   "of": 129
+  },
+  {
+   "rank": 5,
    "name": "Miami Hype 16U Prime1",
-   "of": 964,
-   "rank": 5
-  },
-  {
+   "code": "G16MHYPE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA1FL",
+   "of": 129
+  },
+  {
+   "rank": 5,
    "name": "MVA 16 Pedro",
-   "of": 964,
-   "rank": 5
-  },
-  {
+   "code": "G16MIAVA1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FORVB1FL",
+   "of": 129
+  },
+  {
+   "rank": 7,
    "name": "407 16 Orange Adidas",
-   "of": 964,
-   "rank": 7
-  },
-  {
+   "code": "G16FORVB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16ESIVB1FL",
+   "of": 129
+  },
+  {
+   "rank": 8,
    "name": "Elite 16 National Adam",
-   "of": 964,
-   "rank": 8
-  },
-  {
+   "code": "G16ESIVB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16OPUVB1FL",
+   "of": 129
+  },
+  {
+   "rank": 8,
    "name": "OPU 16-1",
-   "of": 964,
-   "rank": 8
-  },
-  {
+   "code": "G16OPUVB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FGSVA1FL",
+   "of": 129
+  },
+  {
+   "rank": 10,
    "name": "Gulfside 16U Prime",
-   "of": 964,
-   "rank": 10
-  },
-  {
+   "code": "G16FGSVA1FL",
    "age": 16,
    "bid": "",
-   "code": "G16JTAAV1FL",
+   "of": 129
+  },
+  {
+   "rank": 10,
    "name": "Jupiter Elite 16E",
-   "of": 964,
-   "rank": 10
-  },
-  {
+   "code": "G16JTAAV1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA2FL",
+   "of": 129
+  },
+  {
+   "rank": 10,
    "name": "MVA 16 Anthony",
-   "of": 964,
-   "rank": 10
-  },
-  {
+   "code": "G16MIAVA2FL",
    "age": 16,
    "bid": "",
-   "code": "G16WFIRE1FL",
+   "of": 129
+  },
+  {
+   "rank": 10,
    "name": "Wildfire 16 Elite Red John",
-   "of": 964,
-   "rank": 10
-  },
-  {
+   "code": "G16WFIRE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TKIWI1FL",
+   "of": 129
+  },
+  {
+   "rank": 14,
    "name": "TEAM Kiwi 16 Graphite",
-   "of": 964,
-   "rank": 14
-  },
-  {
+   "code": "G16TKIWI1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TSVBA1FL",
+   "of": 129
+  },
+  {
+   "rank": 15,
    "name": "Top Select 16 Elite",
-   "of": 964,
-   "rank": 15
-  },
-  {
+   "code": "G16TSVBA1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TSVBA2FL",
+   "of": 129
+  },
+  {
+   "rank": 15,
    "name": "Top Select 16 Top Blue",
-   "of": 964,
-   "rank": 15
-  },
-  {
+   "code": "G16TSVBA2FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD1FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "FTL 16U Fusion Hope",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16FLUTD1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD2FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "FTL 16U Fusion Victoria",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16FLUTD2FL",
    "age": 16,
    "bid": "",
-   "code": "G16HTIDE1FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "High Tide 16 Elite",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16HTIDE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MHYPE2FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "Miami Hype 16U Prime2",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16MHYPE2FL",
    "age": 16,
    "bid": "",
-   "code": "G16MSLCT1FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "MSVC 16 NATIONAL KALLI",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16MSLCT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MWVBC1FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "Miami Wave U16 White",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16MWVBC1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 17,
+   "name": "305VBC 16N Sebastian",
    "code": "G16THREE1FL",
-   "name": "05VBC 16N Sebastian",
-   "of": 964,
-   "rank": 173
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16TRIBE3FL",
+   "of": 129
+  },
+  {
+   "rank": 17,
    "name": "Tribe 16 VKTRY White",
-   "of": 964,
-   "rank": 17
-  },
-  {
+   "code": "G16TRIBE3FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 25,
+   "name": "16 LUIS NONA PREMIER",
    "code": "G16SPART2FL",
-   "name": "6 LUIS NONA PREMIER",
-   "of": 964,
-   "rank": 251
-  },
-  {
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 26,
+   "name": "772 VBC 16 Gold A",
    "code": "G16SSTWO1FL",
-   "name": "72 VBC 16 Gold A",
-   "of": 964,
-   "rank": 267
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16LIGHT1FL",
+   "of": 129
+  },
+  {
+   "rank": 27,
    "name": "OVA 16 Black",
-   "of": 964,
-   "rank": 27
-  },
-  {
+   "code": "G16LIGHT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16JAXJR1FL",
+   "of": 129
+  },
+  {
+   "rank": 28,
    "name": "JJVA 16 Teal",
-   "of": 964,
-   "rank": 28
-  },
-  {
+   "code": "G16JAXJR1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 29,
+   "name": "407 16 Blue Adidas",
    "code": "G16FORVB2FL",
-   "name": "07 16 Blue Adidas",
-   "of": 964,
-   "rank": 294
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16UNITE1FL",
+   "of": 129
+  },
+  {
+   "rank": 30,
    "name": "TAMPA UNITED VBA 16 BLACK",
-   "of": 964,
-   "rank": 30
-  },
-  {
+   "code": "G16UNITE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FHYPE1FL",
+   "of": 129
+  },
+  {
+   "rank": 31,
    "name": "FL HYPE 16 Blue",
-   "of": 964,
-   "rank": 31
-  },
-  {
+   "code": "G16FHYPE1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 31,
+   "name": "16 RAFA NONA ELITE",
    "code": "G16SPART3FL",
-   "name": "6 RAFA NONA ELITE",
-   "of": 964,
-   "rank": 311
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16SKYLN1FL",
+   "of": 129
+  },
+  {
+   "rank": 31,
    "name": "Jax Skyline 16 Royal",
-   "of": 964,
-   "rank": 31
-  },
-  {
+   "code": "G16SKYLN1FL",
    "age": 16,
    "bid": "",
-   "code": "G16GJVBC2FL",
+   "of": 129
+  },
+  {
+   "rank": 34,
    "name": "GJ 16 PREMIER BLUE",
-   "of": 964,
-   "rank": 34
-  },
-  {
+   "code": "G16GJVBC2FL",
    "age": 16,
    "bid": "",
-   "code": "G16SDOUT1FL",
+   "of": 129
+  },
+  {
+   "rank": 35,
    "name": "Sideout 16 Elite",
-   "of": 964,
-   "rank": 35
-  },
-  {
+   "code": "G16SDOUT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16RULUV1FL",
+   "of": 129
+  },
+  {
+   "rank": 36,
    "name": "RULU 16 PREMIER",
-   "of": 964,
-   "rank": 36
-  },
-  {
+   "code": "G16RULUV1FL",
    "age": 16,
    "bid": "",
-   "code": "G16ATOMV1FL",
+   "of": 129
+  },
+  {
+   "rank": 37,
    "name": "ATOM 16 RED",
-   "of": 964,
-   "rank": 37
-  },
-  {
+   "code": "G16ATOMV1FL",
    "age": 16,
    "bid": "",
-   "code": "G16VIPER1FL",
+   "of": 129
+  },
+  {
+   "rank": 38,
    "name": "VIPERS 16 ELITE",
-   "of": 964,
-   "rank": 38
-  },
-  {
+   "code": "G16VIPER1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 39,
+   "name": "16U DAPH",
    "code": "G16FIVAI1FL",
-   "name": "6U DAPH",
-   "of": 964,
-   "rank": 391
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA3FL",
+   "of": 129
+  },
+  {
+   "rank": 39,
    "name": "MVA 16 Mariano",
-   "of": 964,
-   "rank": 39
-  },
-  {
+   "code": "G16MIAVA3FL",
    "age": 16,
    "bid": "",
-   "code": "G16FEVBC1FL",
+   "of": 129
+  },
+  {
+   "rank": 41,
    "name": "DME 16U Volt",
-   "of": 964,
-   "rank": 41
-  },
-  {
+   "code": "G16FEVBC1FL",
    "age": 16,
    "bid": "",
-   "code": "G16SPIKE1FL",
+   "of": 129
+  },
+  {
+   "rank": 42,
    "name": "SVC 16 Elite Luis",
-   "of": 964,
-   "rank": 42
-  },
-  {
+   "code": "G16SPIKE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TRIBE5FL",
+   "of": 129
+  },
+  {
+   "rank": 42,
    "name": "Tribe 16 Premier Cardinal",
-   "of": 964,
-   "rank": 42
-  },
-  {
+   "code": "G16TRIBE5FL",
    "age": 16,
    "bid": "",
-   "code": "G16TRIBE6FL",
+   "of": 129
+  },
+  {
+   "rank": 42,
    "name": "Tribe 16 Premier Navy",
-   "of": 964,
-   "rank": 42
-  },
-  {
+   "code": "G16TRIBE6FL",
    "age": 16,
    "bid": "",
-   "code": "G16TROPI1FL",
+   "of": 129
+  },
+  {
+   "rank": 42,
    "name": "Tropics G16 Elite Kelli",
-   "of": 964,
-   "rank": 42
-  },
-  {
+   "code": "G16TROPI1FL",
    "age": 16,
    "bid": "",
-   "code": "G16TSVBA3FL",
+   "of": 129
+  },
+  {
+   "rank": 46,
    "name": "Top Select 16 Top White",
-   "of": 964,
-   "rank": 46
-  },
-  {
+   "code": "G16TSVBA3FL",
    "age": 16,
    "bid": "",
-   "code": "G16WPVCB2FL",
+   "of": 129
+  },
+  {
+   "rank": 46,
    "name": "WPVC 16 Armour Orange",
-   "of": 964,
-   "rank": 46
-  },
-  {
+   "code": "G16WPVCB2FL",
    "age": 16,
    "bid": "",
-   "code": "G16HUNTR1FL",
+   "of": 129
+  },
+  {
+   "rank": 48,
    "name": "Hunter's 16U Black",
-   "of": 964,
-   "rank": 48
-  },
-  {
+   "code": "G16HUNTR1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 48,
+   "name": "16 Select",
    "code": "G16SUNCO1FL",
-   "name": "6 Select",
-   "of": 964,
-   "rank": 481
-  },
-  {
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 50,
+   "name": "407 16 White Adidas",
    "code": "G16FORVB3FL",
-   "name": "07 16 White Adidas",
-   "of": 964,
-   "rank": 504
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16FGSVA2FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "Gulfside 16U Select M",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16FGSVA2FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD3FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "FTL 16U Fusion Kayla",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16FLUTD3FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD4FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "FTL 16U Fusion Gabrielle",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16FLUTD4FL",
    "age": 16,
    "bid": "",
-   "code": "G16MHYPE3FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "Miami Hype 16U Power1",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16MHYPE3FL",
    "age": 16,
    "bid": "",
-   "code": "G16MHYPE4FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "Miami Hype 16U Power2",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16MHYPE4FL",
    "age": 16,
    "bid": "",
-   "code": "G16MWVBC2FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "Miami Wave U16 Aqua",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16MWVBC2FL",
    "age": 16,
    "bid": "",
-   "code": "G16NMBVB1FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "NMB 16U Travel Gold Wade",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16NMBVB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16PINES2FL",
+   "of": 129
+  },
+  {
+   "rank": 51,
    "name": "LEGACY 16U-E MIA",
-   "of": 964,
-   "rank": 51
-  },
-  {
+   "code": "G16PINES2FL",
    "age": 16,
    "bid": "",
-   "code": "G16TKIWI2FL",
+   "of": 129
+  },
+  {
+   "rank": 59,
    "name": "TEAM Kiwi 16 Columbia",
-   "of": 964,
-   "rank": 59
-  },
-  {
+   "code": "G16TKIWI2FL",
    "age": 16,
    "bid": "",
-   "code": "G16RISEE1FL",
+   "of": 129
+  },
+  {
+   "rank": 60,
    "name": "REVC 16U Black",
-   "of": 964,
-   "rank": 60
-  },
-  {
+   "code": "G16RISEE1FL",
    "age": 16,
    "bid": "",
-   "code": "G16BUFLO1FL",
+   "of": 129
+  },
+  {
+   "rank": 61,
    "name": "Buffalo Stampeders 16 1",
-   "of": 964,
-   "rank": 61
-  },
-  {
+   "code": "G16BUFLO1FL",
    "age": 16,
    "bid": "",
-   "code": "G16JAXJR2FL",
+   "of": 129
+  },
+  {
+   "rank": 62,
    "name": "JJVA 16 Black",
-   "of": 964,
-   "rank": 62
-  },
-  {
+   "code": "G16JAXJR2FL",
    "age": 16,
    "bid": "",
-   "code": "G16QUANT1FL",
+   "of": 129
+  },
+  {
+   "rank": 63,
    "name": "QVA 16 Hydrogen",
-   "of": 964,
-   "rank": 63
-  },
-  {
+   "code": "G16QUANT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16HONUV1FL",
+   "of": 129
+  },
+  {
+   "rank": 63,
    "name": "Honu 16 Ohana",
-   "of": 964,
-   "rank": 63
-  },
-  {
+   "code": "G16HONUV1FL",
    "age": 16,
    "bid": "",
-   "code": "G16STARS1FL",
+   "of": 129
+  },
+  {
+   "rank": 65,
    "name": "FSVC 16U NIKE",
-   "of": 964,
-   "rank": 65
-  },
-  {
+   "code": "G16STARS1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 66,
+   "name": "772 VBC 16 Gold B",
    "code": "G16SSTWO2FL",
-   "name": "72 VBC 16 Gold B",
-   "of": 964,
-   "rank": 667
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16ONLYV3FL",
+   "of": 129
+  },
+  {
+   "rank": 67,
    "name": "OWV 16 PURPLE ELITE",
-   "of": 964,
-   "rank": 67
-  },
-  {
+   "code": "G16ONLYV3FL",
    "age": 16,
    "bid": "",
-   "code": "G16PEAKV1FL",
+   "of": 129
+  },
+  {
+   "rank": 68,
    "name": "Peak 16u Black",
-   "of": 964,
-   "rank": 68
-  },
-  {
+   "code": "G16PEAKV1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 69,
+   "name": "305VBC 16S Bruno",
    "code": "G16THREE2FL",
-   "name": "05VBC 16S Bruno",
-   "of": 964,
-   "rank": 693
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16WFIRE2FL",
+   "of": 129
+  },
+  {
+   "rank": 69,
    "name": "Wildfire 16 Premier Red Yolanda",
-   "of": 964,
-   "rank": 69
-  },
-  {
+   "code": "G16WFIRE2FL",
    "age": 16,
    "bid": "",
-   "code": "G16QVAPO1FL",
+   "of": 129
+  },
+  {
+   "rank": 71,
    "name": "QVA PO 16u Hydrogen",
-   "of": 964,
-   "rank": 71
-  },
-  {
+   "code": "G16QVAPO1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FGSVA3FL",
+   "of": 129
+  },
+  {
+   "rank": 72,
    "name": "Gulfside 16U Select S",
-   "of": 964,
-   "rank": 72
-  },
-  {
+   "code": "G16FGSVA3FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD5FL",
+   "of": 129
+  },
+  {
+   "rank": 72,
    "name": "FTL 16U Nuclear Harry",
-   "of": 964,
-   "rank": 72
-  },
-  {
+   "code": "G16FLUTD5FL",
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA5FL",
+   "of": 129
+  },
+  {
+   "rank": 72,
    "name": "MVA 16 Bruno",
-   "of": 964,
-   "rank": 72
-  },
-  {
+   "code": "G16MIAVA5FL",
    "age": 16,
    "bid": "",
-   "code": "G16WELLN1FL",
+   "of": 129
+  },
+  {
+   "rank": 72,
    "name": "WSA Gators 16 Elite",
-   "of": 964,
-   "rank": 72
-  },
-  {
+   "code": "G16WELLN1FL",
    "age": 16,
    "bid": "",
-   "code": "G16VLTGV1FL",
+   "of": 129
+  },
+  {
+   "rank": 76,
    "name": "VoltageVB 16U Black",
-   "of": 964,
-   "rank": 76
-  },
-  {
+   "code": "G16VLTGV1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MOMET1FL",
+   "of": 129
+  },
+  {
+   "rank": 77,
    "name": "Momentum 16 Gold",
-   "of": 964,
-   "rank": 77
-  },
-  {
+   "code": "G16MOMET1FL",
    "age": 16,
    "bid": "",
-   "code": "G16SKYLN2FL",
+   "of": 129
+  },
+  {
+   "rank": 77,
    "name": "Jax Skyline 16 Black",
-   "of": 964,
-   "rank": 77
-  },
-  {
+   "code": "G16SKYLN2FL",
    "age": 16,
    "bid": "",
-   "code": "G16CCVVB1FL",
+   "of": 129
+  },
+  {
+   "rank": 79,
    "name": "CCVV 16 FUCHSIA",
-   "of": 964,
-   "rank": 79
-  },
-  {
+   "code": "G16CCVVB1FL",
    "age": 16,
    "bid": "",
-   "code": "G16ESIVB2FL",
+   "of": 129
+  },
+  {
+   "rank": 80,
    "name": "Elite 16 National Grayson",
-   "of": 964,
-   "rank": 80
-  },
-  {
+   "code": "G16ESIVB2FL",
    "age": 16,
    "bid": "",
-   "code": "G16LIMIT1FL",
+   "of": 129
+  },
+  {
+   "rank": 80,
    "name": "No Limits 16 National",
-   "of": 964,
-   "rank": 80
-  },
-  {
+   "code": "G16LIMIT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD7FL",
+   "of": 129
+  },
+  {
+   "rank": 82,
    "name": "FTL 16U Nuclear Kemi",
-   "of": 964,
-   "rank": 82
-  },
-  {
+   "code": "G16FLUTD7FL",
    "age": 16,
    "bid": "",
-   "code": "G16LUMAD1FL",
+   "of": 129
+  },
+  {
+   "rank": 82,
    "name": "LuMaDe 16 Black",
-   "of": 964,
-   "rank": 82
-  },
-  {
+   "code": "G16LUMAD1FL",
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA4FL",
+   "of": 129
+  },
+  {
+   "rank": 82,
    "name": "MVA 16 Jamel",
-   "of": 964,
-   "rank": 82
-  },
-  {
+   "code": "G16MIAVA4FL",
    "age": 16,
    "bid": "",
-   "code": "G16TROPI2FL",
+   "of": 129
+  },
+  {
+   "rank": 82,
    "name": "Tropics G15/16 Black Meilys",
-   "of": 964,
-   "rank": 82
-  },
-  {
+   "code": "G16TROPI2FL",
    "age": 16,
    "bid": "",
-   "code": "G16LIGHT2FL",
+   "of": 129
+  },
+  {
+   "rank": 86,
    "name": "OVA 16 Blue",
-   "of": 964,
-   "rank": 86
-  },
-  {
+   "code": "G16LIGHT2FL",
    "age": 16,
    "bid": "",
-   "code": "G16SPVBC1FL",
+   "of": 129
+  },
+  {
+   "rank": 86,
    "name": "St. Pete 16 Teal",
-   "of": 964,
-   "rank": 86
-  },
-  {
+   "code": "G16SPVBC1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 88,
+   "name": "1915 VC 16 BLACK",
    "code": "G16EXCEL1FL",
-   "name": "915 VC 16 BLACK",
-   "of": 964,
-   "rank": 881
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16TSVBA4FL",
+   "of": 129
+  },
+  {
+   "rank": 88,
    "name": "Top Select 16 Top Yellow",
-   "of": 964,
-   "rank": 88
-  },
-  {
+   "code": "G16TSVBA4FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 90,
+   "name": "407 16 Blue Molten",
    "code": "G16FORVB5FL",
-   "name": "07 16 Blue Molten",
-   "of": 964,
-   "rank": 904
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16TRIBE7FL",
+   "of": 129
+  },
+  {
+   "rank": 90,
    "name": "Tribe 16 Premier White",
-   "of": 964,
-   "rank": 90
-  },
-  {
+   "code": "G16TRIBE7FL",
    "age": 16,
    "bid": "",
-   "code": "G16WFIRE3FL",
+   "of": 129
+  },
+  {
+   "rank": 92,
    "name": "Wildfire 16 Premier Black Michi",
-   "of": 964,
-   "rank": 92
-  },
-  {
+   "code": "G16WFIRE3FL",
    "age": 16,
    "bid": "",
-   "code": "G16MIAVA6FL",
+   "of": 129
+  },
+  {
+   "rank": 93,
    "name": "MVA 16 Nick-HUB",
-   "of": 964,
-   "rank": 93
-  },
-  {
+   "code": "G16MIAVA6FL",
    "age": 16,
    "bid": "",
-   "code": "G16PINES4FL",
+   "of": 129
+  },
+  {
+   "rank": 93,
    "name": "LEGACY 16U-P DAVID",
-   "of": 964,
-   "rank": 93
-  },
-  {
+   "code": "G16PINES4FL",
    "age": 16,
    "bid": "",
-   "code": "G16TAINA1FL",
+   "of": 129
+  },
+  {
+   "rank": 95,
    "name": "TVC 16U ADIDAS P",
-   "of": 964,
-   "rank": 95
-  },
-  {
+   "code": "G16TAINA1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 96,
+   "name": "407 16 Orange Elite",
    "code": "G16FORVB7FL",
-   "name": "07 16 Orange Elite",
-   "of": 964,
-   "rank": 964
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16HVAVC1FL",
+   "of": 129
+  },
+  {
+   "rank": 96,
    "name": "HVA 16",
-   "of": 964,
-   "rank": 96
-  },
-  {
+   "code": "G16HVAVC1FL",
    "age": 16,
    "bid": "",
-   "code": "G16ILAND1FL",
+   "of": 129
+  },
+  {
+   "rank": 96,
    "name": "IEV 16U Orange",
-   "of": 964,
-   "rank": 96
-  },
-  {
+   "code": "G16ILAND1FL",
    "age": 16,
    "bid": "",
+   "of": 129
+  },
+  {
+   "rank": 96,
+   "name": "407 16 Orange Molten",
    "code": "G16FORVB4FL",
-   "name": "07 16 Orange Molten",
-   "of": 964,
-   "rank": 964
-  },
-  {
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD8FL",
+   "of": 129
+  },
+  {
+   "rank": 100,
    "name": "FTL 16U Nuclear Pedro Franco",
-   "of": 964,
-   "rank": 100
-  },
-  {
+   "code": "G16FLUTD8FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD9FL",
+   "of": 129
+  },
+  {
+   "rank": 100,
    "name": "FTL 16U Nuclear Sergio",
-   "of": 964,
-   "rank": 100
-  },
-  {
+   "code": "G16FLUTD9FL",
    "age": 16,
    "bid": "",
-   "code": "G16BCVBC1FL",
+   "of": 129
+  },
+  {
+   "rank": 102,
    "name": "Black Creek VBC 16 1",
-   "of": 964,
-   "rank": 102
-  },
-  {
+   "code": "G16BCVBC1FL",
    "age": 16,
    "bid": "",
-   "code": "G16UNITE3FL",
+   "of": 129
+  },
+  {
+   "rank": 102,
    "name": "TAMPA UNITED VBA 16 UNITED",
-   "of": 964,
-   "rank": 102
-  },
-  {
+   "code": "G16UNITE3FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD6FL",
+   "of": 129
+  },
+  {
+   "rank": 104,
    "name": "FTL 16U Nuclear Meredith",
-   "of": 964,
-   "rank": 104
-  },
-  {
+   "code": "G16FLUTD6FL",
    "age": 16,
    "bid": "",
-   "code": "G16PINES5FL",
+   "of": 129
+  },
+  {
+   "rank": 105,
    "name": "LEGACY 15/16U-P GRACE",
-   "of": 964,
-   "rank": 105
-  },
-  {
+   "code": "G16PINES5FL",
    "age": 16,
    "bid": "",
-   "code": "G16ALLIN1FL",
+   "of": 129
+  },
+  {
+   "rank": 106,
    "name": "AVA 16 Magaly",
-   "of": 964,
-   "rank": 106
-  },
-  {
+   "code": "G16ALLIN1FL",
    "age": 16,
    "bid": "",
-   "code": "G16EVOLU1FL",
+   "of": 129
+  },
+  {
+   "rank": 106,
    "name": "Evolution 16U Apex",
-   "of": 964,
-   "rank": 106
-  },
-  {
+   "code": "G16EVOLU1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FLUTD10FL",
+   "of": 129
+  },
+  {
+   "rank": 108,
    "name": "FTL 16U Nuclear Duane",
-   "of": 964,
-   "rank": 108
-  },
-  {
+   "code": "G16FLUTD10FL",
    "age": 16,
    "bid": "",
-   "code": "G16HOUSE3FL",
+   "of": 129
+  },
+  {
+   "rank": 108,
    "name": "863 POWERHOUSE 16u",
-   "of": 964,
-   "rank": 108
-  },
-  {
+   "code": "G16HOUSE3FL",
    "age": 16,
    "bid": "",
-   "code": "G16RIVAL1FL",
+   "of": 129
+  },
+  {
+   "rank": 110,
    "name": "Rival 16U State",
-   "of": 964,
-   "rank": 110
-  },
-  {
+   "code": "G16RIVAL1FL",
    "age": 16,
    "bid": "",
-   "code": "G16ESIVB3FL",
+   "of": 129
+  },
+  {
+   "rank": 111,
    "name": "Elite 16 Premier Turbo",
-   "of": 964,
-   "rank": 111
-  },
-  {
+   "code": "G16ESIVB3FL",
    "age": 16,
    "bid": "",
-   "code": "G16LIENT1FL",
+   "of": 129
+  },
+  {
+   "rank": 112,
    "name": "RVA 16 Navy",
-   "of": 964,
-   "rank": 112
-  },
-  {
+   "code": "G16LIENT1FL",
    "age": 16,
    "bid": "",
-   "code": "G16EVISN1FL",
+   "of": 129
+  },
+  {
+   "rank": 113,
    "name": "Elite Vision 16 1",
-   "of": 964,
-   "rank": 113
-  },
-  {
+   "code": "G16EVISN1FL",
    "age": 16,
    "bid": "",
-   "code": "G16LUMAD2FL",
+   "of": 129
+  },
+  {
+   "rank": 113,
    "name": "LuMaDe 16 Blue",
-   "of": 964,
-   "rank": 113
-  },
-  {
+   "code": "G16LUMAD2FL",
    "age": 16,
    "bid": "",
-   "code": "G16JAXJR3FL",
+   "of": 129
+  },
+  {
+   "rank": 115,
    "name": "JJVA 16 Gold",
-   "of": 964,
-   "rank": 115
-  },
-  {
+   "code": "G16JAXJR3FL",
    "age": 16,
    "bid": "",
-   "code": "G16TSVBA5FL",
+   "of": 129
+  },
+  {
+   "rank": 115,
    "name": "Top Select 16 Top Royal",
-   "of": 964,
-   "rank": 115
-  },
-  {
+   "code": "G16TSVBA5FL",
    "age": 16,
    "bid": "",
-   "code": "G16FHYPE2FL",
+   "of": 129
+  },
+  {
+   "rank": 117,
    "name": "FL HYPE 16 White",
-   "of": 964,
-   "rank": 117
-  },
-  {
+   "code": "G16FHYPE2FL",
    "age": 16,
    "bid": "",
-   "code": "G16MOMET2FL",
+   "of": 129
+  },
+  {
+   "rank": 117,
    "name": "Momentum 16 Neon",
-   "of": 964,
-   "rank": 117
-  },
-  {
+   "code": "G16MOMET2FL",
    "age": 16,
    "bid": "",
-   "code": "G16BULLS1FL",
+   "of": 129
+  },
+  {
+   "rank": 119,
    "name": "VOLLEYBULLS 16 GOLD",
-   "of": 964,
-   "rank": 119
-  },
-  {
+   "code": "G16BULLS1FL",
    "age": 16,
    "bid": "",
-   "code": "G16FGSVA4FL",
+   "of": 129
+  },
+  {
+   "rank": 119,
    "name": "Gulfside 16U Elite",
-   "of": 964,
-   "rank": 119
-  },
-  {
+   "code": "G16FGSVA4FL",
    "age": 16,
    "bid": "",
-   "code": "G16HCVBA1FL",
+   "of": 129
+  },
+  {
+   "rank": 121,
    "name": "16 HC Windermere",
-   "of": 964,
-   "rank": 121
-  },
-  {
+   "code": "G16HCVBA1FL",
    "age": 16,
    "bid": "",
-   "code": "G16SDOUT2FL",
+   "of": 129
+  },
+  {
+   "rank": 122,
    "name": "Sideout 16 Elite-2",
-   "of": 964,
-   "rank": 122
-  },
-  {
+   "code": "G16SDOUT2FL",
    "age": 16,
    "bid": "",
-   "code": "G16FORVB6FL",
+   "of": 129
+  },
+  {
+   "rank": 123,
    "name": "407 16 White Molten",
-   "of": 964,
-   "rank": 123
-  },
-  {
+   "code": "G16FORVB6FL",
    "age": 16,
    "bid": "",
-   "code": "G16EVOLU16FL",
+   "of": 129
+  },
+  {
+   "rank": 124,
    "name": "Evolution 16U Falcons",
-   "of": 964,
-   "rank": 124
-  },
-  {
+   "code": "G16EVOLU16FL",
    "age": 16,
    "bid": "",
-   "code": "G16WFIRE4FL",
+   "of": 129
+  },
+  {
+   "rank": 125,
    "name": "Wildfire 16 Ignite Red Ivana",
-   "of": 964,
-   "rank": 125
-  },
-  {
+   "code": "G16WFIRE4FL",
    "age": 16,
    "bid": "",
-   "code": "G16PEAKV2FL",
+   "of": 129
+  },
+  {
+   "rank": 126,
    "name": "Peak 16U Blue",
-   "of": 964,
-   "rank": 126
-  },
-  {
+   "code": "G16PEAKV2FL",
    "age": 16,
    "bid": "",
-   "code": "G16MSLCT2FL",
+   "of": 129
+  },
+  {
+   "rank": 127,
    "name": "MSVC 15/16 STATE JUNIOR",
-   "of": 964,
-   "rank": 127
-  },
-  {
+   "code": "G16MSLCT2FL",
    "age": 16,
    "bid": "",
-   "code": "G16WFIRE5FL",
+   "of": 129
+  },
+  {
+   "rank": 127,
    "name": "Wildfire 16 Ignite Black Daniel",
-   "of": 964,
-   "rank": 127
-  },
-  {
+   "code": "G16WFIRE5FL",
    "age": 16,
    "bid": "",
-   "code": "G16RVORL1FL",
+   "of": 129
+  },
+  {
+   "rank": 129,
    "name": "RVORL 16 1",
-   "of": 964,
-   "rank": 129
+   "code": "G16RVORL1FL",
+   "age": 16,
+   "bid": "",
+   "of": 129
   },
   {
-   "age": 15,
-   "bid": "",
-   "code": "G15TRIBE2FL",
+   "rank": 1,
    "name": "Tribe 15 VKTRY Navy",
-   "of": 981,
-   "rank": 1
-  },
-  {
+   "code": "G15TRIBE2FL",
    "age": 15,
    "bid": "",
-   "code": "G15TSVBA1FL",
+   "of": 148
+  },
+  {
+   "rank": 2,
    "name": "Top Select 15 Elite",
-   "of": 981,
-   "rank": 2
-  },
-  {
+   "code": "G15TSVBA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TRIBE1FL",
+   "of": 148
+  },
+  {
+   "rank": 3,
    "name": "Tribe 15 VKTRY Cardinal",
-   "of": 981,
-   "rank": 3
-  },
-  {
+   "code": "G15TRIBE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15MOMET1FL",
+   "of": 148
+  },
+  {
+   "rank": 4,
    "name": "Momentum 15 Gold",
-   "of": 981,
-   "rank": 4
-  },
-  {
+   "code": "G15MOMET1FL",
    "age": 15,
    "bid": "",
-   "code": "G15MIAVA1FL",
+   "of": 148
+  },
+  {
+   "rank": 5,
    "name": "MVA 15 Julio",
-   "of": 981,
-   "rank": 5
-  },
-  {
+   "code": "G15MIAVA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15THREE1FL",
+   "of": 148
+  },
+  {
+   "rank": 5,
    "name": "305VBC 15E Christian",
-   "of": 981,
-   "rank": 5
-  },
-  {
+   "code": "G15THREE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15QUANT1FL",
+   "of": 148
+  },
+  {
+   "rank": 7,
    "name": "QVA 15 Hydrogen",
-   "of": 981,
-   "rank": 7
-  },
-  {
+   "code": "G15QUANT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15WPVCB1FL",
+   "of": 148
+  },
+  {
+   "rank": 7,
    "name": "WPVC 15 Armour Black",
-   "of": 981,
-   "rank": 7
-  },
-  {
+   "code": "G15WPVCB1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FGSVA1FL",
+   "of": 148
+  },
+  {
+   "rank": 9,
    "name": "Gulfside 15U Prime",
-   "of": 981,
-   "rank": 9
-  },
-  {
+   "code": "G15FGSVA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD1FL",
+   "of": 148
+  },
+  {
+   "rank": 9,
    "name": "FTL 15U Fusion Sidney",
-   "of": 981,
-   "rank": 9
-  },
-  {
+   "code": "G15FLUTD1FL",
    "age": 15,
    "bid": "",
-   "code": "G15JTAAV1FL",
+   "of": 148
+  },
+  {
+   "rank": 9,
    "name": "Jupiter Elite 15E",
-   "of": 981,
-   "rank": 9
-  },
-  {
+   "code": "G15JTAAV1FL",
    "age": 15,
    "bid": "",
-   "code": "G15UOTVB1FL",
+   "of": 148
+  },
+  {
+   "rank": 9,
    "name": "UPONTOP 15 Elite",
-   "of": 981,
-   "rank": 9
-  },
-  {
+   "code": "G15UOTVB1FL",
    "age": 15,
    "bid": "",
-   "code": "G15SKYLN2FL",
+   "of": 148
+  },
+  {
+   "rank": 13,
    "name": "Jax Skyline 15 Black",
-   "of": 981,
-   "rank": 13
-  },
-  {
+   "code": "G15SKYLN2FL",
    "age": 15,
    "bid": "",
-   "code": "G15SKYLN1FL",
+   "of": 148
+  },
+  {
+   "rank": 13,
    "name": "Jax Skyline 15 Royal",
-   "of": 981,
-   "rank": 13
-  },
-  {
+   "code": "G15SKYLN1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TKIWI2FL",
+   "of": 148
+  },
+  {
+   "rank": 15,
    "name": "TEAM Kiwi 15 Columbia",
-   "of": 981,
-   "rank": 15
-  },
-  {
+   "code": "G15TKIWI2FL",
    "age": 15,
    "bid": "",
-   "code": "G15LIGHT1FL",
+   "of": 148
+  },
+  {
+   "rank": 16,
    "name": "OVA 15 Black",
-   "of": 981,
-   "rank": 16
-  },
-  {
+   "code": "G15LIGHT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15SPVBC1FL",
+   "of": 148
+  },
+  {
+   "rank": 16,
    "name": "St. Pete 15 Teal",
-   "of": 981,
-   "rank": 16
-  },
-  {
+   "code": "G15SPVBC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD4FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "FTL 15U Fusion Bella",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15FLUTD4FL",
    "age": 15,
    "bid": "",
-   "code": "G15MHYPE1FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "Miami Hype 15U Prime",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15MHYPE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15MIAVA2FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "MVA 15 Miguel",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15MIAVA2FL",
    "age": 15,
    "bid": "",
-   "code": "G15PINES1FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "LEGACY 15U-E EMELY",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15PINES1FL",
    "age": 15,
    "bid": "",
-   "code": "G15PREPV1FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "PREP 15 BLACK JON",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15PREPV1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TRIBE3FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "Tribe 15 VKTRY White",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15TRIBE3FL",
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE1FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "Wildfire 15 Elite Red Markia",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15WFIRE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE2FL",
+   "of": 148
+  },
+  {
+   "rank": 18,
    "name": "Wildfire 15 Elite Black Anissa",
-   "of": 981,
-   "rank": 18
-  },
-  {
+   "code": "G15WFIRE2FL",
    "age": 15,
    "bid": "",
-   "code": "G15OPUVB1FL",
+   "of": 148
+  },
+  {
+   "rank": 26,
    "name": "OPU 15-1",
-   "of": 981,
-   "rank": 26
-  },
-  {
+   "code": "G15OPUVB1FL",
    "age": 15,
    "bid": "",
-   "code": "G15JAXJR1FL",
+   "of": 148
+  },
+  {
+   "rank": 27,
    "name": "JJVA 15 Teal",
-   "of": 981,
-   "rank": 27
-  },
-  {
+   "code": "G15JAXJR1FL",
    "age": 15,
    "bid": "",
-   "code": "G15UNITE1FL",
+   "of": 148
+  },
+  {
+   "rank": 27,
    "name": "TAMPA UNITED VBA 15 BLACK",
-   "of": 981,
-   "rank": 27
-  },
-  {
+   "code": "G15UNITE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FHYPE1FL",
+   "of": 148
+  },
+  {
+   "rank": 29,
    "name": "FL HYPE 15 Blue",
-   "of": 981,
-   "rank": 29
-  },
-  {
+   "code": "G15FHYPE1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 30,
+   "name": "407 15 Orange Adidas",
    "code": "G15FORVB1FL",
-   "name": "07 15 Orange Adidas",
-   "of": 981,
-   "rank": 304
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15FEVBC1FL",
+   "of": 148
+  },
+  {
+   "rank": 31,
    "name": "DME 15U Volt",
-   "of": 981,
-   "rank": 31
-  },
-  {
+   "code": "G15FEVBC1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 32,
+   "name": "15 WILLIE NONA PREMIER",
    "code": "G15SPART1FL",
-   "name": "5 WILLIE NONA PREMIER",
-   "of": 981,
-   "rank": 321
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15STARS1FL",
+   "of": 148
+  },
+  {
+   "rank": 33,
    "name": "FSVC 15U NIKE",
-   "of": 981,
-   "rank": 33
-  },
-  {
+   "code": "G15STARS1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TSVBA2FL",
+   "of": 148
+  },
+  {
+   "rank": 34,
    "name": "Top Select 15 Top Blue",
-   "of": 981,
-   "rank": 34
-  },
-  {
+   "code": "G15TSVBA2FL",
    "age": 15,
    "bid": "",
-   "code": "G15MWVBC1FL",
+   "of": 148
+  },
+  {
+   "rank": 35,
    "name": "Miami Wave U15 Aqua",
-   "of": 981,
-   "rank": 35
-  },
-  {
+   "code": "G15MWVBC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15CCVVB1FL",
+   "of": 148
+  },
+  {
+   "rank": 36,
    "name": "CCVV 15 FUCHSIA",
-   "of": 981,
-   "rank": 36
-  },
-  {
+   "code": "G15CCVVB1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 36,
+   "name": "15 LUIS NONA PREMIER",
    "code": "G15SPART2FL",
-   "name": "5 LUIS NONA PREMIER",
-   "of": 981,
-   "rank": 361
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15RULUV1FL",
+   "of": 148
+  },
+  {
+   "rank": 38,
    "name": "RULU 15 PREMIER",
-   "of": 981,
-   "rank": 38
-  },
-  {
+   "code": "G15RULUV1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD2FL",
+   "of": 148
+  },
+  {
+   "rank": 39,
    "name": "FTL 15U Fusion Winston",
-   "of": 981,
-   "rank": 39
-  },
-  {
+   "code": "G15FLUTD2FL",
    "age": 15,
    "bid": "",
-   "code": "G15TRIBE5FL",
+   "of": 148
+  },
+  {
+   "rank": 39,
    "name": "Tribe 15 Premier Cardinal",
-   "of": 981,
-   "rank": 39
-  },
-  {
+   "code": "G15TRIBE5FL",
    "age": 15,
    "bid": "",
-   "code": "G15BUFLO1FL",
+   "of": 148
+  },
+  {
+   "rank": 41,
    "name": "Buffalo Stampeders 15 1",
-   "of": 981,
-   "rank": 41
-  },
-  {
+   "code": "G15BUFLO1FL",
    "age": 15,
    "bid": "",
-   "code": "G15LIMIT1FL",
+   "of": 148
+  },
+  {
+   "rank": 41,
    "name": "No Limits 15 National",
-   "of": 981,
-   "rank": 41
-  },
-  {
+   "code": "G15LIMIT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15HTIDE1FL",
+   "of": 148
+  },
+  {
+   "rank": 43,
    "name": "High Tide 15 Elite",
-   "of": 981,
-   "rank": 43
-  },
-  {
+   "code": "G15HTIDE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15MIAVA3FL",
+   "of": 148
+  },
+  {
+   "rank": 43,
    "name": "MVA 15 Jaden",
-   "of": 981,
-   "rank": 43
-  },
-  {
+   "code": "G15MIAVA3FL",
    "age": 15,
    "bid": "",
-   "code": "G15SOFLO1FL",
+   "of": 148
+  },
+  {
+   "rank": 43,
    "name": "SoFLO 15U PREMIER",
-   "of": 981,
-   "rank": 43
-  },
-  {
+   "code": "G15SOFLO1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 43,
+   "name": "305VBC 15N Ramon",
    "code": "G15THREE2FL",
-   "name": "05VBC 15N Ramon",
-   "of": 981,
-   "rank": 433
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15JOHNS1FL",
+   "of": 148
+  },
+  {
+   "rank": 47,
    "name": "SJVC 15 Academy",
-   "of": 981,
-   "rank": 47
-  },
-  {
+   "code": "G15JOHNS1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TSVBA3FL",
+   "of": 148
+  },
+  {
+   "rank": 48,
    "name": "Top Select 15 Top White",
-   "of": 981,
-   "rank": 48
-  },
-  {
+   "code": "G15TSVBA3FL",
    "age": 15,
    "bid": "",
-   "code": "G15WPVCB2FL",
+   "of": 148
+  },
+  {
+   "rank": 48,
    "name": "WPVC 15 Armour Orange",
-   "of": 981,
-   "rank": 48
-  },
-  {
+   "code": "G15WPVCB2FL",
    "age": 15,
    "bid": "",
-   "code": "G15CLBFY1FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "Palm Beach Jrs 15 1",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15CLBFY1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD3FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "FTL 15U Fusion Racso",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15FLUTD3FL",
    "age": 15,
    "bid": "",
-   "code": "G15MHYPE2FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "Miami Hype 15U Power1",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15MHYPE2FL",
    "age": 15,
    "bid": "",
-   "code": "G15MHYPE3FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "Miami Hype 15U Power2",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15MHYPE3FL",
    "age": 15,
    "bid": "",
-   "code": "G15MSLCT1FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "MSVC 15 NATIONAL SARA",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15MSLCT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15NMBVB1FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "NMB 15U Travel Gold Christian",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15NMBVB1FL",
    "age": 15,
    "bid": "",
-   "code": "G15PINES2FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "LEGACY 15U-E ANDREA",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15PINES2FL",
    "age": 15,
    "bid": "",
-   "code": "G15TRIBE6FL",
+   "of": 148
+  },
+  {
+   "rank": 50,
    "name": "Tribe 15 Premier Navy",
-   "of": 981,
-   "rank": 50
-  },
-  {
+   "code": "G15TRIBE6FL",
    "age": 15,
    "bid": "",
-   "code": "G15UNITE2FL",
+   "of": 148
+  },
+  {
+   "rank": 58,
    "name": "TAMPA UNITED VBA 15 RED",
-   "of": 981,
-   "rank": 58
-  },
-  {
+   "code": "G15UNITE2FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 59,
+   "name": "407 15 Gold Adidas",
    "code": "G15FORVB3FL",
-   "name": "07 15 Gold Adidas",
-   "of": 981,
-   "rank": 594
-  },
-  {
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 60,
+   "name": "407 15 Blue Adidas",
    "code": "G15FORVB2FL",
-   "name": "07 15 Blue Adidas",
-   "of": 981,
-   "rank": 604
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15TIDAL1FL",
+   "of": 148
+  },
+  {
+   "rank": 61,
    "name": "Tidal Volleyball 15.1",
-   "of": 981,
-   "rank": 61
-  },
-  {
+   "code": "G15TIDAL1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TKIWI1FL",
+   "of": 148
+  },
+  {
+   "rank": 62,
    "name": "TEAM Kiwi 15 Graphite",
-   "of": 981,
-   "rank": 62
-  },
-  {
+   "code": "G15TKIWI1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TAINA2FL",
+   "of": 148
+  },
+  {
+   "rank": 63,
    "name": "TVC 15U ADIDAS P Ivette",
-   "of": 981,
-   "rank": 63
-  },
-  {
+   "code": "G15TAINA2FL",
    "age": 15,
    "bid": "",
-   "code": "G15VIVAV1FL",
+   "of": 148
+  },
+  {
+   "rank": 63,
    "name": "Viva360VB 15 Blue",
-   "of": 981,
-   "rank": 63
-  },
-  {
+   "code": "G15VIVAV1FL",
    "age": 15,
    "bid": "",
-   "code": "G15MOMET2FL",
+   "of": 148
+  },
+  {
+   "rank": 65,
    "name": "Momentum 15 Neon",
-   "of": 981,
-   "rank": 65
-  },
-  {
+   "code": "G15MOMET2FL",
    "age": 15,
    "bid": "",
-   "code": "G15VICVA1FL",
+   "of": 148
+  },
+  {
+   "rank": 65,
    "name": "VVA 15U Elite",
-   "of": 981,
-   "rank": 65
-  },
-  {
+   "code": "G15VICVA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15LUMAD1FL",
+   "of": 148
+  },
+  {
+   "rank": 67,
    "name": "LuMaDe 15 Black",
-   "of": 981,
-   "rank": 67
-  },
-  {
+   "code": "G15LUMAD1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 68,
+   "name": "407 15 White Adidas",
    "code": "G15FORVB4FL",
-   "name": "07 15 White Adidas",
-   "of": 981,
-   "rank": 684
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15VIPER1FL",
+   "of": 148
+  },
+  {
+   "rank": 69,
    "name": "VIPERS 15 ELITE",
-   "of": 981,
-   "rank": 69
-  },
-  {
+   "code": "G15VIPER1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FGSVA2FL",
+   "of": 148
+  },
+  {
+   "rank": 70,
    "name": "Gulfside 15U Select",
-   "of": 981,
-   "rank": 70
-  },
-  {
+   "code": "G15FGSVA2FL",
    "age": 15,
    "bid": "",
-   "code": "G15WELVA1FL",
+   "of": 148
+  },
+  {
+   "rank": 70,
    "name": "WVBA 15 ELITE BLACK",
-   "of": 981,
-   "rank": 70
-  },
-  {
+   "code": "G15WELVA1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 72,
+   "name": "15 HC NT Windermere",
    "code": "G15HCVBA1FL",
-   "name": "5 HC NT Windermere",
-   "of": 981,
-   "rank": 721
-  },
-  {
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 72,
+   "name": "15 Select",
    "code": "G15SUNCO1FL",
-   "name": "5 Select",
-   "of": 981,
-   "rank": 721
-  },
-  {
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 74,
+   "name": "407 15 Navy Adidas",
    "code": "G15FORVB5FL",
-   "name": "07 15 Navy Adidas",
-   "of": 981,
-   "rank": 744
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15ATLIC1FL",
+   "of": 148
+  },
+  {
+   "rank": 75,
    "name": "AVC 15-1",
-   "of": 981,
-   "rank": 75
-  },
-  {
+   "code": "G15ATLIC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15BULLS1FL",
+   "of": 148
+  },
+  {
+   "rank": 75,
    "name": "VOLLEYBULLS 15 GOLD",
-   "of": 981,
-   "rank": 75
-  },
-  {
+   "code": "G15BULLS1FL",
    "age": 15,
    "bid": "",
-   "code": "G15PREMR1FL",
+   "of": 148
+  },
+  {
+   "rank": 75,
    "name": "Premier 15 Lime",
-   "of": 981,
-   "rank": 75
-  },
-  {
+   "code": "G15PREMR1FL",
    "age": 15,
    "bid": "",
-   "code": "G15SDOUT1FL",
+   "of": 148
+  },
+  {
+   "rank": 75,
    "name": "Sideout 15 Elite",
-   "of": 981,
-   "rank": 75
-  },
-  {
+   "code": "G15SDOUT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15GOLDN1FL",
+   "of": 148
+  },
+  {
+   "rank": 79,
    "name": "GVA 15u GOLD",
-   "of": 981,
-   "rank": 79
-  },
-  {
+   "code": "G15GOLDN1FL",
    "age": 15,
    "bid": "",
-   "code": "G15JAXJR2FL",
+   "of": 148
+  },
+  {
+   "rank": 79,
    "name": "JJVA 15 Black",
-   "of": 981,
-   "rank": 79
-  },
-  {
+   "code": "G15JAXJR2FL",
    "age": 15,
    "bid": "",
-   "code": "G15GJVBC1FL",
+   "of": 148
+  },
+  {
+   "rank": 81,
    "name": "GJ 15 ADIDAS",
-   "of": 981,
-   "rank": 81
-  },
-  {
+   "code": "G15GJVBC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD5FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "FTL15U Nuclear Isaura",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15FLUTD5FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD6FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "FTL 15U Nuclear Fiorella",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15FLUTD6FL",
    "age": 15,
    "bid": "",
-   "code": "G15MIAVA4FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "MVA 15 JC",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15MIAVA4FL",
    "age": 15,
    "bid": "",
-   "code": "G15MIAVA5FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "MVA 15 Gaby-Hub",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15MIAVA5FL",
    "age": 15,
    "bid": "",
-   "code": "G15MWVBC2FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "Miami Wave U15 Aqua N2",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15MWVBC2FL",
    "age": 15,
    "bid": "",
-   "code": "G15ONLYV2FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "OWV 15 PURPLE ELITE",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15ONLYV2FL",
    "age": 15,
    "bid": "",
-   "code": "G15WELLN1FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "WSA Gators 15 Select",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15WELLN1FL",
    "age": 15,
    "bid": "",
-   "code": "G15WELLN2FL",
+   "of": 148
+  },
+  {
+   "rank": 82,
    "name": "WSA Gators 15 Elite",
-   "of": 981,
-   "rank": 82
-  },
-  {
+   "code": "G15WELLN2FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 90,
+   "name": "772 VBC 15 Gold",
    "code": "G15SSTWO1FL",
-   "name": "72 VBC 15 Gold",
-   "of": 981,
-   "rank": 907
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15TKIWI4FL",
+   "of": 148
+  },
+  {
+   "rank": 91,
    "name": "TEAM Kiwi 15 Lime",
-   "of": 981,
-   "rank": 91
-  },
-  {
+   "code": "G15TKIWI4FL",
    "age": 15,
    "bid": "",
-   "code": "G15TAINA1FL",
+   "of": 148
+  },
+  {
+   "rank": 92,
    "name": "TVC 15U ADIDAS P Kahlil",
-   "of": 981,
-   "rank": 92
-  },
-  {
+   "code": "G15TAINA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15RISEE1FL",
+   "of": 148
+  },
+  {
+   "rank": 93,
    "name": "REVC 15U Black",
-   "of": 981,
-   "rank": 93
-  },
-  {
+   "code": "G15RISEE1FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 94,
+   "name": "407 15 Orange Molten",
    "code": "G15FORVB6FL",
-   "name": "07 15 Orange Molten",
-   "of": 981,
-   "rank": 944
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE3FL",
+   "of": 148
+  },
+  {
+   "rank": 95,
    "name": "Wildfire 15 Premier Red Ceci",
-   "of": 981,
-   "rank": 95
-  },
-  {
+   "code": "G15WFIRE3FL",
    "age": 15,
    "bid": "",
-   "code": "G15LIGHT2FL",
+   "of": 148
+  },
+  {
+   "rank": 96,
    "name": "OVA 15 Blue",
-   "of": 981,
-   "rank": 96
-  },
-  {
+   "code": "G15LIGHT2FL",
    "age": 15,
    "bid": "",
-   "code": "G15SPVBC2FL",
+   "of": 148
+  },
+  {
+   "rank": 96,
    "name": "St. Pete 15 Black",
-   "of": 981,
-   "rank": 96
-  },
-  {
+   "code": "G15SPVBC2FL",
    "age": 15,
    "bid": "",
-   "code": "G15TRIBE7FL",
+   "of": 148
+  },
+  {
+   "rank": 98,
    "name": "Tribe 15 Premier White",
-   "of": 981,
-   "rank": 98
-  },
-  {
+   "code": "G15TRIBE7FL",
    "age": 15,
    "bid": "",
+   "of": 148
+  },
+  {
+   "rank": 98,
+   "name": "15 COACH C NONA PREMIER",
    "code": "G15SPART5FL",
-   "name": "5 COACH C NONA PREMIER",
-   "of": 981,
-   "rank": 981
-  },
-  {
    "age": 15,
    "bid": "",
-   "code": "G15MWVBC3FL",
+   "of": 148
+  },
+  {
+   "rank": 100,
    "name": "Miami Wave U15 Aqua North",
-   "of": 981,
-   "rank": 100
-  },
-  {
+   "code": "G15MWVBC3FL",
    "age": 15,
    "bid": "",
-   "code": "G15PINES3FL",
+   "of": 148
+  },
+  {
+   "rank": 100,
    "name": "LEGACY 15U-P LIA",
-   "of": 981,
-   "rank": 100
-  },
-  {
+   "code": "G15PINES3FL",
    "age": 15,
    "bid": "",
-   "code": "G15EXCEL3FL",
+   "of": 148
+  },
+  {
+   "rank": 102,
    "name": "1915 VC 15-2 BLACK",
-   "of": 981,
-   "rank": 102
-  },
-  {
+   "code": "G15EXCEL3FL",
    "age": 15,
    "bid": "",
-   "code": "G15HCVBA2FL",
+   "of": 148
+  },
+  {
+   "rank": 102,
    "name": "15 HC NT Hunters Creek",
-   "of": 981,
-   "rank": 102
-  },
-  {
+   "code": "G15HCVBA2FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD7FL",
+   "of": 148
+  },
+  {
+   "rank": 104,
    "name": "FTL 15U Nuclear Josh",
-   "of": 981,
-   "rank": 104
-  },
-  {
+   "code": "G15FLUTD7FL",
    "age": 15,
    "bid": "",
-   "code": "G15NMBVB3FL",
+   "of": 148
+  },
+  {
+   "rank": 104,
    "name": "NMB 15U Travel Blue Daro",
-   "of": 981,
-   "rank": 104
-  },
-  {
+   "code": "G15NMBVB3FL",
    "age": 15,
    "bid": "",
-   "code": "G15THREE3FL",
+   "of": 148
+  },
+  {
+   "rank": 104,
    "name": "305VBC 15S Thalia",
-   "of": 981,
-   "rank": 104
-  },
-  {
+   "code": "G15THREE3FL",
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE4FL",
+   "of": 148
+  },
+  {
+   "rank": 104,
    "name": "Wildfire 15 Premier Black Victor C",
-   "of": 981,
-   "rank": 104
-  },
-  {
+   "code": "G15WFIRE4FL",
    "age": 15,
    "bid": "",
-   "code": "G15PROZO1FL",
+   "of": 148
+  },
+  {
+   "rank": 108,
    "name": "PROZONE 15 White",
-   "of": 981,
-   "rank": 108
-  },
-  {
+   "code": "G15PROZO1FL",
    "age": 15,
    "bid": "",
-   "code": "G15ESIVB3FL",
+   "of": 148
+  },
+  {
+   "rank": 109,
    "name": "Elite 15 Premier Tiago",
-   "of": 981,
-   "rank": 109
-  },
-  {
+   "code": "G15ESIVB3FL",
    "age": 15,
    "bid": "",
-   "code": "G15MOMET3FL",
+   "of": 148
+  },
+  {
+   "rank": 109,
    "name": "Momentum 15 Gold 2",
-   "of": 981,
-   "rank": 109
-  },
-  {
+   "code": "G15MOMET3FL",
    "age": 15,
    "bid": "",
-   "code": "G15HVAVC1FL",
+   "of": 148
+  },
+  {
+   "rank": 111,
    "name": "HVA 15",
-   "of": 981,
-   "rank": 111
-  },
-  {
+   "code": "G15HVAVC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TKIWI3FL",
+   "of": 148
+  },
+  {
+   "rank": 111,
    "name": "TEAM Kiwi 15 White",
-   "of": 981,
-   "rank": 111
-  },
-  {
+   "code": "G15TKIWI3FL",
    "age": 15,
    "bid": "",
-   "code": "G15MWVBC4FL",
+   "of": 148
+  },
+  {
+   "rank": 113,
    "name": "Miami Wave U15 Teal",
-   "of": 981,
-   "rank": 113
-  },
-  {
+   "code": "G15MWVBC4FL",
    "age": 15,
    "bid": "",
-   "code": "G15ALLIN1FL",
+   "of": 148
+  },
+  {
+   "rank": 114,
    "name": "AVA 15 Estefania",
-   "of": 981,
-   "rank": 114
-  },
-  {
+   "code": "G15ALLIN1FL",
    "age": 15,
    "bid": "",
-   "code": "G15ESIVB2FL",
+   "of": 148
+  },
+  {
+   "rank": 114,
    "name": "Elite 15 National Nancy",
-   "of": 981,
-   "rank": 114
-  },
-  {
+   "code": "G15ESIVB2FL",
    "age": 15,
    "bid": "",
-   "code": "G15HOUSE1FL",
+   "of": 148
+  },
+  {
+   "rank": 116,
    "name": "863 POWERHOUSE 15u",
-   "of": 981,
-   "rank": 116
-  },
-  {
+   "code": "G15HOUSE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FORVB8FL",
+   "of": 148
+  },
+  {
+   "rank": 117,
    "name": "407 15 White Molten",
-   "of": 981,
-   "rank": 117
-  },
-  {
+   "code": "G15FORVB8FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD8FL",
+   "of": 148
+  },
+  {
+   "rank": 118,
    "name": "FTL 15U Nuclear Catalina",
-   "of": 981,
-   "rank": 118
-  },
-  {
+   "code": "G15FLUTD8FL",
    "age": 15,
    "bid": "",
-   "code": "G15BCVBC1FL",
+   "of": 148
+  },
+  {
+   "rank": 119,
    "name": "Black Creek VBC 15 1",
-   "of": 981,
-   "rank": 119
-  },
-  {
+   "code": "G15BCVBC1FL",
    "age": 15,
    "bid": "",
-   "code": "G15EXCEL2FL",
+   "of": 148
+  },
+  {
+   "rank": 119,
    "name": "1915 VC 15-1 BLACK",
-   "of": 981,
-   "rank": 119
-  },
-  {
+   "code": "G15EXCEL2FL",
    "age": 15,
    "bid": "",
-   "code": "G15FGSVA3FL",
+   "of": 148
+  },
+  {
+   "rank": 121,
    "name": "Gulfside 15U Elite",
-   "of": 981,
-   "rank": 121
-  },
-  {
+   "code": "G15FGSVA3FL",
    "age": 15,
    "bid": "",
-   "code": "G15SDOUT2FL",
+   "of": 148
+  },
+  {
+   "rank": 121,
    "name": "Sideout 15 Navy",
-   "of": 981,
-   "rank": 121
-  },
-  {
+   "code": "G15SDOUT2FL",
    "age": 15,
    "bid": "",
-   "code": "G15TALLA1FL",
+   "of": 148
+  },
+  {
+   "rank": 123,
    "name": "TVA 15 Smack R.J.",
-   "of": 981,
-   "rank": 123
-  },
-  {
+   "code": "G15TALLA1FL",
    "age": 15,
    "bid": "",
-   "code": "G15TSVBA4FL",
+   "of": 148
+  },
+  {
+   "rank": 123,
    "name": "Top Select 15 Top Yellow",
-   "of": 981,
-   "rank": 123
-  },
-  {
+   "code": "G15TSVBA4FL",
    "age": 15,
    "bid": "",
-   "code": "G15LUMAD2FL",
+   "of": 148
+  },
+  {
+   "rank": 125,
    "name": "LuMaDe 15 Blue",
-   "of": 981,
-   "rank": 125
-  },
-  {
+   "code": "G15LUMAD2FL",
    "age": 15,
    "bid": "",
-   "code": "G15RIVAL1FL",
+   "of": 148
+  },
+  {
+   "rank": 125,
    "name": "Rival 14/15U State",
-   "of": 981,
-   "rank": 125
-  },
-  {
+   "code": "G15RIVAL1FL",
    "age": 15,
    "bid": "",
-   "code": "G15SPIKE1FL",
+   "of": 148
+  },
+  {
+   "rank": 125,
    "name": "SVC 15 Liz",
-   "of": 981,
-   "rank": 125
-  },
-  {
+   "code": "G15SPIKE1FL",
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE5FL",
+   "of": 148
+  },
+  {
+   "rank": 125,
    "name": "Wildfire 15 Ignite Red Savannah",
-   "of": 981,
-   "rank": 125
-  },
-  {
+   "code": "G15WFIRE5FL",
    "age": 15,
    "bid": "",
-   "code": "G15FORVB7FL",
+   "of": 148
+  },
+  {
+   "rank": 129,
    "name": "407 15 Blue Molten",
-   "of": 981,
-   "rank": 129
-  },
-  {
+   "code": "G15FORVB7FL",
    "age": 15,
    "bid": "",
-   "code": "G15SPART3FL",
+   "of": 148
+  },
+  {
+   "rank": 130,
    "name": "15 FERNANDO NONA PREMIER",
-   "of": 981,
-   "rank": 130
-  },
-  {
+   "code": "G15SPART3FL",
    "age": 15,
    "bid": "",
-   "code": "G15UNITE3FL",
+   "of": 148
+  },
+  {
+   "rank": 130,
    "name": "TAMPA UNITED VBA 15 UNITED",
-   "of": 981,
-   "rank": 130
-  },
-  {
+   "code": "G15UNITE3FL",
    "age": 15,
    "bid": "",
-   "code": "G15PCLUB1FL",
+   "of": 148
+  },
+  {
+   "rank": 132,
    "name": "Panthers Volley 15 - 1",
-   "of": 981,
-   "rank": 132
-  },
-  {
+   "code": "G15PCLUB1FL",
    "age": 15,
    "bid": "",
-   "code": "G15JOHNS2FL",
+   "of": 148
+  },
+  {
+   "rank": 133,
    "name": "SJVC 15 Blue",
-   "of": 981,
-   "rank": 133
-  },
-  {
+   "code": "G15JOHNS2FL",
    "age": 15,
    "bid": "",
-   "code": "G15LIGHT3FL",
+   "of": 148
+  },
+  {
+   "rank": 133,
    "name": "OVA 15 White Jenna",
-   "of": 981,
-   "rank": 133
-  },
-  {
+   "code": "G15LIGHT3FL",
    "age": 15,
    "bid": "",
-   "code": "G15ILAND1FL",
+   "of": 148
+  },
+  {
+   "rank": 135,
    "name": "IEV 15U White",
-   "of": 981,
-   "rank": 135
-  },
-  {
+   "code": "G15ILAND1FL",
    "age": 15,
    "bid": "",
-   "code": "G15FLUTD9FL",
+   "of": 148
+  },
+  {
+   "rank": 136,
    "name": "FTL 15U Nuclear Chris",
-   "of": 981,
-   "rank": 136
-  },
-  {
+   "code": "G15FLUTD9FL",
    "age": 15,
    "bid": "",
-   "code": "G15HONUV1FL",
+   "of": 148
+  },
+  {
+   "rank": 137,
    "name": "Honu 15 Ohana",
-   "of": 981,
-   "rank": 137
-  },
-  {
+   "code": "G15HONUV1FL",
    "age": 15,
    "bid": "",
-   "code": "G15LIENT1FL",
+   "of": 148
+  },
+  {
+   "rank": 138,
    "name": "RVA 15 Navy",
-   "of": 981,
-   "rank": 138
-  },
-  {
+   "code": "G15LIENT1FL",
    "age": 15,
    "bid": "",
-   "code": "G15WFIRE6FL",
+   "of": 148
+  },
+  {
+   "rank": 138,
    "name": "Wildfire 15 Ignite Black Ada",
-   "of": 981,
-   "rank": 138
-  },
-  {
+   "code": "G15WFIRE6FL",
    "age": 15,
    "bid": "",
-   "code": "G15TSVBA5FL",
+   "of": 148
+  },
+  {
+   "rank": 140,
    "name": "Top Select 15 Top Royal",
-   "of": 981,
-   "rank": 140
-  },
-  {
+   "code": "G15TSVBA5FL",
    "age": 15,
    "bid": "",
-   "code": "G15FORVB9FL",
+   "of": 148
+  },
+  {
+   "rank": 141,
    "name": "407 15 Orange Elite",
-   "of": 981,
-   "rank": 141
-  },
-  {
+   "code": "G15FORVB9FL",
    "age": 15,
    "bid": "",
-   "code": "G15LUMAD3FL",
+   "of": 148
+  },
+  {
+   "rank": 142,
    "name": "LuMaDe 15 Yellow",
-   "of": 981,
-   "rank": 142
-  },
-  {
+   "code": "G15LUMAD3FL",
    "age": 15,
    "bid": "",
-   "code": "G15GOLDN2FL",
+   "of": 148
+  },
+  {
+   "rank": 143,
    "name": "GVA 15u PURPLE",
-   "of": 981,
-   "rank": 143
-  },
-  {
+   "code": "G15GOLDN2FL",
    "age": 15,
    "bid": "",
-   "code": "G15FGSVA4FL",
+   "of": 148
+  },
+  {
+   "rank": 144,
    "name": "Gulfside 15U Elite A",
-   "of": 981,
-   "rank": 144
-  },
-  {
+   "code": "G15FGSVA4FL",
    "age": 15,
    "bid": "",
-   "code": "G15JAXJR3FL",
+   "of": 148
+  },
+  {
+   "rank": 145,
    "name": "JJVA 15 Gold",
-   "of": 981,
-   "rank": 145
-  },
-  {
+   "code": "G15JAXJR3FL",
    "age": 15,
    "bid": "",
-   "code": "G15MWVBC5FL",
+   "of": 148
+  },
+  {
+   "rank": 146,
    "name": "Miami Wave U15 Black",
-   "of": 981,
-   "rank": 146
-  },
-  {
+   "code": "G15MWVBC5FL",
    "age": 15,
    "bid": "",
-   "code": "G15THREE4FL",
+   "of": 148
+  },
+  {
+   "rank": 146,
    "name": "305VBC 15R Denisse",
-   "of": 981,
-   "rank": 146
-  },
-  {
+   "code": "G15THREE4FL",
    "age": 15,
    "bid": "",
-   "code": "G15JOHNS3FL",
+   "of": 148
+  },
+  {
+   "rank": 148,
    "name": "SJVC 15 Black",
-   "of": 981,
-   "rank": 148
+   "code": "G15JOHNS3FL",
+   "age": 15,
+   "bid": "",
+   "of": 148
   },
   {
-   "age": 14,
-   "bid": "",
-   "code": "G14JTAAV1FL",
+   "rank": 1,
    "name": "Jupiter Elite 14E",
-   "of": 884,
-   "rank": 1
-  },
-  {
+   "code": "G14JTAAV1FL",
    "age": 14,
    "bid": "",
-   "code": "G14LIGHT1FL",
+   "of": 125
+  },
+  {
+   "rank": 2,
    "name": "OVA 14 Black",
-   "of": 884,
-   "rank": 2
-  },
-  {
+   "code": "G14LIGHT1FL",
    "age": 14,
    "bid": "",
-   "code": "G14HTIDE1FL",
+   "of": 125
+  },
+  {
+   "rank": 3,
    "name": "High Tide 14 Elite",
-   "of": 884,
-   "rank": 3
-  },
-  {
+   "code": "G14HTIDE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14GJVBC1FL",
+   "of": 125
+  },
+  {
+   "rank": 4,
    "name": "GJ 14 ADIDAS",
-   "of": 884,
-   "rank": 4
-  },
-  {
+   "code": "G14GJVBC1FL",
    "age": 14,
    "bid": "",
-   "code": "G14MIAVA1FL",
+   "of": 125
+  },
+  {
+   "rank": 5,
    "name": "MVA 14 Manny",
-   "of": 884,
-   "rank": 5
-  },
-  {
+   "code": "G14MIAVA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE1FL",
+   "of": 125
+  },
+  {
+   "rank": 5,
    "name": "Wildfire 14 Elite Red Robert",
-   "of": 884,
-   "rank": 5
-  },
-  {
+   "code": "G14WFIRE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14TSVBA1FL",
+   "of": 125
+  },
+  {
+   "rank": 7,
    "name": "Top Select 14 Elite",
-   "of": 884,
-   "rank": 7
-  },
-  {
+   "code": "G14TSVBA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FORVB1FL",
+   "of": 125
+  },
+  {
+   "rank": 8,
    "name": "407 14 Orange Adidas",
-   "of": 884,
-   "rank": 8
-  },
-  {
+   "code": "G14FORVB1FL",
    "age": 14,
    "bid": "",
-   "code": "G14MIAVA2FL",
+   "of": 125
+  },
+  {
+   "rank": 9,
    "name": "MVA 14 Stephania",
-   "of": 884,
-   "rank": 9
-  },
-  {
+   "code": "G14MIAVA2FL",
    "age": 14,
    "bid": "",
-   "code": "G14NMBVB1FL",
+   "of": 125
+  },
+  {
+   "rank": 9,
    "name": "NMB 14U Travel Gold Nelson",
-   "of": 884,
-   "rank": 9
-  },
-  {
+   "code": "G14NMBVB1FL",
    "age": 14,
    "bid": "",
-   "code": "G14TRIBE1FL",
+   "of": 125
+  },
+  {
+   "rank": 9,
    "name": "Tribe 14 VKTRY Cardinal",
-   "of": 884,
-   "rank": 9
-  },
-  {
+   "code": "G14TRIBE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE2FL",
+   "of": 125
+  },
+  {
+   "rank": 9,
    "name": "Wildfire 14 Elite Black Marcos",
-   "of": 884,
-   "rank": 9
-  },
-  {
+   "code": "G14WFIRE2FL",
    "age": 14,
    "bid": "",
-   "code": "G14OPUVB1FL",
+   "of": 125
+  },
+  {
+   "rank": 13,
    "name": "OPU 14-1",
-   "of": 884,
-   "rank": 13
-  },
-  {
+   "code": "G14OPUVB1FL",
    "age": 14,
    "bid": "",
-   "code": "G14UNITE1FL",
+   "of": 125
+  },
+  {
+   "rank": 13,
    "name": "TAMPA UNITED VBA 14 BLACK",
-   "of": 884,
-   "rank": 13
-  },
-  {
+   "code": "G14UNITE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WPVCB1FL",
+   "of": 125
+  },
+  {
+   "rank": 15,
    "name": "WPVC 14 Armour Black",
-   "of": 884,
-   "rank": 15
-  },
-  {
+   "code": "G14WPVCB1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FGSVA1FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "Gulfside 14U Prime",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14FGSVA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FLUTD1FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "FTL 14U Fusion Lugo",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14FLUTD1FL",
    "age": 14,
    "bid": "",
-   "code": "G14MHYPE1FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "Miami Hype 14U Prime",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14MHYPE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14MWVBC1FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "Miami Wave U14 White",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14MWVBC1FL",
    "age": 14,
    "bid": "",
-   "code": "G14PREPV1FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "PREP 14 BLACK SAM",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14PREPV1FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 16,
+   "name": "305VBC 14N Jorge",
    "code": "G14THREE1FL",
-   "name": "05VBC 14N Jorge",
-   "of": 884,
-   "rank": 163
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14TRIBE2FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "Tribe 14 Elite Navy",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14TRIBE2FL",
    "age": 14,
    "bid": "",
-   "code": "G14TRIBE3FL",
+   "of": 125
+  },
+  {
+   "rank": 16,
    "name": "Tribe 14 Elite White",
-   "of": 884,
-   "rank": 16
-  },
-  {
+   "code": "G14TRIBE3FL",
    "age": 14,
    "bid": "",
-   "code": "G14CCVVB1FL",
+   "of": 125
+  },
+  {
+   "rank": 24,
    "name": "CCVV 14 FUCHSIA",
-   "of": 884,
-   "rank": 24
-  },
-  {
+   "code": "G14CCVVB1FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 25,
+   "name": "14 HC NT Windermere",
    "code": "G14HCVBA1FL",
-   "name": "4 HC NT Windermere",
-   "of": 884,
-   "rank": 251
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14JAXJR1FL",
+   "of": 125
+  },
+  {
+   "rank": 26,
    "name": "JJVA 14 Teal",
-   "of": 884,
-   "rank": 26
-  },
-  {
+   "code": "G14JAXJR1FL",
    "age": 14,
    "bid": "",
-   "code": "G14SKYLN1FL",
+   "of": 125
+  },
+  {
+   "rank": 27,
    "name": "Jax Skyline 14 Royal",
-   "of": 884,
-   "rank": 27
-  },
-  {
+   "code": "G14SKYLN1FL",
    "age": 14,
    "bid": "",
-   "code": "G14TSVBA2FL",
+   "of": 125
+  },
+  {
+   "rank": 28,
    "name": "Top Select 14 Top Blue",
-   "of": 884,
-   "rank": 28
-  },
-  {
+   "code": "G14TSVBA2FL",
    "age": 14,
    "bid": "",
-   "code": "G14SPVBC1FL",
+   "of": 125
+  },
+  {
+   "rank": 29,
    "name": "St. Pete 14 Teal",
-   "of": 884,
-   "rank": 29
-  },
-  {
+   "code": "G14SPVBC1FL",
    "age": 14,
    "bid": "",
-   "code": "G14TSVBA3FL",
+   "of": 125
+  },
+  {
+   "rank": 29,
    "name": "Top Select 14 Top White",
-   "of": 884,
-   "rank": 29
-  },
-  {
+   "code": "G14TSVBA3FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 31,
+   "name": "407 14 Blue Adidas",
    "code": "G14FORVB2FL",
-   "name": "07 14 Blue Adidas",
-   "of": 884,
-   "rank": 314
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14FIVAI1FL",
+   "of": 125
+  },
+  {
+   "rank": 32,
    "name": "FIVA 14U Rene",
-   "of": 884,
-   "rank": 32
-  },
-  {
+   "code": "G14FIVAI1FL",
    "age": 14,
    "bid": "",
-   "code": "G14SDOUT1FL",
+   "of": 125
+  },
+  {
+   "rank": 33,
    "name": "Sideout 14 Elite",
-   "of": 884,
-   "rank": 33
-  },
-  {
+   "code": "G14SDOUT1FL",
    "age": 14,
    "bid": "",
-   "code": "G14PREMR1FL",
+   "of": 125
+  },
+  {
+   "rank": 34,
+   "name": "Tre Mann Elite / Buffalo Stampeders 14 1",
+   "code": "G14BUFLO1FL",
+   "age": 14,
+   "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 35,
    "name": "Premier 14 Lime",
-   "of": 884,
-   "rank": 35
-  },
-  {
+   "code": "G14PREMR1FL",
    "age": 14,
    "bid": "",
-   "code": "G14VIPER1FL",
+   "of": 125
+  },
+  {
+   "rank": 35,
    "name": "VIPERS 14 ELITE",
-   "of": 884,
-   "rank": 35
-  },
-  {
+   "code": "G14VIPER1FL",
    "age": 14,
    "bid": "",
-   "code": "G14DRIVN1FL",
+   "of": 125
+  },
+  {
+   "rank": 37,
    "name": "Driven 14 Teal",
-   "of": 884,
-   "rank": 37
-  },
-  {
+   "code": "G14DRIVN1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WPVCB2FL",
+   "of": 125
+  },
+  {
+   "rank": 37,
    "name": "WPVC 14 Armour Orange",
-   "of": 884,
-   "rank": 37
-  },
-  {
+   "code": "G14WPVCB2FL",
    "age": 14,
    "bid": "",
-   "code": "G14MWVBC2FL",
+   "of": 125
+  },
+  {
+   "rank": 39,
    "name": "Miami Wave U14 Aqua",
-   "of": 884,
-   "rank": 39
-  },
-  {
+   "code": "G14MWVBC2FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 39,
+   "name": "305VBC 14S Ruben",
    "code": "G14THREE2FL",
-   "name": "05VBC 14S Ruben",
-   "of": 884,
-   "rank": 393
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14WELVA1FL",
+   "of": 125
+  },
+  {
+   "rank": 39,
    "name": "WVBA 14 ELITE BLACK",
-   "of": 884,
-   "rank": 39
-  },
-  {
+   "code": "G14WELVA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE3FL",
+   "of": 125
+  },
+  {
+   "rank": 39,
    "name": "Wildfire 14 Elite White Gustavo",
-   "of": 884,
-   "rank": 39
-  },
-  {
+   "code": "G14WFIRE3FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 43,
+   "name": "14 Select",
    "code": "G14SUNCO1FL",
-   "name": "4 Select",
-   "of": 884,
-   "rank": 431
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14TKIWI1FL",
+   "of": 125
+  },
+  {
+   "rank": 44,
    "name": "TEAM Kiwi 14 Graphite",
-   "of": 884,
-   "rank": 44
-  },
-  {
+   "code": "G14TKIWI1FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 45,
+   "name": "407 14 Navy Adidas",
    "code": "G14FORVB4FL",
-   "name": "07 14 Navy Adidas",
-   "of": 884,
-   "rank": 454
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14CLBFY1FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "Palm Beach Jrs 14 Elite",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14CLBFY1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FLUTD2FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "FTL 14U Fusion Pedro",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14FLUTD2FL",
    "age": 14,
    "bid": "",
-   "code": "G14MHYPE2FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "Miami Hype 14U Power1",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14MHYPE2FL",
    "age": 14,
    "bid": "",
-   "code": "G14MHYPE3FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "Miami Hype 14U Power2",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14MHYPE3FL",
    "age": 14,
    "bid": "",
-   "code": "G14MIAVA3FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "MVA 14 Taylor",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14MIAVA3FL",
    "age": 14,
    "bid": "",
-   "code": "G14MIAVA4FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "MVA 14 Pilar",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14MIAVA4FL",
    "age": 14,
    "bid": "",
-   "code": "G14MSLCT1FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "MSVC 14 NATIONAL ANTHONY",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14MSLCT1FL",
    "age": 14,
    "bid": "",
-   "code": "G14RIVAL1FL",
+   "of": 125
+  },
+  {
+   "rank": 46,
    "name": "Rival 14U State PREMIER",
-   "of": 884,
-   "rank": 46
-  },
-  {
+   "code": "G14RIVAL1FL",
    "age": 14,
    "bid": "",
-   "code": "G14QVAPO1FL",
+   "of": 125
+  },
+  {
+   "rank": 54,
    "name": "QVA PO 14u Hydrogen",
-   "of": 884,
-   "rank": 54
-  },
-  {
+   "code": "G14QVAPO1FL",
    "age": 14,
    "bid": "",
-   "code": "G14UNITE2FL",
+   "of": 125
+  },
+  {
+   "rank": 55,
    "name": "TAMPA UNITED VBA 14 RED",
-   "of": 884,
-   "rank": 55
-  },
-  {
+   "code": "G14UNITE2FL",
    "age": 14,
    "bid": "",
-   "code": "G14ILAND1FL",
+   "of": 125
+  },
+  {
+   "rank": 56,
    "name": "IEV 14U Orange",
-   "of": 884,
-   "rank": 56
-  },
-  {
+   "code": "G14ILAND1FL",
    "age": 14,
    "bid": "",
-   "code": "G14JOHNS2FL",
+   "of": 125
+  },
+  {
+   "rank": 57,
    "name": "SJVC 14 Blue",
-   "of": 884,
-   "rank": 57
-  },
-  {
+   "code": "G14JOHNS2FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 58,
+   "name": "407 14 White Adidas",
    "code": "G14FORVB3FL",
-   "name": "07 14 White Adidas",
-   "of": 884,
-   "rank": 584
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14JOHNS1FL",
+   "of": 125
+  },
+  {
+   "rank": 59,
    "name": "SJVC 14 Royals",
-   "of": 884,
-   "rank": 59
-  },
-  {
+   "code": "G14JOHNS1FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 60,
+   "name": "14 MICHAEL NONA ELITE",
    "code": "G14SPART2FL",
-   "name": "4 MICHAEL NONA ELITE",
-   "of": 884,
-   "rank": 601
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14TKIWI2FL",
+   "of": 125
+  },
+  {
+   "rank": 60,
    "name": "TEAM Kiwi 14 Columbia",
-   "of": 884,
-   "rank": 60
-  },
-  {
+   "code": "G14TKIWI2FL",
    "age": 14,
    "bid": "",
-   "code": "G14JAXJR2FL",
+   "of": 125
+  },
+  {
+   "rank": 62,
    "name": "JJVA 14 Black",
-   "of": 884,
-   "rank": 62
-  },
-  {
+   "code": "G14JAXJR2FL",
    "age": 14,
    "bid": "",
-   "code": "G14FEVBC1FL",
+   "of": 125
+  },
+  {
+   "rank": 63,
    "name": "DME 14U Volt",
-   "of": 884,
-   "rank": 63
-  },
-  {
+   "code": "G14FEVBC1FL",
    "age": 14,
    "bid": "",
-   "code": "G14SOFLO1FL",
+   "of": 125
+  },
+  {
+   "rank": 64,
    "name": "SoFLO 14U NATIONAL",
-   "of": 884,
-   "rank": 64
-  },
-  {
+   "code": "G14SOFLO1FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE4FL",
+   "of": 125
+  },
+  {
+   "rank": 65,
    "name": "Wildfire 14 Premier Red Emilio",
-   "of": 884,
-   "rank": 65
-  },
-  {
+   "code": "G14WFIRE4FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 66,
+   "name": "14 RICARDO NONA PREMIER",
    "code": "G14SPART1FL",
-   "name": "4 RICARDO NONA PREMIER",
-   "of": 884,
-   "rank": 661
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14BULLS1FL",
+   "of": 125
+  },
+  {
+   "rank": 67,
    "name": "VOLLEYBULLS 14 GOLD",
-   "of": 884,
-   "rank": 67
-  },
-  {
+   "code": "G14BULLS1FL",
    "age": 14,
    "bid": "",
-   "code": "G14ONLYV2FL",
+   "of": 125
+  },
+  {
+   "rank": 67,
    "name": "OWV 14 PURPLE ELITE",
-   "of": 884,
-   "rank": 67
-  },
-  {
+   "code": "G14ONLYV2FL",
    "age": 14,
    "bid": "",
-   "code": "G14GARDN1FL",
+   "of": 125
+  },
+  {
+   "rank": 69,
    "name": "WGVC 14U ELITE EMILIO",
-   "of": 884,
-   "rank": 69
-  },
-  {
+   "code": "G14GARDN1FL",
    "age": 14,
    "bid": "",
-   "code": "G14GJVBC2FL",
+   "of": 125
+  },
+  {
+   "rank": 69,
    "name": "GJ 14 PREMIER BLUE",
-   "of": 884,
-   "rank": 69
-  },
-  {
+   "code": "G14GJVBC2FL",
    "age": 14,
    "bid": "",
-   "code": "G14FLUTD5FL",
+   "of": 125
+  },
+  {
+   "rank": 71,
    "name": "FTL 14U Nuclear Laura",
-   "of": 884,
-   "rank": 71
-  },
-  {
+   "code": "G14FLUTD5FL",
    "age": 14,
    "bid": "",
-   "code": "G14MWVBC3FL",
+   "of": 125
+  },
+  {
+   "rank": 71,
    "name": "Miami Wave U14 Teal",
-   "of": 884,
-   "rank": 71
-  },
-  {
+   "code": "G14MWVBC3FL",
    "age": 14,
    "bid": "",
-   "code": "G14PINES2FL",
+   "of": 125
+  },
+  {
+   "rank": 71,
    "name": "LEGACY 14U-P CARLOS",
-   "of": 884,
-   "rank": 71
-  },
-  {
+   "code": "G14PINES2FL",
    "age": 14,
    "bid": "",
-   "code": "G14VIPER2FL",
+   "of": 125
+  },
+  {
+   "rank": 71,
    "name": "VIPERS 14 ELITE-2",
-   "of": 884,
-   "rank": 71
-  },
-  {
+   "code": "G14VIPER2FL",
    "age": 14,
    "bid": "",
-   "code": "G14SKYLN2FL",
+   "of": 125
+  },
+  {
+   "rank": 75,
    "name": "Jax Skyline 14 Black",
-   "of": 884,
-   "rank": 75
-  },
-  {
+   "code": "G14SKYLN2FL",
    "age": 14,
    "bid": "",
-   "code": "G14ALLIN1FL",
+   "of": 125
+  },
+  {
+   "rank": 76,
    "name": "AVA 14 Mason",
-   "of": 884,
-   "rank": 76
-  },
-  {
+   "code": "G14ALLIN1FL",
    "age": 14,
    "bid": "",
-   "code": "G14LIGHT2FL",
+   "of": 125
+  },
+  {
+   "rank": 76,
    "name": "OVA 14 Blue",
-   "of": 884,
-   "rank": 76
-  },
-  {
+   "code": "G14LIGHT2FL",
    "age": 14,
    "bid": "",
-   "code": "G14MOMET1FL",
+   "of": 125
+  },
+  {
+   "rank": 78,
    "name": "Momentum 14 Neon Gold",
-   "of": 884,
-   "rank": 78
-  },
-  {
+   "code": "G14MOMET1FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 78,
+   "name": "14 CARVAJAL NONA ELITE",
    "code": "G14SPART3FL",
-   "name": "4 CARVAJAL NONA ELITE",
-   "of": 884,
-   "rank": 781
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14HUNTR1FL",
+   "of": 125
+  },
+  {
+   "rank": 80,
    "name": "Hunter's 14U Red Travel",
-   "of": 884,
-   "rank": 80
-  },
-  {
+   "code": "G14HUNTR1FL",
    "age": 14,
    "bid": "",
-   "code": "G14TSVBA4FL",
+   "of": 125
+  },
+  {
+   "rank": 80,
    "name": "Top Select 14 Top Yellow",
-   "of": 884,
-   "rank": 80
-  },
-  {
+   "code": "G14TSVBA4FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE5FL",
+   "of": 125
+  },
+  {
+   "rank": 82,
    "name": "Wildfire 14 Premier Black Melissa",
-   "of": 884,
-   "rank": 82
-  },
-  {
+   "code": "G14WFIRE5FL",
    "age": 14,
    "bid": "",
-   "code": "G14FLUTD4FL",
+   "of": 125
+  },
+  {
+   "rank": 83,
    "name": "FTL 14U Nuclear Nestor",
-   "of": 884,
-   "rank": 83
-  },
-  {
+   "code": "G14FLUTD4FL",
    "age": 14,
    "bid": "",
-   "code": "G14TAINA1FL",
+   "of": 125
+  },
+  {
+   "rank": 84,
    "name": "TVC 14U ADIDAS P",
-   "of": 884,
-   "rank": 84
-  },
-  {
+   "code": "G14TAINA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14VLTGV1FL",
+   "of": 125
+  },
+  {
+   "rank": 84,
    "name": "VoltageVB 14U Black",
-   "of": 884,
-   "rank": 84
-  },
-  {
+   "code": "G14VLTGV1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FLUTD3FL",
+   "of": 125
+  },
+  {
+   "rank": 86,
    "name": "FTL 14U Nuclear Lucho",
-   "of": 884,
-   "rank": 86
-  },
-  {
+   "code": "G14FLUTD3FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE6FL",
+   "of": 125
+  },
+  {
+   "rank": 86,
    "name": "Wildfire 14 Premier White Hector",
-   "of": 884,
-   "rank": 86
-  },
-  {
+   "code": "G14WFIRE6FL",
    "age": 14,
    "bid": "",
+   "of": 125
+  },
+  {
+   "rank": 88,
+   "name": "407 14 Orange Molten",
    "code": "G14FORVB5FL",
-   "name": "07 14 Orange Molten",
-   "of": 884,
-   "rank": 884
-  },
-  {
    "age": 14,
    "bid": "",
-   "code": "G14DRIVN2FL",
+   "of": 125
+  },
+  {
+   "rank": 89,
    "name": "Driven 14 Navy",
-   "of": 884,
-   "rank": 89
-  },
-  {
+   "code": "G14DRIVN2FL",
    "age": 14,
    "bid": "",
-   "code": "G14TSVBA5FL",
+   "of": 125
+  },
+  {
+   "rank": 89,
    "name": "Top Select 14 Select",
-   "of": 884,
-   "rank": 89
-  },
-  {
+   "code": "G14TSVBA5FL",
    "age": 14,
    "bid": "",
-   "code": "G14EVISN1FL",
+   "of": 125
+  },
+  {
+   "rank": 91,
    "name": "Elite Vision 14 1",
-   "of": 884,
-   "rank": 91
-  },
-  {
+   "code": "G14EVISN1FL",
    "age": 14,
    "bid": "",
-   "code": "G14ALLIN2FL",
+   "of": 125
+  },
+  {
+   "rank": 92,
    "name": "AVA 14 Paula",
-   "of": 884,
-   "rank": 92
-  },
-  {
+   "code": "G14ALLIN2FL",
    "age": 14,
    "bid": "",
-   "code": "G14PINES4FL",
+   "of": 125
+  },
+  {
+   "rank": 93,
    "name": "LEGACY 14U-P CASSANDRA",
-   "of": 884,
-   "rank": 93
-  },
-  {
+   "code": "G14PINES4FL",
    "age": 14,
    "bid": "",
-   "code": "G14SPIKE1FL",
+   "of": 125
+  },
+  {
+   "rank": 93,
    "name": "SVC 14 Gneiss",
-   "of": 884,
-   "rank": 93
-  },
-  {
+   "code": "G14SPIKE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14RISEE1FL",
+   "of": 125
+  },
+  {
+   "rank": 95,
    "name": "REVC 14U Black",
-   "of": 884,
-   "rank": 95
-  },
-  {
+   "code": "G14RISEE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FGSVA2FL",
+   "of": 125
+  },
+  {
+   "rank": 96,
    "name": "Gulfside 14U Elite",
-   "of": 884,
-   "rank": 96
-  },
-  {
+   "code": "G14FGSVA2FL",
    "age": 14,
    "bid": "",
-   "code": "G14PREMR2FL",
+   "of": 125
+  },
+  {
+   "rank": 96,
    "name": "Premier 14 Royal",
-   "of": 884,
-   "rank": 96
-  },
-  {
+   "code": "G14PREMR2FL",
    "age": 14,
    "bid": "",
-   "code": "G14SDOUT2FL",
+   "of": 125
+  },
+  {
+   "rank": 96,
    "name": "Sideout 14 Navy",
-   "of": 884,
-   "rank": 96
-  },
-  {
+   "code": "G14SDOUT2FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE9FL",
+   "of": 125
+  },
+  {
+   "rank": 96,
    "name": "Wildfire 14 Ignite Red Rafa",
-   "of": 884,
-   "rank": 96
-  },
-  {
+   "code": "G14WFIRE9FL",
    "age": 14,
    "bid": "",
-   "code": "G14FORVB7FL",
+   "of": 125
+  },
+  {
+   "rank": 100,
    "name": "407 14 White Molten",
-   "of": 884,
-   "rank": 100
-  },
-  {
+   "code": "G14FORVB7FL",
    "age": 14,
    "bid": "",
-   "code": "G14BCVBC1FL",
+   "of": 125
+  },
+  {
+   "rank": 101,
    "name": "Black Creek VBC 14 1",
-   "of": 884,
-   "rank": 101
-  },
-  {
+   "code": "G14BCVBC1FL",
    "age": 14,
    "bid": "",
-   "code": "G14HCVBA3FL",
+   "of": 125
+  },
+  {
+   "rank": 102,
    "name": "14 HC Hunters Creek",
-   "of": 884,
-   "rank": 102
-  },
-  {
+   "code": "G14HCVBA3FL",
    "age": 14,
    "bid": "",
-   "code": "G14BCVBC2FL",
+   "of": 125
+  },
+  {
+   "rank": 103,
    "name": "Black Creek VBC 14 2",
-   "of": 884,
-   "rank": 103
-  },
-  {
+   "code": "G14BCVBC2FL",
    "age": 14,
    "bid": "",
-   "code": "G14LIGHT3FL",
+   "of": 125
+  },
+  {
+   "rank": 104,
    "name": "OVA 14 White Emily",
-   "of": 884,
-   "rank": 104
-  },
-  {
+   "code": "G14LIGHT3FL",
    "age": 14,
    "bid": "",
-   "code": "G14MWVBC4FL",
+   "of": 125
+  },
+  {
+   "rank": 105,
    "name": "Miami Wave U14 Black",
-   "of": 884,
-   "rank": 105
-  },
-  {
+   "code": "G14MWVBC4FL",
    "age": 14,
    "bid": "",
-   "code": "G14RIVAL2FL",
+   "of": 125
+  },
+  {
+   "rank": 105,
    "name": "Rival 14U Regional BLACK",
-   "of": 884,
-   "rank": 105
-  },
-  {
+   "code": "G14RIVAL2FL",
    "age": 14,
    "bid": "",
-   "code": "G14THREE3FL",
+   "of": 125
+  },
+  {
+   "rank": 105,
    "name": "305VBC 14S Ramon",
-   "of": 884,
-   "rank": 105
-  },
-  {
+   "code": "G14THREE3FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE8FL",
+   "of": 125
+  },
+  {
+   "rank": 105,
    "name": "Wildfire 14 Ignite Black Kyanne",
-   "of": 884,
-   "rank": 105
-  },
-  {
+   "code": "G14WFIRE8FL",
    "age": 14,
    "bid": "",
-   "code": "G14FHYPE1FL",
+   "of": 125
+  },
+  {
+   "rank": 109,
    "name": "FL HYPE 14 Blue",
-   "of": 884,
-   "rank": 109
-  },
-  {
+   "code": "G14FHYPE1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FHYPE2FL",
+   "of": 125
+  },
+  {
+   "rank": 109,
    "name": "FL HYPE 14 White",
-   "of": 884,
-   "rank": 109
-  },
-  {
+   "code": "G14FHYPE2FL",
    "age": 14,
    "bid": "",
-   "code": "G14TIDAL1FL",
+   "of": 125
+  },
+  {
+   "rank": 111,
    "name": "Tidal Volleyball 14.1",
-   "of": 884,
-   "rank": 111
-  },
-  {
+   "code": "G14TIDAL1FL",
    "age": 14,
    "bid": "",
-   "code": "G14FORVB6FL",
+   "of": 125
+  },
+  {
+   "rank": 112,
    "name": "407 14 Blue Molten",
-   "of": 884,
-   "rank": 112
-  },
-  {
+   "code": "G14FORVB6FL",
    "age": 14,
    "bid": "",
-   "code": "G14TALLA1FL",
+   "of": 125
+  },
+  {
+   "rank": 113,
    "name": "TVA 14 Smack Paige",
-   "of": 884,
-   "rank": 113
-  },
-  {
+   "code": "G14TALLA1FL",
    "age": 14,
    "bid": "",
-   "code": "G14THREE5FL",
+   "of": 125
+  },
+  {
+   "rank": 114,
    "name": "305VBC 14R Juan Carlos",
-   "of": 884,
-   "rank": 114
-  },
-  {
+   "code": "G14THREE5FL",
    "age": 14,
    "bid": "",
-   "code": "G14JOHNS4FL",
+   "of": 125
+  },
+  {
+   "rank": 115,
    "name": "SJVC 14 White",
-   "of": 884,
-   "rank": 115
-  },
-  {
+   "code": "G14JOHNS4FL",
    "age": 14,
    "bid": "",
-   "code": "G14LUMAD1FL",
+   "of": 125
+  },
+  {
+   "rank": 116,
    "name": "LuMaDe 14 Blue",
-   "of": 884,
-   "rank": 116
-  },
-  {
+   "code": "G14LUMAD1FL",
    "age": 14,
    "bid": "",
-   "code": "G14JOHNS3FL",
+   "of": 125
+  },
+  {
+   "rank": 117,
    "name": "SJVC 14 Black",
-   "of": 884,
-   "rank": 117
-  },
-  {
+   "code": "G14JOHNS3FL",
    "age": 14,
    "bid": "",
-   "code": "G14THREE4FL",
+   "of": 125
+  },
+  {
+   "rank": 118,
    "name": "305VBC 14S Ana",
-   "of": 884,
-   "rank": 118
-  },
-  {
+   "code": "G14THREE4FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE7FL",
+   "of": 125
+  },
+  {
+   "rank": 118,
    "name": "Wildfire 14 Ignite White Victor G",
-   "of": 884,
-   "rank": 118
-  },
-  {
+   "code": "G14WFIRE7FL",
    "age": 14,
    "bid": "",
-   "code": "G14ESIVB2FL",
+   "of": 125
+  },
+  {
+   "rank": 120,
    "name": "Elite 14 Premier Angie",
-   "of": 884,
-   "rank": 120
-  },
-  {
+   "code": "G14ESIVB2FL",
    "age": 14,
    "bid": "",
-   "code": "G14JOHNS5FL",
+   "of": 125
+  },
+  {
+   "rank": 121,
    "name": "SJVC 14 Pink",
-   "of": 884,
-   "rank": 121
-  },
-  {
+   "code": "G14JOHNS5FL",
    "age": 14,
    "bid": "",
-   "code": "G14PINES5FL",
+   "of": 125
+  },
+  {
+   "rank": 122,
    "name": "LEGACY 14U-P LEAH",
-   "of": 884,
-   "rank": 122
-  },
-  {
+   "code": "G14PINES5FL",
    "age": 14,
    "bid": "",
-   "code": "G14WFIRE10FL",
+   "of": 125
+  },
+  {
+   "rank": 122,
    "name": "Wildfire 14 Ignite Grey Alli",
-   "of": 884,
-   "rank": 122
-  },
-  {
+   "code": "G14WFIRE10FL",
    "age": 14,
    "bid": "",
-   "code": "G14FORVB8FL",
+   "of": 125
+  },
+  {
+   "rank": 124,
    "name": "407 14 Orange Elite",
-   "of": 884,
-   "rank": 124
-  },
-  {
+   "code": "G14FORVB8FL",
    "age": 14,
    "bid": "",
-   "code": "G14TKIWI3FL",
+   "of": 125
+  },
+  {
+   "rank": 125,
    "name": "TEAM Kiwi 14 White",
-   "of": 884,
-   "rank": 125
+   "code": "G14TKIWI3FL",
+   "age": 14,
+   "bid": "",
+   "of": 125
   },
   {
-   "age": 13,
-   "bid": "",
-   "code": "G13MIAVA1FL",
+   "rank": 1,
    "name": "MVA 13 Dani",
-   "of": 854,
-   "rank": 1
-  },
-  {
+   "code": "G13MIAVA1FL",
    "age": 13,
    "bid": "",
-   "code": "G13GJVBC1FL",
+   "of": 88
+  },
+  {
+   "rank": 2,
    "name": "GJ 13 ADIDAS",
-   "of": 854,
-   "rank": 2
-  },
-  {
+   "code": "G13GJVBC1FL",
    "age": 13,
    "bid": "",
-   "code": "G13TRIBE1FL",
+   "of": 88
+  },
+  {
+   "rank": 3,
    "name": "Tribe 13 Elite Cardinal",
-   "of": 854,
-   "rank": 3
-  },
-  {
+   "code": "G13TRIBE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13UNITE1FL",
+   "of": 88
+  },
+  {
+   "rank": 4,
    "name": "TAMPA UNITED VBA 13 BLACK",
-   "of": 854,
-   "rank": 4
-  },
-  {
+   "code": "G13UNITE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13MHYPE1FL",
+   "of": 88
+  },
+  {
+   "rank": 5,
    "name": "Miami Hype 13U Prime",
-   "of": 854,
-   "rank": 5
-  },
-  {
+   "code": "G13MHYPE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13PINES1FL",
+   "of": 88
+  },
+  {
+   "rank": 5,
    "name": "LEGACY 13U-E DAVID",
-   "of": 854,
-   "rank": 5
-  },
-  {
+   "code": "G13PINES1FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA1FL",
+   "of": 88
+  },
+  {
+   "rank": 7,
    "name": "Top Select 13 Elite",
-   "of": 854,
-   "rank": 7
-  },
-  {
+   "code": "G13TSVBA1FL",
    "age": 13,
    "bid": "",
-   "code": "G13JTAAV1FL",
+   "of": 88
+  },
+  {
+   "rank": 8,
    "name": "Jupiter Elite 13E",
-   "of": 854,
-   "rank": 8
-  },
-  {
+   "code": "G13JTAAV1FL",
    "age": 13,
    "bid": "",
-   "code": "G13MIAVA2FL",
+   "of": 88
+  },
+  {
+   "rank": 8,
    "name": "MVA 13 Natalia",
-   "of": 854,
-   "rank": 8
-  },
-  {
+   "code": "G13MIAVA2FL",
    "age": 13,
    "bid": "",
-   "code": "G13TRIBE2FL",
+   "of": 88
+  },
+  {
+   "rank": 8,
    "name": "Tribe 13 Elite Navy",
-   "of": 854,
-   "rank": 8
-  },
-  {
+   "code": "G13TRIBE2FL",
    "age": 13,
    "bid": "",
-   "code": "G13WFIRE1FL",
+   "of": 88
+  },
+  {
+   "rank": 8,
    "name": "Wildfire 13 Elite Red Lee Ann",
-   "of": 854,
-   "rank": 8
-  },
-  {
+   "code": "G13WFIRE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13OPUVB1FL",
+   "of": 88
+  },
+  {
+   "rank": 12,
    "name": "OPU 13-1",
-   "of": 854,
-   "rank": 12
-  },
-  {
+   "code": "G13OPUVB1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 13,
+   "name": "13 ZULY NONA ELITE",
    "code": "G13SPART2FL",
-   "name": "3 ZULY NONA ELITE",
-   "of": 854,
-   "rank": 131
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13SKYLN1FL",
+   "of": 88
+  },
+  {
+   "rank": 13,
    "name": "Jax Skyline 13 Royal",
-   "of": 854,
-   "rank": 13
-  },
-  {
+   "code": "G13SKYLN1FL",
    "age": 13,
    "bid": "",
-   "code": "G13WPVCB1FL",
+   "of": 88
+  },
+  {
+   "rank": 15,
    "name": "WPVC 13 Armour Black",
-   "of": 854,
-   "rank": 15
-  },
-  {
+   "code": "G13WPVCB1FL",
    "age": 13,
    "bid": "",
-   "code": "G13VICVA1FL",
+   "of": 88
+  },
+  {
+   "rank": 16,
    "name": "VVA 13U Elite",
-   "of": 854,
-   "rank": 16
-  },
-  {
+   "code": "G13VICVA1FL",
    "age": 13,
    "bid": "",
-   "code": "G13FLUTD1FL",
+   "of": 88
+  },
+  {
+   "rank": 17,
    "name": "FTL 13U Fusion Tania",
-   "of": 854,
-   "rank": 17
-  },
-  {
+   "code": "G13FLUTD1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 18,
+   "name": "305VBC 13N Alan",
    "code": "G13THREE1FL",
-   "name": "05VBC 13N Alan",
-   "of": 854,
-   "rank": 183
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13LIGHT1FL",
+   "of": 88
+  },
+  {
+   "rank": 19,
    "name": "OVA 13 Black",
-   "of": 854,
-   "rank": 19
-  },
-  {
+   "code": "G13LIGHT1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 20,
+   "name": "407 13 Orange Adidas",
    "code": "G13FORVB1FL",
-   "name": "07 13 Orange Adidas",
-   "of": 854,
-   "rank": 204
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13MWVBC1FL",
+   "of": 88
+  },
+  {
+   "rank": 21,
    "name": "Miami Wave U13 Aqua",
-   "of": 854,
-   "rank": 21
-  },
-  {
+   "code": "G13MWVBC1FL",
    "age": 13,
    "bid": "",
-   "code": "G13TRIBE3FL",
+   "of": 88
+  },
+  {
+   "rank": 21,
    "name": "Tribe 13 Elite White",
-   "of": 854,
-   "rank": 21
-  },
-  {
+   "code": "G13TRIBE3FL",
    "age": 13,
    "bid": "",
-   "code": "G13BUFLO1FL",
+   "of": 88
+  },
+  {
+   "rank": 23,
    "name": "Buffalo Stampeders 13 1",
-   "of": 854,
-   "rank": 23
-  },
-  {
+   "code": "G13BUFLO1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 24,
+   "name": "13 HC NT Hunters Creek",
    "code": "G13HCVBA1FL",
-   "name": "3 HC NT Hunters Creek",
-   "of": 854,
-   "rank": 241
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13NMBVB1FL",
+   "of": 88
+  },
+  {
+   "rank": 25,
    "name": "NMB 13U Travel Gold Mion",
-   "of": 854,
-   "rank": 25
-  },
-  {
+   "code": "G13NMBVB1FL",
    "age": 13,
    "bid": "",
-   "code": "G13CCVVB1FL",
+   "of": 88
+  },
+  {
+   "rank": 26,
    "name": "CCVV 13 FUCHSIA",
-   "of": 854,
-   "rank": 26
-  },
-  {
+   "code": "G13CCVVB1FL",
    "age": 13,
    "bid": "",
-   "code": "G13BULLS1FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "VOLLEYBULLS 13 GOLD",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13BULLS1FL",
    "age": 13,
    "bid": "",
-   "code": "G13FLUTD2FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "FTL 13U Nuclear Esteban",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13FLUTD2FL",
    "age": 13,
    "bid": "",
-   "code": "G13MWVBC2FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "Miami Wave U13 Aqua N2",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13MWVBC2FL",
    "age": 13,
    "bid": "",
-   "code": "G13PREMR1FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "Premier 13 Lime",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13PREMR1FL",
    "age": 13,
    "bid": "",
-   "code": "G13SDOUT1FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "Sideout 13 Elite",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13SDOUT1FL",
    "age": 13,
    "bid": "",
-   "code": "G13WELLN1FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "WSA Gators 13 Elite",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13WELLN1FL",
    "age": 13,
    "bid": "",
-   "code": "G13WFIRE3FL",
+   "of": 88
+  },
+  {
+   "rank": 27,
    "name": "Wildfire 13 Premier Black Tosin",
-   "of": 854,
-   "rank": 27
-  },
-  {
+   "code": "G13WFIRE3FL",
    "age": 13,
    "bid": "",
-   "code": "G13FEVBC1FL",
+   "of": 88
+  },
+  {
+   "rank": 34,
    "name": "DME 13U Volt",
-   "of": 854,
-   "rank": 34
-  },
-  {
+   "code": "G13FEVBC1FL",
    "age": 13,
    "bid": "",
-   "code": "G13WPVCB2FL",
+   "of": 88
+  },
+  {
+   "rank": 35,
    "name": "WPVC 13 Armour Orange",
-   "of": 854,
-   "rank": 35
-  },
-  {
+   "code": "G13WPVCB2FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA2FL",
+   "of": 88
+  },
+  {
+   "rank": 36,
    "name": "Top Select 13 Top Blue",
-   "of": 854,
-   "rank": 36
-  },
-  {
+   "code": "G13TSVBA2FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 37,
+   "name": "407 13 Blue Adidas",
    "code": "G13FORVB2FL",
-   "name": "07 13 Blue Adidas",
-   "of": 854,
-   "rank": 374
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13ALLIN2FL",
+   "of": 88
+  },
+  {
+   "rank": 38,
    "name": "AVA 13 Amanda",
-   "of": 854,
-   "rank": 38
-  },
-  {
+   "code": "G13ALLIN2FL",
    "age": 13,
    "bid": "",
-   "code": "G13TKIWI1FL",
+   "of": 88
+  },
+  {
+   "rank": 38,
    "name": "TEAM Kiwi 13 Graphite",
-   "of": 854,
-   "rank": 38
-  },
-  {
+   "code": "G13TKIWI1FL",
    "age": 13,
    "bid": "",
-   "code": "G13JAXJR1FL",
+   "of": 88
+  },
+  {
+   "rank": 40,
    "name": "JJVA 13 Teal",
-   "of": 854,
-   "rank": 40
-  },
-  {
+   "code": "G13JAXJR1FL",
    "age": 13,
    "bid": "",
-   "code": "G13JOHNS1FL",
+   "of": 88
+  },
+  {
+   "rank": 41,
    "name": "SJVC 13 Blue",
-   "of": 854,
-   "rank": 41
-  },
-  {
+   "code": "G13JOHNS1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 42,
+   "name": "305VBC 13S Roberto",
    "code": "G13THREE2FL",
-   "name": "05VBC 13S Roberto",
-   "of": 854,
-   "rank": 423
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13PREPV1FL",
+   "of": 88
+  },
+  {
+   "rank": 43,
    "name": "PREP 13 BLACK JAY",
-   "of": 854,
-   "rank": 43
-  },
-  {
+   "code": "G13PREPV1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 44,
+   "name": "13 FERNANDO NONA PREMIER",
    "code": "G13SPART1FL",
-   "name": "3 FERNANDO NONA PREMIER",
-   "of": 854,
-   "rank": 441
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13MIAVA3FL",
+   "of": 88
+  },
+  {
+   "rank": 45,
    "name": "MVA 13 Oscar",
-   "of": 854,
-   "rank": 45
-  },
-  {
+   "code": "G13MIAVA3FL",
    "age": 13,
    "bid": "",
-   "code": "G13VIPER1FL",
+   "of": 88
+  },
+  {
+   "rank": 45,
    "name": "VIPERS 13 ELITE",
-   "of": 854,
-   "rank": 45
-  },
-  {
+   "code": "G13VIPER1FL",
    "age": 13,
    "bid": "",
-   "code": "G13MOMET1FL",
+   "of": 88
+  },
+  {
+   "rank": 47,
    "name": "Momentum 13 Gold",
-   "of": 854,
-   "rank": 47
-  },
-  {
+   "code": "G13MOMET1FL",
    "age": 13,
    "bid": "",
-   "code": "G13SKYLN2FL",
+   "of": 88
+  },
+  {
+   "rank": 48,
    "name": "Jax Skyline 13 Black",
-   "of": 854,
-   "rank": 48
-  },
-  {
+   "code": "G13SKYLN2FL",
    "age": 13,
    "bid": "",
-   "code": "G13HUNTR2FL",
+   "of": 88
+  },
+  {
+   "rank": 49,
    "name": "Hunter's 13U Red Travel",
-   "of": 854,
-   "rank": 49
-  },
-  {
+   "code": "G13HUNTR2FL",
    "age": 13,
    "bid": "",
-   "code": "G13FGSVA1FL",
+   "of": 88
+  },
+  {
+   "rank": 50,
    "name": "Gulfside 13U Prime",
-   "of": 854,
-   "rank": 50
-  },
-  {
+   "code": "G13FGSVA1FL",
    "age": 13,
    "bid": "",
-   "code": "G13MHYPE2FL",
+   "of": 88
+  },
+  {
+   "rank": 50,
    "name": "Miami Hype 13U Power",
-   "of": 854,
-   "rank": 50
-  },
-  {
+   "code": "G13MHYPE2FL",
    "age": 13,
    "bid": "",
-   "code": "G13PINES2FL",
+   "of": 88
+  },
+  {
+   "rank": 50,
    "name": "LEGACY 13U-E VIVIAN",
-   "of": 854,
-   "rank": 50
-  },
-  {
+   "code": "G13PINES2FL",
    "age": 13,
    "bid": "",
-   "code": "G13WELVA1FL",
+   "of": 88
+  },
+  {
+   "rank": 50,
    "name": "WVBA 13 ELITE BLACK",
-   "of": 854,
-   "rank": 50
-  },
-  {
+   "code": "G13WELVA1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 54,
+   "name": "13 Select",
    "code": "G13SUNCO1FL",
-   "name": "3 Select",
-   "of": 854,
-   "rank": 541
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13ALLIN1FL",
+   "of": 88
+  },
+  {
+   "rank": 55,
    "name": "AVA 13 Damian",
-   "of": 854,
-   "rank": 55
-  },
-  {
+   "code": "G13ALLIN1FL",
    "age": 13,
    "bid": "",
-   "code": "G13ESIVB1FL",
+   "of": 88
+  },
+  {
+   "rank": 55,
    "name": "Elite 13 National Julia",
-   "of": 854,
-   "rank": 55
-  },
-  {
+   "code": "G13ESIVB1FL",
    "age": 13,
    "bid": "",
-   "code": "G13CLBFY1FL",
+   "of": 88
+  },
+  {
+   "rank": 57,
    "name": "Palm Beach Jrs 13 1",
-   "of": 854,
-   "rank": 57
-  },
-  {
+   "code": "G13CLBFY1FL",
    "age": 13,
    "bid": "",
-   "code": "G13HTIDE1FL",
+   "of": 88
+  },
+  {
+   "rank": 57,
    "name": "High Tide 13 Elite",
-   "of": 854,
-   "rank": 57
-  },
-  {
+   "code": "G13HTIDE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13PINES3FL",
+   "of": 88
+  },
+  {
+   "rank": 57,
    "name": "LEGACY 13U-P SHANIRA",
-   "of": 854,
-   "rank": 57
-  },
-  {
+   "code": "G13PINES3FL",
    "age": 13,
    "bid": "",
-   "code": "G13WFIRE2FL",
+   "of": 88
+  },
+  {
+   "rank": 57,
    "name": "Wildfire 13 Premier Red Shane",
-   "of": 854,
-   "rank": 57
-  },
-  {
+   "code": "G13WFIRE2FL",
    "age": 13,
    "bid": "",
-   "code": "G13QUANT1FL",
+   "of": 88
+  },
+  {
+   "rank": 61,
    "name": "QVA 13 Hydrogen",
-   "of": 854,
-   "rank": 61
-  },
-  {
+   "code": "G13QUANT1FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA3FL",
+   "of": 88
+  },
+  {
+   "rank": 61,
    "name": "Top Select 13 Top White",
-   "of": 854,
-   "rank": 61
-  },
-  {
+   "code": "G13TSVBA3FL",
    "age": 13,
    "bid": "",
-   "code": "G13VIVAV4FL",
+   "of": 88
+  },
+  {
+   "rank": 63,
    "name": "Viva360VB 13",
-   "of": 854,
-   "rank": 63
-  },
-  {
+   "code": "G13VIVAV4FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 63,
+   "name": "407 13 Orange Molten",
    "code": "G13FORVB3FL",
-   "name": "07 13 Orange Molten",
-   "of": 854,
-   "rank": 634
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13JOHNS3FL",
+   "of": 88
+  },
+  {
+   "rank": 65,
    "name": "SJVC 13 White",
-   "of": 854,
-   "rank": 65
-  },
-  {
+   "code": "G13JOHNS3FL",
    "age": 13,
    "bid": "",
-   "code": "G13TAINA1FL",
+   "of": 88
+  },
+  {
+   "rank": 65,
    "name": "TVC 13U ADIDAS P",
-   "of": 854,
-   "rank": 65
-  },
-  {
+   "code": "G13TAINA1FL",
    "age": 13,
    "bid": "",
-   "code": "G13SOFLO1FL",
+   "of": 88
+  },
+  {
+   "rank": 67,
    "name": "SoFLO 13U NATIONAL",
-   "of": 854,
-   "rank": 67
-  },
-  {
+   "code": "G13SOFLO1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 68,
+   "name": "13U AVIO",
    "code": "G13FIVAI2FL",
-   "name": "3U AVIO",
-   "of": 854,
-   "rank": 681
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13LUMAD1FL",
+   "of": 88
+  },
+  {
+   "rank": 69,
    "name": "LuMaDe 13 Blue",
-   "of": 854,
-   "rank": 69
-  },
-  {
+   "code": "G13LUMAD1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 69,
+   "name": "305VBC 13R Juan Carlos",
    "code": "G13THREE4FL",
-   "name": "05VBC 13R Juan Carlos",
-   "of": 854,
-   "rank": 693
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13RISEE1FL",
+   "of": 88
+  },
+  {
+   "rank": 71,
    "name": "REVC 13U Black",
-   "of": 854,
-   "rank": 71
-  },
-  {
+   "code": "G13RISEE1FL",
    "age": 13,
    "bid": "",
-   "code": "G13DRIVN1FL",
+   "of": 88
+  },
+  {
+   "rank": 72,
    "name": "Driven 13 Teal",
-   "of": 854,
-   "rank": 72
-  },
-  {
+   "code": "G13DRIVN1FL",
    "age": 13,
    "bid": "",
-   "code": "G13TKIWI2FL",
+   "of": 88
+  },
+  {
+   "rank": 73,
    "name": "TEAM Kiwi 13 Columbia",
-   "of": 854,
-   "rank": 73
-  },
-  {
+   "code": "G13TKIWI2FL",
    "age": 13,
    "bid": "",
-   "code": "G13HONUV1FL",
+   "of": 88
+  },
+  {
+   "rank": 73,
    "name": "Honu 13 Koa",
-   "of": 854,
-   "rank": 73
-  },
-  {
+   "code": "G13HONUV1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 75,
+   "name": "305VBC 13S Rania",
    "code": "G13THREE3FL",
-   "name": "05VBC 13S Rania",
-   "of": 854,
-   "rank": 753
-  },
-  {
    "age": 13,
    "bid": "",
-   "code": "G13WFIRE4FL",
+   "of": 88
+  },
+  {
+   "rank": 75,
    "name": "Wildfire 13 Ignite Red Denise",
-   "of": 854,
-   "rank": 75
-  },
-  {
+   "code": "G13WFIRE4FL",
    "age": 13,
    "bid": "",
-   "code": "G13LIGHT2FL",
+   "of": 88
+  },
+  {
+   "rank": 77,
    "name": "OVA 13 Blue",
-   "of": 854,
-   "rank": 77
-  },
-  {
+   "code": "G13LIGHT2FL",
    "age": 13,
    "bid": "",
-   "code": "G13MWVBC3FL",
+   "of": 88
+  },
+  {
+   "rank": 78,
    "name": "Miami Wave U13 Black",
-   "of": 854,
-   "rank": 78
-  },
-  {
+   "code": "G13MWVBC3FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA5FL",
+   "of": 88
+  },
+  {
+   "rank": 79,
    "name": "Top Select 13 Select Blue",
-   "of": 854,
-   "rank": 79
-  },
-  {
+   "code": "G13TSVBA5FL",
    "age": 13,
    "bid": "",
-   "code": "G13MWVBC4FL",
+   "of": 88
+  },
+  {
+   "rank": 80,
    "name": "Miami Wave U13 Black N2",
-   "of": 854,
-   "rank": 80
-  },
-  {
+   "code": "G13MWVBC4FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA4FL",
+   "of": 88
+  },
+  {
+   "rank": 81,
    "name": "Top Select 13 Top Yellow",
-   "of": 854,
-   "rank": 81
-  },
-  {
+   "code": "G13TSVBA4FL",
    "age": 13,
    "bid": "",
-   "code": "G13PREPV2FL",
+   "of": 88
+  },
+  {
+   "rank": 82,
    "name": "PREP 13 RED DANNY",
-   "of": 854,
-   "rank": 82
-  },
-  {
+   "code": "G13PREPV2FL",
    "age": 13,
    "bid": "",
-   "code": "G13SDOUT2FL",
+   "of": 88
+  },
+  {
+   "rank": 82,
    "name": "Sideout 13 Navy",
-   "of": 854,
-   "rank": 82
-  },
-  {
+   "code": "G13SDOUT2FL",
    "age": 13,
    "bid": "",
-   "code": "G13JOHNS2FL",
+   "of": 88
+  },
+  {
+   "rank": 84,
    "name": "SJVC 13 Black",
-   "of": 854,
-   "rank": 84
-  },
-  {
+   "code": "G13JOHNS2FL",
    "age": 13,
    "bid": "",
-   "code": "G13TSVBA6FL",
+   "of": 88
+  },
+  {
+   "rank": 85,
    "name": "Top Select 13 Select White",
-   "of": 854,
-   "rank": 85
-  },
-  {
+   "code": "G13TSVBA6FL",
    "age": 13,
    "bid": "",
-   "code": "G13WFIRE5FL",
+   "of": 88
+  },
+  {
+   "rank": 85,
    "name": "Wildfire 13 Ignite Black Maria",
-   "of": 854,
-   "rank": 85
-  },
-  {
+   "code": "G13WFIRE5FL",
    "age": 13,
    "bid": "",
-   "code": "G13ILAND1FL",
+   "of": 88
+  },
+  {
+   "rank": 85,
    "name": "IEV 13 Navy",
-   "of": 854,
-   "rank": 85
-  },
-  {
+   "code": "G13ILAND1FL",
    "age": 13,
    "bid": "",
+   "of": 88
+  },
+  {
+   "rank": 85,
+   "name": "407 13 Blue Molten",
    "code": "G13FORVB4FL",
-   "name": "07 13 Blue Molten",
-   "of": 854,
-   "rank": 854
+   "age": 13,
+   "bid": "",
+   "of": 88
   },
   {
-   "age": 12,
-   "bid": "",
-   "code": "G12MIAVA1FL",
+   "rank": 1,
    "name": "MVA 12 Dayanna",
-   "of": 624,
-   "rank": 1
-  },
-  {
+   "code": "G12MIAVA1FL",
    "age": 12,
    "bid": "",
-   "code": "G12TSVBA1FL",
+   "of": 63
+  },
+  {
+   "rank": 2,
    "name": "Top Select 12 Elite",
-   "of": 624,
-   "rank": 2
-  },
-  {
+   "code": "G12TSVBA1FL",
    "age": 12,
    "bid": "",
-   "code": "G12JTAAV1FL",
+   "of": 63
+  },
+  {
+   "rank": 3,
    "name": "Jupiter Elite 12E",
-   "of": 624,
-   "rank": 3
-  },
-  {
+   "code": "G12JTAAV1FL",
    "age": 12,
    "bid": "",
-   "code": "G12TRIBE1FL",
+   "of": 63
+  },
+  {
+   "rank": 4,
    "name": "Tribe 12 Elite Cardinal",
-   "of": 624,
-   "rank": 4
-  },
-  {
+   "code": "G12TRIBE1FL",
    "age": 12,
    "bid": "",
-   "code": "G12MHYPE1FL",
+   "of": 63
+  },
+  {
+   "rank": 5,
    "name": "Miami Hype 12U Power",
-   "of": 624,
-   "rank": 5
-  },
-  {
+   "code": "G12MHYPE1FL",
    "age": 12,
    "bid": "",
-   "code": "G12GJVBC1FL",
+   "of": 63
+  },
+  {
+   "rank": 6,
    "name": "GJ 12 ADIDAS",
-   "of": 624,
-   "rank": 6
-  },
-  {
+   "code": "G12GJVBC1FL",
    "age": 12,
    "bid": "",
-   "code": "G12THREE1FL",
+   "of": 63
+  },
+  {
+   "rank": 7,
    "name": "305VBC 12N Christian",
-   "of": 624,
-   "rank": 7
-  },
-  {
+   "code": "G12THREE1FL",
    "age": 12,
    "bid": "",
-   "code": "G12WPVCB1FL",
+   "of": 63
+  },
+  {
+   "rank": 8,
    "name": "WPVC 12 Armour Black",
-   "of": 624,
-   "rank": 8
-  },
-  {
+   "code": "G12WPVCB1FL",
    "age": 12,
    "bid": "",
-   "code": "G12MIAVA2FL",
+   "of": 63
+  },
+  {
+   "rank": 9,
    "name": "MVA 12 Daniella",
-   "of": 624,
-   "rank": 9
-  },
-  {
+   "code": "G12MIAVA2FL",
    "age": 12,
    "bid": "",
-   "code": "G12MWVBC1FL",
+   "of": 63
+  },
+  {
+   "rank": 10,
    "name": "Miami Wave U12 Aqua",
-   "of": 624,
-   "rank": 10
-  },
-  {
+   "code": "G12MWVBC1FL",
    "age": 12,
    "bid": "",
-   "code": "G12OPUVB1FL",
+   "of": 63
+  },
+  {
+   "rank": 11,
    "name": "OPU 12-1",
-   "of": 624,
-   "rank": 11
-  },
-  {
+   "code": "G12OPUVB1FL",
    "age": 12,
    "bid": "",
-   "code": "G12SDOUT1FL",
+   "of": 63
+  },
+  {
+   "rank": 12,
    "name": "Sideout 12 Elite",
-   "of": 624,
-   "rank": 12
-  },
-  {
+   "code": "G12SDOUT1FL",
    "age": 12,
    "bid": "",
+   "of": 63
+  },
+  {
+   "rank": 13,
+   "name": "407 12 Orange Adidas",
    "code": "G12FORVB1FL",
-   "name": "07 12 Orange Adidas",
-   "of": 624,
-   "rank": 134
-  },
-  {
    "age": 12,
    "bid": "",
-   "code": "G12LIGHT1FL",
+   "of": 63
+  },
+  {
+   "rank": 14,
    "name": "OVA 12 Black",
-   "of": 624,
-   "rank": 14
-  },
-  {
+   "code": "G12LIGHT1FL",
    "age": 12,
    "bid": "",
-   "code": "G12GARDN1FL",
+   "of": 63
+  },
+  {
+   "rank": 15,
    "name": "WGVC 12 1 ELITE EMILIO",
-   "of": 624,
-   "rank": 15
-  },
-  {
+   "code": "G12GARDN1FL",
    "age": 12,
    "bid": "",
-   "code": "G12FGSVA1FL",
+   "of": 63
+  },
+  {
+   "rank": 16,
    "name": "Gulfside 12U Prime",
-   "of": 624,
-   "rank": 16
-  },
-  {
+   "code": "G12FGSVA1FL",
    "age": 12,
    "bid": "",
-   "code": "G12FLUTD1FL",
+   "of": 63
+  },
+  {
+   "rank": 16,
    "name": "FTL 12U Nuclear Kayla H.",
-   "of": 624,
-   "rank": 16
-  },
-  {
+   "code": "G12FLUTD1FL",
    "age": 12,
    "bid": "",
-   "code": "G12HUNTR1FL",
+   "of": 63
+  },
+  {
+   "rank": 18,
    "name": "Hunter's 12U Red Travel",
-   "of": 624,
-   "rank": 18
-  },
-  {
+   "code": "G12HUNTR1FL",
    "age": 12,
    "bid": "",
-   "code": "G12SKYLN2FL",
+   "of": 63
+  },
+  {
+   "rank": 18,
    "name": "Jax Skyline 12 Black",
-   "of": 624,
-   "rank": 18
-  },
-  {
+   "code": "G12SKYLN2FL",
    "age": 12,
    "bid": "",
-   "code": "G12RULUV1FL",
+   "of": 63
+  },
+  {
+   "rank": 20,
    "name": "RULU 12 PREMIER",
-   "of": 624,
-   "rank": 20
-  },
-  {
+   "code": "G12RULUV1FL",
    "age": 12,
    "bid": "",
-   "code": "G12MOMET1FL",
+   "of": 63
+  },
+  {
+   "rank": 21,
    "name": "Momentum 12 Gold",
-   "of": 624,
-   "rank": 21
-  },
-  {
+   "code": "G12MOMET1FL",
    "age": 12,
    "bid": "",
-   "code": "G12TSVBA2FL",
+   "of": 63
+  },
+  {
+   "rank": 21,
    "name": "Top Select 12 Top Blue",
-   "of": 624,
-   "rank": 21
-  },
-  {
+   "code": "G12TSVBA2FL",
    "age": 12,
    "bid": "",
+   "of": 63
+  },
+  {
+   "rank": 23,
+   "name": "12U DAPH",
    "code": "G12FIVAI3FL",
-   "name": "2U DAPH",
-   "of": 624,
-   "rank": 231
-  },
-  {
    "age": 12,
    "bid": "",
-   "code": "G12FLUTD2FL",
+   "of": 63
+  },
+  {
+   "rank": 23,
    "name": "FTL 12U Nuclear Fernanda",
-   "of": 624,
-   "rank": 23
-  },
-  {
+   "code": "G12FLUTD2FL",
    "age": 12,
    "bid": "",
-   "code": "G12MWVBC2FL",
+   "of": 63
+  },
+  {
+   "rank": 23,
    "name": "Miami Wave U12 Teal",
-   "of": 624,
-   "rank": 23
-  },
-  {
+   "code": "G12MWVBC2FL",
    "age": 12,
    "bid": "",
-   "code": "G12PINES1FL",
+   "of": 63
+  },
+  {
+   "rank": 23,
    "name": "LEGACY 12U-P DAVIONA",
-   "of": 624,
-   "rank": 23
-  },
-  {
+   "code": "G12PINES1FL",
    "age": 12,
    "bid": "",
-   "code": "G12BUFLO1FL",
+   "of": 63
+  },
+  {
+   "rank": 27,
    "name": "Buffalo Stampeders 12 1",
-   "of": 624,
-   "rank": 27
-  },
-  {
+   "code": "G12BUFLO1FL",
    "age": 12,
    "bid": "",
-   "code": "G12CCVVB1FL",
+   "of": 63
+  },
+  {
+   "rank": 27,
    "name": "CCVV 12 FUCHSIA",
-   "of": 624,
-   "rank": 27
-  },
-  {
+   "code": "G12CCVVB1FL",
    "age": 12,
    "bid": "",
-   "code": "G12JAXJR1FL",
+   "of": 63
+  },
+  {
+   "rank": 29,
    "name": "JJVA 12 Teal",
-   "of": 624,
-   "rank": 29
-  },
-  {
+   "code": "G12JAXJR1FL",
    "age": 12,
    "bid": "",
-   "code": "G12TSVBA3FL",
+   "of": 63
+  },
+  {
+   "rank": 29,
    "name": "Top Select 12 Top White",
-   "of": 624,
-   "rank": 29
-  },
-  {
+   "code": "G12TSVBA3FL",
    "age": 12,
    "bid": "",
-   "code": "G12WELVA2FL",
+   "of": 63
+  },
+  {
+   "rank": 29,
    "name": "WVBA 12 ELITE PURPLE",
-   "of": 624,
-   "rank": 29
-  },
-  {
+   "code": "G12WELVA2FL",
    "age": 12,
    "bid": "",
-   "code": "G12JTAAV2FL",
+   "of": 63
+  },
+  {
+   "rank": 32,
    "name": "Jupiter Elite 12 Regional",
-   "of": 624,
-   "rank": 32
-  },
-  {
+   "code": "G12JTAAV2FL",
    "age": 12,
    "bid": "",
-   "code": "G12WFIRE1FL",
+   "of": 63
+  },
+  {
+   "rank": 33,
    "name": "Wildfire 12 Premier Red Isa",
-   "of": 624,
-   "rank": 33
-  },
-  {
+   "code": "G12WFIRE1FL",
    "age": 12,
    "bid": "",
-   "code": "G12WFIRE2FL",
+   "of": 63
+  },
+  {
+   "rank": 33,
    "name": "Wildfire 12 Premier Black Ata/Steven",
-   "of": 624,
-   "rank": 33
-  },
-  {
+   "code": "G12WFIRE2FL",
    "age": 12,
    "bid": "",
-   "code": "G12DRIVN1FL",
+   "of": 63
+  },
+  {
+   "rank": 35,
    "name": "Driven 12 Teal",
-   "of": 624,
-   "rank": 35
-  },
-  {
+   "code": "G12DRIVN1FL",
    "age": 12,
    "bid": "",
-   "code": "G12QUANT1FL",
+   "of": 63
+  },
+  {
+   "rank": 35,
    "name": "QVA 12 Hydrogen",
-   "of": 624,
-   "rank": 35
-  },
-  {
+   "code": "G12QUANT1FL",
    "age": 12,
    "bid": "",
-   "code": "G12VIPER1FL",
+   "of": 63
+  },
+  {
+   "rank": 37,
    "name": "VIPERS 12 ELITE",
-   "of": 624,
-   "rank": 37
-  },
-  {
+   "code": "G12VIPER1FL",
    "age": 12,
    "bid": "",
-   "code": "G12FEVBC1FL",
+   "of": 63
+  },
+  {
+   "rank": 38,
    "name": "DME 12U Volt",
-   "of": 624,
-   "rank": 38
-  },
-  {
+   "code": "G12FEVBC1FL",
    "age": 12,
    "bid": "",
-   "code": "G12QVAPO1FL",
+   "of": 63
+  },
+  {
+   "rank": 38,
    "name": "QVA PO 12u Hydrogen",
-   "of": 624,
-   "rank": 38
-  },
-  {
+   "code": "G12QVAPO1FL",
    "age": 12,
    "bid": "",
-   "code": "G12PINES2FL",
+   "of": 63
+  },
+  {
+   "rank": 40,
    "name": "LEGACY 12U-P CARLOS",
-   "of": 624,
-   "rank": 40
-  },
-  {
+   "code": "G12PINES2FL",
    "age": 12,
    "bid": "",
-   "code": "G12TKIWI1FL",
+   "of": 63
+  },
+  {
+   "rank": 40,
    "name": "TEAM Kiwi 12 Graphite",
-   "of": 624,
-   "rank": 40
-  },
-  {
+   "code": "G12TKIWI1FL",
    "age": 12,
    "bid": "",
+   "of": 63
+  },
+  {
+   "rank": 40,
+   "name": "407 12 Orange Elite",
    "code": "G12FORVB2FL",
-   "name": "07 12 Orange Elite",
-   "of": 624,
-   "rank": 404
-  },
-  {
    "age": 12,
    "bid": "",
-   "code": "G12HTIDE1FL",
+   "of": 63
+  },
+  {
+   "rank": 43,
    "name": "High Tide 12 Elite",
-   "of": 624,
-   "rank": 43
-  },
-  {
+   "code": "G12HTIDE1FL",
    "age": 12,
    "bid": "",
-   "code": "G12NMBVB2FL",
+   "of": 63
+  },
+  {
+   "rank": 43,
    "name": "NMB 12U Travel Blue Chema",
-   "of": 624,
-   "rank": 43
-  },
-  {
+   "code": "G12NMBVB2FL",
    "age": 12,
    "bid": "",
-   "code": "G12ESIVB1FL",
+   "of": 63
+  },
+  {
+   "rank": 45,
    "name": "Elite 12 National Angie",
-   "of": 624,
-   "rank": 45
-  },
-  {
+   "code": "G12ESIVB1FL",
    "age": 12,
    "bid": "",
-   "code": "G12WPVCB2FL",
+   "of": 63
+  },
+  {
+   "rank": 45,
    "name": "WPVC 12 Armour Orange",
-   "of": 624,
-   "rank": 45
-  },
-  {
+   "code": "G12WPVCB2FL",
    "age": 12,
    "bid": "",
-   "code": "G12FGSVA2FL",
+   "of": 63
+  },
+  {
+   "rank": 47,
    "name": "Gulfside 12U Elite",
-   "of": 624,
-   "rank": 47
-  },
-  {
+   "code": "G12FGSVA2FL",
    "age": 12,
    "bid": "",
-   "code": "G12JOHNS1FL",
+   "of": 63
+  },
+  {
+   "rank": 48,
    "name": "SJVC 12 Blue",
-   "of": 624,
-   "rank": 48
-  },
-  {
+   "code": "G12JOHNS1FL",
    "age": 12,
    "bid": "",
-   "code": "G12LIGHT2FL",
+   "of": 63
+  },
+  {
+   "rank": 48,
    "name": "OVA 12 Blue Stevie",
-   "of": 624,
-   "rank": 48
-  },
-  {
+   "code": "G12LIGHT2FL",
    "age": 12,
    "bid": "",
-   "code": "G12SDOUT2FL",
+   "of": 63
+  },
+  {
+   "rank": 50,
    "name": "Sideout 12 Elite-2",
-   "of": 624,
-   "rank": 50
-  },
-  {
+   "code": "G12SDOUT2FL",
    "age": 12,
    "bid": "",
-   "code": "G12EVISN1FL",
+   "of": 63
+  },
+  {
+   "rank": 51,
    "name": "Elite Vision 12 1",
-   "of": 624,
-   "rank": 51
-  },
-  {
+   "code": "G12EVISN1FL",
    "age": 12,
    "bid": "",
-   "code": "G12MWVBC3FL",
+   "of": 63
+  },
+  {
+   "rank": 51,
    "name": "Miami Wave U12 Black",
-   "of": 624,
-   "rank": 51
-  },
-  {
+   "code": "G12MWVBC3FL",
    "age": 12,
    "bid": "",
-   "code": "G12SKYLN1FL",
+   "of": 63
+  },
+  {
+   "rank": 51,
    "name": "Jax Skyline 12 Royal",
-   "of": 624,
-   "rank": 51
-  },
-  {
+   "code": "G12SKYLN1FL",
    "age": 12,
    "bid": "",
-   "code": "G12JOHNS2FL",
+   "of": 63
+  },
+  {
+   "rank": 54,
    "name": "SJVC 12 Black",
-   "of": 624,
-   "rank": 54
-  },
-  {
+   "code": "G12JOHNS2FL",
    "age": 12,
    "bid": "",
-   "code": "G12LIGHT3FL",
+   "of": 63
+  },
+  {
+   "rank": 54,
    "name": "OVA 12 Blue Madi",
-   "of": 624,
-   "rank": 54
-  },
-  {
+   "code": "G12LIGHT3FL",
    "age": 12,
    "bid": "",
-   "code": "G12SDOUT3FL",
+   "of": 63
+  },
+  {
+   "rank": 56,
    "name": "Sideout 12 Navy",
-   "of": 624,
-   "rank": 56
-  },
-  {
+   "code": "G12SDOUT3FL",
    "age": 12,
    "bid": "",
-   "code": "G12ATOMV2FL",
+   "of": 63
+  },
+  {
+   "rank": 57,
    "name": "ATOM 12 RED",
-   "of": 624,
-   "rank": 57
-  },
-  {
+   "code": "G12ATOMV2FL",
    "age": 12,
    "bid": "",
+   "of": 63
+  },
+  {
+   "rank": 58,
+   "name": "305VBC 12R Roberto",
    "code": "G12THREE2FL",
-   "name": "05VBC 12R Roberto",
-   "of": 624,
-   "rank": 583
-  },
-  {
    "age": 12,
    "bid": "",
-   "code": "G12JOHNS3FL",
+   "of": 63
+  },
+  {
+   "rank": 59,
    "name": "SJVC 12 White",
-   "of": 624,
-   "rank": 59
-  },
-  {
+   "code": "G12JOHNS3FL",
    "age": 12,
    "bid": "",
-   "code": "G12BULLS2FL",
+   "of": 63
+  },
+  {
+   "rank": 60,
    "name": "VOLLEYBULLS 12 GOLD",
-   "of": 624,
-   "rank": 60
-  },
-  {
+   "code": "G12BULLS2FL",
    "age": 12,
    "bid": "",
-   "code": "G12MWVBC4FL",
+   "of": 63
+  },
+  {
+   "rank": 60,
    "name": "Miami Wave U12 Black N2",
-   "of": 624,
-   "rank": 60
-  },
-  {
+   "code": "G12MWVBC4FL",
    "age": 12,
    "bid": "",
-   "code": "G12JOHNS4FL",
+   "of": 63
+  },
+  {
+   "rank": 62,
    "name": "SJVC 12 Pink",
-   "of": 624,
-   "rank": 62
-  },
-  {
+   "code": "G12JOHNS4FL",
    "age": 12,
    "bid": "",
+   "of": 63
+  },
+  {
+   "rank": 62,
+   "name": "407 12 Blue Elite",
    "code": "G12FORVB7FL",
-   "name": "07 12 Blue Elite",
-   "of": 624,
-   "rank": 624
+   "age": 12,
+   "bid": "",
+   "of": 63
   },
   {
-   "age": 11,
-   "bid": "",
-   "code": "G11FGSVA1FL",
+   "rank": 1,
    "name": "Gulfside 11U Prime",
-   "of": 194,
-   "rank": 1
-  },
-  {
+   "code": "G11FGSVA1FL",
    "age": 11,
    "bid": "",
-   "code": "G11TSVBA1FL",
+   "of": 32
+  },
+  {
+   "rank": 2,
    "name": "Top Select 11 Elite",
-   "of": 194,
-   "rank": 2
-  },
-  {
+   "code": "G11TSVBA1FL",
    "age": 11,
    "bid": "",
-   "code": "G11THREE1FL",
+   "of": 32
+  },
+  {
+   "rank": 3,
    "name": "305VBC 11S Pedro",
-   "of": 194,
-   "rank": 3
-  },
-  {
+   "code": "G11THREE1FL",
    "age": 11,
    "bid": "",
-   "code": "G11DRIVN1FL",
+   "of": 32
+  },
+  {
+   "rank": 4,
    "name": "Driven 11 Teal",
-   "of": 194,
-   "rank": 4
-  },
-  {
+   "code": "G11DRIVN1FL",
    "age": 11,
    "bid": "",
-   "code": "G11FLUTD1FL",
+   "of": 32
+  },
+  {
+   "rank": 5,
    "name": "FTL 11U Fusion Gaby",
-   "of": 194,
-   "rank": 5
-  },
-  {
+   "code": "G11FLUTD1FL",
    "age": 11,
    "bid": "",
-   "code": "G11JTAAV1FL",
+   "of": 32
+  },
+  {
+   "rank": 5,
    "name": "Jupiter Elite 11E",
-   "of": 194,
-   "rank": 5
-  },
-  {
+   "code": "G11JTAAV1FL",
    "age": 11,
    "bid": "",
-   "code": "G11FORVB1FL",
+   "of": 32
+  },
+  {
+   "rank": 7,
    "name": "407 11 Orange Molten",
-   "of": 194,
-   "rank": 7
-  },
-  {
+   "code": "G11FORVB1FL",
    "age": 11,
    "bid": "",
-   "code": "G11SPART1FL",
+   "of": 32
+  },
+  {
+   "rank": 8,
    "name": "11 WILLIE NONA JR",
-   "of": 194,
-   "rank": 8
-  },
-  {
+   "code": "G11SPART1FL",
    "age": 11,
    "bid": "",
-   "code": "G11SEEDS1FL",
+   "of": 32
+  },
+  {
+   "rank": 9,
    "name": "LSV Oranges 11/12U",
-   "of": 194,
-   "rank": 9
-  },
-  {
+   "code": "G11SEEDS1FL",
    "age": 11,
    "bid": "",
-   "code": "G11MWVBC1FL",
+   "of": 32
+  },
+  {
+   "rank": 10,
    "name": "Miami Wave U11 Teal",
-   "of": 194,
-   "rank": 10
-  },
-  {
+   "code": "G11MWVBC1FL",
    "age": 11,
    "bid": "",
-   "code": "G11SDOUT1FL",
+   "of": 32
+  },
+  {
+   "rank": 10,
    "name": "Sideout 11 Elite",
-   "of": 194,
-   "rank": 10
-  },
-  {
+   "code": "G11SDOUT1FL",
    "age": 11,
    "bid": "",
-   "code": "G11VIPER1FL",
+   "of": 32
+  },
+  {
+   "rank": 10,
    "name": "VIPERS 11 ELITE",
-   "of": 194,
-   "rank": 10
-  },
-  {
+   "code": "G11VIPER1FL",
    "age": 11,
    "bid": "",
-   "code": "G11RULUV1FL",
+   "of": 32
+  },
+  {
+   "rank": 13,
    "name": "RULU 11 PREMIER",
-   "of": 194,
-   "rank": 13
-  },
-  {
+   "code": "G11RULUV1FL",
    "age": 11,
    "bid": "",
-   "code": "G11LIGHT1FL",
+   "of": 32
+  },
+  {
+   "rank": 14,
    "name": "OVA 11 Black",
-   "of": 194,
-   "rank": 14
-  },
-  {
+   "code": "G11LIGHT1FL",
    "age": 11,
    "bid": "",
-   "code": "G11WPVCB1FL",
+   "of": 32
+  },
+  {
+   "rank": 14,
    "name": "WPVC 11 Armour Black",
-   "of": 194,
-   "rank": 14
-  },
-  {
+   "code": "G11WPVCB1FL",
    "age": 11,
    "bid": "",
-   "code": "G11SEEDS2FL",
+   "of": 32
+  },
+  {
+   "rank": 16,
    "name": "LSV Berries 11U",
-   "of": 194,
-   "rank": 16
-  },
-  {
+   "code": "G11SEEDS2FL",
    "age": 11,
    "bid": "",
-   "code": "G11OPUVB1FL",
+   "of": 32
+  },
+  {
+   "rank": 17,
    "name": "OPU 11-1",
-   "of": 194,
-   "rank": 17
-  },
-  {
+   "code": "G11OPUVB1FL",
    "age": 11,
    "bid": "",
-   "code": "G11FGSVA2FL",
+   "of": 32
+  },
+  {
+   "rank": 18,
    "name": "Gulfside 11U Select",
-   "of": 194,
-   "rank": 18
-  },
-  {
+   "code": "G11FGSVA2FL",
    "age": 11,
    "bid": "",
-   "code": "G11ALLIN1FL",
+   "of": 32
+  },
+  {
+   "rank": 19,
    "name": "AVA 11 Damian",
-   "of": 194,
-   "rank": 19
-  },
-  {
+   "code": "G11ALLIN1FL",
    "age": 11,
    "bid": "",
+   "of": 32
+  },
+  {
+   "rank": 19,
+   "name": "407 11 Blue Molten",
    "code": "G11FORVB2FL",
-   "name": "07 11 Blue Molten",
-   "of": 194,
-   "rank": 194
-  },
-  {
    "age": 11,
    "bid": "",
-   "code": "G11TKIWI1FL",
+   "of": 32
+  },
+  {
+   "rank": 19,
    "name": "TEAM Kiwi 11 Graphite",
-   "of": 194,
-   "rank": 19
-  },
-  {
+   "code": "G11TKIWI1FL",
    "age": 11,
    "bid": "",
-   "code": "G11BULLS1FL",
+   "of": 32
+  },
+  {
+   "rank": 22,
    "name": "VOLLEYBULLS 11 GOLD",
-   "of": 194,
-   "rank": 22
-  },
-  {
+   "code": "G11BULLS1FL",
    "age": 11,
    "bid": "",
-   "code": "G11MHYPE1FL",
+   "of": 32
+  },
+  {
+   "rank": 22,
    "name": "Miami Hype 11U Premier",
-   "of": 194,
-   "rank": 22
-  },
-  {
+   "code": "G11MHYPE1FL",
    "age": 11,
    "bid": "",
-   "code": "G11BUFLO1FL",
+   "of": 32
+  },
+  {
+   "rank": 24,
    "name": "Buffalo Stampeders 11 1",
-   "of": 194,
-   "rank": 24
-  },
-  {
+   "code": "G11BUFLO1FL",
    "age": 11,
    "bid": "",
-   "code": "G11SKYLN1FL",
+   "of": 32
+  },
+  {
+   "rank": 25,
    "name": "Jax Skyline 11 Royal",
-   "of": 194,
-   "rank": 25
-  },
-  {
+   "code": "G11SKYLN1FL",
    "age": 11,
    "bid": "",
-   "code": "G11WFIRE1FL",
+   "of": 32
+  },
+  {
+   "rank": 26,
    "name": "Wildfire 11 Premier Red Zoe",
-   "of": 194,
-   "rank": 26
-  },
-  {
+   "code": "G11WFIRE1FL",
    "age": 11,
    "bid": "",
-   "code": "G11TSVBA2FL",
+   "of": 32
+  },
+  {
+   "rank": 27,
    "name": "Top Select 11 Top",
-   "of": 194,
-   "rank": 27
-  },
-  {
+   "code": "G11TSVBA2FL",
    "age": 11,
    "bid": "",
-   "code": "G11FLUTD2FL",
+   "of": 32
+  },
+  {
+   "rank": 28,
    "name": "FTL 11U Nuclear Julissa",
-   "of": 194,
-   "rank": 28
-  },
-  {
+   "code": "G11FLUTD2FL",
    "age": 11,
    "bid": "",
-   "code": "G11JOHNS1FL",
+   "of": 32
+  },
+  {
+   "rank": 29,
    "name": "SJVC 11 Blue",
-   "of": 194,
-   "rank": 29
-  },
-  {
+   "code": "G11JOHNS1FL",
    "age": 11,
    "bid": "",
-   "code": "G11HTIDE1FL",
+   "of": 32
+  },
+  {
+   "rank": 30,
    "name": "High Tide 10/11 Regional",
-   "of": 194,
-   "rank": 30
-  },
-  {
+   "code": "G11HTIDE1FL",
    "age": 11,
    "bid": "",
-   "code": "G11JOHNS2FL",
+   "of": 32
+  },
+  {
+   "rank": 31,
    "name": "SJVC 11 Black",
-   "of": 194,
-   "rank": 31
-  },
-  {
+   "code": "G11JOHNS2FL",
    "age": 11,
    "bid": "",
-   "code": "G11VIVAV4FL",
+   "of": 32
+  },
+  {
+   "rank": 31,
    "name": "Viva360VB 11",
-   "of": 194,
-   "rank": 31
+   "code": "G11VIVAV4FL",
+   "age": 11,
+   "bid": "",
+   "of": 32
   },
   {
-   "age": 10,
-   "bid": "",
-   "code": "G10GARDN2FL",
+   "rank": 1,
    "name": "WGVC NATIONAL 10 2",
-   "of": 10,
-   "rank": 1
-  },
-  {
+   "code": "G10GARDN2FL",
    "age": 10,
    "bid": "",
-   "code": "G10SEEDS1FL",
+   "of": 10
+  },
+  {
+   "rank": 2,
    "name": "LSV Lemons 10/11U",
-   "of": 10,
-   "rank": 2
-  },
-  {
+   "code": "G10SEEDS1FL",
    "age": 10,
    "bid": "",
-   "code": "G10TSVBA1FL",
+   "of": 10
+  },
+  {
+   "rank": 3,
    "name": "Top Select 10 Elite",
-   "of": 10,
-   "rank": 3
-  },
-  {
+   "code": "G10TSVBA1FL",
    "age": 10,
    "bid": "",
-   "code": "G10CAPCO1FL",
+   "of": 10
+  },
+  {
+   "rank": 3,
    "name": "Cape Coast 10 Explorer Green",
-   "of": 10,
-   "rank": 3
-  },
-  {
+   "code": "G10CAPCO1FL",
    "age": 10,
    "bid": "",
-   "code": "G10ALLIN1FL",
+   "of": 10
+  },
+  {
+   "rank": 5,
    "name": "AVA 10 G",
-   "of": 10,
-   "rank": 5
-  },
-  {
+   "code": "G10ALLIN1FL",
    "age": 10,
    "bid": "",
-   "code": "G10BUFLO1FL",
+   "of": 10
+  },
+  {
+   "rank": 6,
    "name": "Buffalo Stampeders 10 1",
-   "of": 10,
-   "rank": 6
-  },
-  {
+   "code": "G10BUFLO1FL",
    "age": 10,
    "bid": "",
-   "code": "G10OPUVB1FL",
+   "of": 10
+  },
+  {
+   "rank": 7,
    "name": "OPU 10-1",
-   "of": 10,
-   "rank": 7
-  },
-  {
+   "code": "G10OPUVB1FL",
    "age": 10,
    "bid": "",
-   "code": "G10FORVB1FL",
+   "of": 10
+  },
+  {
+   "rank": 7,
    "name": "407 10 Orange Elite",
-   "of": 10,
-   "rank": 7
-  },
-  {
+   "code": "G10FORVB1FL",
    "age": 10,
    "bid": "",
-   "code": "G10BULLS1FL",
+   "of": 10
+  },
+  {
+   "rank": 9,
    "name": "VOLLEYBULLS 10 GOLD",
-   "of": 10,
-   "rank": 9
-  },
-  {
+   "code": "G10BULLS1FL",
    "age": 10,
    "bid": "",
-   "code": "G10CAPCO2FL",
+   "of": 10
+  },
+  {
+   "rank": 10,
    "name": "Cape Coast 10 Explorer Blue",
-   "of": 10,
-   "rank": 10
+   "code": "G10CAPCO2FL",
+   "age": 10,
+   "bid": "",
+   "of": 10
   }
  ],
  "date": "12/17",
@@ -5870,7 +5886,7 @@
    "bid": "",
    "code": "G11TSVBA1FL",
    "name": "Top Select 11 Elite",
-   "of": 194,
+   "of": 32,
    "rank": 2
   },
   "top select 11 top": {
@@ -5878,7 +5894,7 @@
    "bid": "",
    "code": "G11TSVBA2FL",
    "name": "Top Select 11 Top",
-   "of": 194,
+   "of": 32,
    "rank": 27
   },
   "top select 12 elite": {
@@ -5886,7 +5902,7 @@
    "bid": "",
    "code": "G12TSVBA1FL",
    "name": "Top Select 12 Elite",
-   "of": 624,
+   "of": 63,
    "rank": 2
   },
   "top select 12 top blue": {
@@ -5894,7 +5910,7 @@
    "bid": "",
    "code": "G12TSVBA2FL",
    "name": "Top Select 12 Top Blue",
-   "of": 624,
+   "of": 63,
    "rank": 21
   },
   "top select 12 top white": {
@@ -5902,7 +5918,7 @@
    "bid": "",
    "code": "G12TSVBA3FL",
    "name": "Top Select 12 Top White",
-   "of": 624,
+   "of": 63,
    "rank": 29
   },
   "top select 13 elite": {
@@ -5910,7 +5926,7 @@
    "bid": "",
    "code": "G13TSVBA1FL",
    "name": "Top Select 13 Elite",
-   "of": 854,
+   "of": 88,
    "rank": 7
   },
   "top select 13 select blue": {
@@ -5918,7 +5934,7 @@
    "bid": "",
    "code": "G13TSVBA5FL",
    "name": "Top Select 13 Select Blue",
-   "of": 854,
+   "of": 88,
    "rank": 79
   },
   "top select 13 select white": {
@@ -5926,7 +5942,7 @@
    "bid": "",
    "code": "G13TSVBA6FL",
    "name": "Top Select 13 Select White",
-   "of": 854,
+   "of": 88,
    "rank": 85
   },
   "top select 13 top blue": {
@@ -5934,7 +5950,7 @@
    "bid": "",
    "code": "G13TSVBA2FL",
    "name": "Top Select 13 Top Blue",
-   "of": 854,
+   "of": 88,
    "rank": 36
   },
   "top select 13 top white": {
@@ -5942,7 +5958,7 @@
    "bid": "",
    "code": "G13TSVBA3FL",
    "name": "Top Select 13 Top White",
-   "of": 854,
+   "of": 88,
    "rank": 61
   },
   "top select 13 top yellow": {
@@ -5950,7 +5966,7 @@
    "bid": "",
    "code": "G13TSVBA4FL",
    "name": "Top Select 13 Top Yellow",
-   "of": 854,
+   "of": 88,
    "rank": 81
   },
   "top select 14 elite": {
@@ -5958,7 +5974,7 @@
    "bid": "",
    "code": "G14TSVBA1FL",
    "name": "Top Select 14 Elite",
-   "of": 884,
+   "of": 125,
    "rank": 7
   },
   "top select 14 select": {
@@ -5966,7 +5982,7 @@
    "bid": "",
    "code": "G14TSVBA5FL",
    "name": "Top Select 14 Select",
-   "of": 884,
+   "of": 125,
    "rank": 89
   },
   "top select 14 top blue": {
@@ -5974,7 +5990,7 @@
    "bid": "",
    "code": "G14TSVBA2FL",
    "name": "Top Select 14 Top Blue",
-   "of": 884,
+   "of": 125,
    "rank": 28
   },
   "top select 14 top white": {
@@ -5982,7 +5998,7 @@
    "bid": "",
    "code": "G14TSVBA3FL",
    "name": "Top Select 14 Top White",
-   "of": 884,
+   "of": 125,
    "rank": 29
   },
   "top select 14 top yellow": {
@@ -5990,7 +6006,7 @@
    "bid": "",
    "code": "G14TSVBA4FL",
    "name": "Top Select 14 Top Yellow",
-   "of": 884,
+   "of": 125,
    "rank": 80
   },
   "top select 15 elite": {
@@ -5998,7 +6014,7 @@
    "bid": "",
    "code": "G15TSVBA1FL",
    "name": "Top Select 15 Elite",
-   "of": 981,
+   "of": 148,
    "rank": 2
   },
   "top select 15 top blue": {
@@ -6006,7 +6022,7 @@
    "bid": "",
    "code": "G15TSVBA2FL",
    "name": "Top Select 15 Top Blue",
-   "of": 981,
+   "of": 148,
    "rank": 34
   },
   "top select 15 top royal": {
@@ -6014,7 +6030,7 @@
    "bid": "",
    "code": "G15TSVBA5FL",
    "name": "Top Select 15 Top Royal",
-   "of": 981,
+   "of": 148,
    "rank": 140
   },
   "top select 15 top white": {
@@ -6022,7 +6038,7 @@
    "bid": "",
    "code": "G15TSVBA3FL",
    "name": "Top Select 15 Top White",
-   "of": 981,
+   "of": 148,
    "rank": 48
   },
   "top select 15 top yellow": {
@@ -6030,7 +6046,7 @@
    "bid": "",
    "code": "G15TSVBA4FL",
    "name": "Top Select 15 Top Yellow",
-   "of": 981,
+   "of": 148,
    "rank": 123
   },
   "top select 16 elite": {
@@ -6038,7 +6054,7 @@
    "bid": "",
    "code": "G16TSVBA1FL",
    "name": "Top Select 16 Elite",
-   "of": 964,
+   "of": 129,
    "rank": 15
   },
   "top select 16 top blue": {
@@ -6046,7 +6062,7 @@
    "bid": "",
    "code": "G16TSVBA2FL",
    "name": "Top Select 16 Top Blue",
-   "of": 964,
+   "of": 129,
    "rank": 15
   },
   "top select 16 top royal": {
@@ -6054,7 +6070,7 @@
    "bid": "",
    "code": "G16TSVBA5FL",
    "name": "Top Select 16 Top Royal",
-   "of": 964,
+   "of": 129,
    "rank": 115
   },
   "top select 16 top white": {
@@ -6062,7 +6078,7 @@
    "bid": "",
    "code": "G16TSVBA3FL",
    "name": "Top Select 16 Top White",
-   "of": 964,
+   "of": 129,
    "rank": 46
   },
   "top select 16 top yellow": {
@@ -6070,7 +6086,7 @@
    "bid": "",
    "code": "G16TSVBA4FL",
    "name": "Top Select 16 Top Yellow",
-   "of": 964,
+   "of": 129,
    "rank": 88
   },
   "top select 17 elite": {
@@ -6078,7 +6094,7 @@
    "bid": "",
    "code": "G17TSVBA1FL",
    "name": "Top Select 17 Elite",
-   "of": 751,
+   "of": 82,
    "rank": 6
   },
   "top select 17 top blue": {
@@ -6086,7 +6102,7 @@
    "bid": "",
    "code": "G17TSVBA2FL",
    "name": "Top Select 17 Top Blue",
-   "of": 751,
+   "of": 82,
    "rank": 24
   },
   "top select 17 top white": {
@@ -6094,7 +6110,7 @@
    "bid": "",
    "code": "G17TSVBA3FL",
    "name": "Top Select 17 Top White",
-   "of": 751,
+   "of": 82,
    "rank": 62
   },
   "top select 18 elite": {
@@ -6102,7 +6118,7 @@
    "bid": "",
    "code": "G18TSVBA1FL",
    "name": "Top Select 18 Elite",
-   "of": 534,
+   "of": 56,
    "rank": 1
   }
  }
