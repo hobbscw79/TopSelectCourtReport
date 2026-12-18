@@ -108,5 +108,439 @@
   "id": "test|11-elite|202612170229",
   "at": "2026-12-17T02:29Z",
   "status": "sent"
+ },
+ {
+  "teams": [
+   "10-elite"
+  ],
+  "title": "10 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #3 of 10 in 10U.",
+  "body_es": "Primer ranking de Florida de la temporada: #3 de 10 en 10U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G10TSVBA1FL",
+  "kind": "rank",
+  "id": "10-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "11-elite"
+  ],
+  "title": "11 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #2 of 32 in 11U.",
+  "body_es": "Primer ranking de Florida de la temporada: #2 de 32 en 11U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G11TSVBA1FL",
+  "kind": "rank",
+  "id": "11-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "sent"
+ },
+ {
+  "teams": [
+   "11-top"
+  ],
+  "title": "11 Top \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #27 of 32 in 11U.",
+  "body_es": "Primer ranking de Florida de la temporada: #27 de 32 en 11U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G11TSVBA2FL",
+  "kind": "rank",
+  "id": "11-top|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "12-elite"
+  ],
+  "title": "12 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #2 of 63 in 12U.",
+  "body_es": "Primer ranking de Florida de la temporada: #2 de 63 en 12U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G12TSVBA1FL",
+  "kind": "rank",
+  "id": "12-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "12-top-blue"
+  ],
+  "title": "12 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #21 of 63 in 12U.",
+  "body_es": "Primer ranking de Florida de la temporada: #21 de 63 en 12U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G12TSVBA2FL",
+  "kind": "rank",
+  "id": "12-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "12-top-white"
+  ],
+  "title": "12 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #29 of 63 in 12U.",
+  "body_es": "Primer ranking de Florida de la temporada: #29 de 63 en 12U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G12TSVBA3FL",
+  "kind": "rank",
+  "id": "12-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-elite"
+  ],
+  "title": "13 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #7 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #7 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA1FL",
+  "kind": "rank",
+  "id": "13-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-select-blue"
+  ],
+  "title": "13 Select Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #79 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #79 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA5FL",
+  "kind": "rank",
+  "id": "13-select-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-select-white"
+  ],
+  "title": "13 Select White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #85 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #85 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA6FL",
+  "kind": "rank",
+  "id": "13-select-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-top-blue"
+  ],
+  "title": "13 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #36 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #36 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA2FL",
+  "kind": "rank",
+  "id": "13-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-top-white"
+  ],
+  "title": "13 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #61 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #61 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA3FL",
+  "kind": "rank",
+  "id": "13-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "13-top-yellow"
+  ],
+  "title": "13 Top Yellow \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #81 of 88 in 13U.",
+  "body_es": "Primer ranking de Florida de la temporada: #81 de 88 en 13U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G13TSVBA4FL",
+  "kind": "rank",
+  "id": "13-top-yellow|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "14-elite"
+  ],
+  "title": "14 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #7 of 125 in 14U.",
+  "body_es": "Primer ranking de Florida de la temporada: #7 de 125 en 14U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G14TSVBA1FL",
+  "kind": "rank",
+  "id": "14-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "14-select"
+  ],
+  "title": "14 Select \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #89 of 125 in 14U.",
+  "body_es": "Primer ranking de Florida de la temporada: #89 de 125 en 14U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G14TSVBA5FL",
+  "kind": "rank",
+  "id": "14-select|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "14-top-blue"
+  ],
+  "title": "14 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #28 of 125 in 14U.",
+  "body_es": "Primer ranking de Florida de la temporada: #28 de 125 en 14U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G14TSVBA2FL",
+  "kind": "rank",
+  "id": "14-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "14-top-white"
+  ],
+  "title": "14 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #29 of 125 in 14U.",
+  "body_es": "Primer ranking de Florida de la temporada: #29 de 125 en 14U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G14TSVBA3FL",
+  "kind": "rank",
+  "id": "14-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "14-top-yellow"
+  ],
+  "title": "14 Top Yellow \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #80 of 125 in 14U.",
+  "body_es": "Primer ranking de Florida de la temporada: #80 de 125 en 14U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G14TSVBA4FL",
+  "kind": "rank",
+  "id": "14-top-yellow|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "15-elite"
+  ],
+  "title": "15 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #2 of 148 in 15U.",
+  "body_es": "Primer ranking de Florida de la temporada: #2 de 148 en 15U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G15TSVBA1FL",
+  "kind": "rank",
+  "id": "15-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "15-top-blue"
+  ],
+  "title": "15 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #34 of 148 in 15U.",
+  "body_es": "Primer ranking de Florida de la temporada: #34 de 148 en 15U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G15TSVBA2FL",
+  "kind": "rank",
+  "id": "15-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "15-top-royal"
+  ],
+  "title": "15 Top Royal \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #140 of 148 in 15U.",
+  "body_es": "Primer ranking de Florida de la temporada: #140 de 148 en 15U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G15TSVBA5FL",
+  "kind": "rank",
+  "id": "15-top-royal|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "15-top-white"
+  ],
+  "title": "15 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #48 of 148 in 15U.",
+  "body_es": "Primer ranking de Florida de la temporada: #48 de 148 en 15U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G15TSVBA3FL",
+  "kind": "rank",
+  "id": "15-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "15-top-yellow"
+  ],
+  "title": "15 Top Yellow \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #123 of 148 in 15U.",
+  "body_es": "Primer ranking de Florida de la temporada: #123 de 148 en 15U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G15TSVBA4FL",
+  "kind": "rank",
+  "id": "15-top-yellow|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "16-elite"
+  ],
+  "title": "16 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #15 of 129 in 16U.",
+  "body_es": "Primer ranking de Florida de la temporada: #15 de 129 en 16U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G16TSVBA1FL",
+  "kind": "rank",
+  "id": "16-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "16-top-blue"
+  ],
+  "title": "16 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #15 of 129 in 16U.",
+  "body_es": "Primer ranking de Florida de la temporada: #15 de 129 en 16U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G16TSVBA2FL",
+  "kind": "rank",
+  "id": "16-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "16-top-royal"
+  ],
+  "title": "16 Top Royal \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #115 of 129 in 16U.",
+  "body_es": "Primer ranking de Florida de la temporada: #115 de 129 en 16U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G16TSVBA5FL",
+  "kind": "rank",
+  "id": "16-top-royal|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "16-top-white"
+  ],
+  "title": "16 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #46 of 129 in 16U.",
+  "body_es": "Primer ranking de Florida de la temporada: #46 de 129 en 16U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G16TSVBA3FL",
+  "kind": "rank",
+  "id": "16-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "16-top-yellow"
+  ],
+  "title": "16 Top Yellow \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #88 of 129 in 16U.",
+  "body_es": "Primer ranking de Florida de la temporada: #88 de 129 en 16U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G16TSVBA4FL",
+  "kind": "rank",
+  "id": "16-top-yellow|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "17-elite"
+  ],
+  "title": "17 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #6 of 82 in 17U.",
+  "body_es": "Primer ranking de Florida de la temporada: #6 de 82 en 17U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G17TSVBA1FL",
+  "kind": "rank",
+  "id": "17-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "17-top-blue"
+  ],
+  "title": "17 Top Blue \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #24 of 82 in 17U.",
+  "body_es": "Primer ranking de Florida de la temporada: #24 de 82 en 17U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G17TSVBA2FL",
+  "kind": "rank",
+  "id": "17-top-blue|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "17-top-white"
+  ],
+  "title": "17 Top White \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #62 of 82 in 17U.",
+  "body_es": "Primer ranking de Florida de la temporada: #62 de 82 en 17U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G17TSVBA3FL",
+  "kind": "rank",
+  "id": "17-top-white|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
+ },
+ {
+  "teams": [
+   "18-elite"
+  ],
+  "title": "18 Elite \u00b7 Florida ranking",
+  "body": "First Florida ranking of the season: #1 of 56 in 18U.",
+  "body_es": "Primer ranking de Florida de la temporada: #1 de 56 en 18U.",
+  "url": "https://topselect.vbcourtreport.com/rankings/?t=G18TSVBA1FL",
+  "kind": "rank",
+  "id": "18-elite|rank|12/17",
+  "send_after": "2026-12-18T08:00:00-05:00",
+  "at": "2026-12-18T12:17Z",
+  "status": "not sent: ['All included players are not subscribed']"
  }
 ]

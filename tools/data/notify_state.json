@@ -1,4 +1,161 @@
 {
  "aes": {},
+ "rank": {
+  "10-elite": {
+   "date": "12/17",
+   "of": 10,
+   "rank": 3
+  },
+  "11-elite": {
+   "date": "12/17",
+   "of": 32,
+   "rank": 2
+  },
+  "11-top": {
+   "date": "12/17",
+   "of": 32,
+   "rank": 27
+  },
+  "12-elite": {
+   "date": "12/17",
+   "of": 63,
+   "rank": 2
+  },
+  "12-top-blue": {
+   "date": "12/17",
+   "of": 63,
+   "rank": 21
+  },
+  "12-top-white": {
+   "date": "12/17",
+   "of": 63,
+   "rank": 29
+  },
+  "13-elite": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 7
+  },
+  "13-select-blue": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 79
+  },
+  "13-select-white": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 85
+  },
+  "13-top-blue": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 36
+  },
+  "13-top-white": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 61
+  },
+  "13-top-yellow": {
+   "date": "12/17",
+   "of": 88,
+   "rank": 81
+  },
+  "14-elite": {
+   "date": "12/17",
+   "of": 125,
+   "rank": 7
+  },
+  "14-select": {
+   "date": "12/17",
+   "of": 125,
+   "rank": 89
+  },
+  "14-top-blue": {
+   "date": "12/17",
+   "of": 125,
+   "rank": 28
+  },
+  "14-top-white": {
+   "date": "12/17",
+   "of": 125,
+   "rank": 29
+  },
+  "14-top-yellow": {
+   "date": "12/17",
+   "of": 125,
+   "rank": 80
+  },
+  "15-elite": {
+   "date": "12/17",
+   "of": 148,
+   "rank": 2
+  },
+  "15-top-blue": {
+   "date": "12/17",
+   "of": 148,
+   "rank": 34
+  },
+  "15-top-royal": {
+   "date": "12/17",
+   "of": 148,
+   "rank": 140
+  },
+  "15-top-white": {
+   "date": "12/17",
+   "of": 148,
+   "rank": 48
+  },
+  "15-top-yellow": {
+   "date": "12/17",
+   "of": 148,
+   "rank": 123
+  },
+  "16-elite": {
+   "date": "12/17",
+   "of": 129,
+   "rank": 15
+  },
+  "16-top-blue": {
+   "date": "12/17",
+   "of": 129,
+   "rank": 15
+  },
+  "16-top-royal": {
+   "date": "12/17",
+   "of": 129,
+   "rank": 115
+  },
+  "16-top-white": {
+   "date": "12/17",
+   "of": 129,
+   "rank": 46
+  },
+  "16-top-yellow": {
+   "date": "12/17",
+   "of": 129,
+   "rank": 88
+  },
+  "17-elite": {
+   "date": "12/17",
+   "of": 82,
+   "rank": 6
+  },
+  "17-top-blue": {
+   "date": "12/17",
+   "of": 82,
+   "rank": 24
+  },
+  "17-top-white": {
+   "date": "12/17",
+   "of": 82,
+   "rank": 62
+  },
+  "18-elite": {
+   "date": "12/17",
+   "of": 56,
+   "rank": 1
+  }
+ },
  "tickets": {}
 }
