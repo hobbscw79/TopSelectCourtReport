@@ -459,6 +459,40 @@ PTR = ("<!--ptr--><div id=\"tsptr\" aria-live=\"polite\" style=\"position:fixed;
        "P.style.transition='height .2s';set(0);setTimeout(function(){P.style.transition=''},250)})})()</script><!--/ptr-->")
 
 
+# Tapping an alert opens the app on its page with ?crn=<alert>; show the alert in a pop-up, then tidy the address.
+NOTE_JS = ("<!--crn--><script>(function(){var q=new URLSearchParams(location.search),c=q.get('crn');if(!c)return;var n;"
+           "try{c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';n=JSON.parse(decodeURIComponent(escape(atob(c))))}catch(e){return}"
+           "q.delete('crn');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}"
+           "var es=/^es\\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');"
+           "var K={posted:['Schedule posted','Calendario publicado','📅'],court:['Court change','Cambio de cancha','📍'],time:['Time change','Cambio de horario','⏰'],"
+           "tickets:['Tickets on sale','Entradas a la venta','🎟️'],rank:['Florida ranking','Ranking de Florida','🏆'],test:['Test alert','Alerta de prueba','🔔']}[n.k]||['Alert','Alerta','🔔'];"
+           "var X={court:['Courts and times can still change. Check the tournament site to confirm.','Las canchas y horarios aún pueden cambiar. Confirma en el sitio del torneo.'],"
+           "time:['Courts and times can still change. Check the tournament site to confirm.','Las canchas y horarios aún pueden cambiar. Confirma en el sitio del torneo.'],"
+           "posted:['Your team\u2019s matches are below.','Los partidos de tu equipo están abajo.'],rank:['From the weekly Florida Region ranking report.','Del informe semanal de rankings de la Región de Florida.'],"
+           "tickets:['Buy spectator tickets on the event\u2019s ticket site.','Compra entradas en el sitio de venta del evento.']}[n.k];"
+           "function e(s){return String(s||'').replace(/[&<>\"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[x]})}"
+           "var w='';try{var d=new Date(n.s);if(!isNaN(d))w=d.toLocaleString(es?'es':'en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}catch(x){}"
+           "var o=document.createElement('div');o.id='crn';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');"
+           "o.innerHTML='<div class=\"crnb\"><div class=\"crnk\"><span>'+K[2]+'</span>'+e(K[es?1:0])+(w?'<i>'+e(w)+'</i>':'')+'</div><h2>'+e(n.t)+'</h2><p>'+e(es&&n.be?n.be:n.b)+'</p>'"
+           "+(X?'<p class=\"crnx\">'+e(X[es?1:0])+'</p>':'')+(n.a?'<a class=\"crna\" href=\"'+e(n.a)+'\" target=\"_blank\" rel=\"noopener\">'+(es?'Comprar entradas':'Buy tickets')+'</a>':'')"
+           "+'<button type=\"button\">'+(es?(n.a?'Cerrar':'Entendido'):(n.a?'Close':'Got it'))+'</button></div>';"
+           "function shut(){o.classList.remove('on');setTimeout(function(){o.remove()},250)}"
+           "o.addEventListener('click',function(ev){if(ev.target===o||ev.target.tagName==='BUTTON')shut()});"
+           "function go(){document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});var b=o.querySelector('.crna')||o.querySelector('button');b&&b.focus({preventScroll:true})}"
+           "document.body?go():addEventListener('DOMContentLoaded',go)})()</script>"
+           "<style>#crn{position:fixed;inset:0;z-index:80;background:rgba(5,10,18,.62);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .22s;"
+           "-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#crn.on{opacity:1}"
+           ".crnb{width:100%;max-width:520px;background:var(--card,#16263D);border:1px solid var(--line,#2A3F5C);border-top:3px solid var(--gold,#F2C14E);border-radius:20px 20px 0 0;"
+           "padding:20px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s;font-family:Inter,system-ui,sans-serif;color:var(--ink,#EEF2F7)}"
+           "#crn.on .crnb{transform:none}@media(min-width:720px){#crn{align-items:center}.crnb{border-radius:20px}}"
+           ".crnk{display:flex;align-items:center;gap:8px;color:var(--gold,#F2C14E);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}"
+           ".crnk i{margin-left:auto;font-style:normal;color:var(--mut,#9FB0C6);letter-spacing:0;text-transform:none;font-weight:600}"
+           ".crnb h2{font-size:21px;margin:10px 0 8px}.crnb p{margin:0 0 10px;font-size:16px;line-height:1.45}.crnb p.crnx{color:var(--mut,#9FB0C6);font-size:13px;font-style:italic}"
+           ".crnb .crna,.crnb button{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:10px;padding:13px;border-radius:12px;font:700 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}"
+           ".crnb .crna{background:var(--gold,#F2C14E);color:#0E1A2B;border:0}.crnb button{background:transparent;color:var(--ink,#EEF2F7);border:1px solid var(--line,#2A3F5C)}"
+           ".crnb .crna+button{margin-top:8px}</style><!--/crn-->")
+
+
 def add_i18n(html_page):
     """Spanish when the phone is set to Spanish (tools/i18n.js); safe to call again on a page that has it."""
     html_page = re.sub(r"<!--i18n-->.*?<!--/i18n-->", "", html_page, flags=re.S)
@@ -475,7 +509,7 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             f'<title>{esc(title)}</title><meta property="og:title" content="{esc(title)}"><meta property="og:site_name" content="{esc(cfg["site_title"])}">'
             f'<meta property="og:type" content="website"><meta property="og:image" content="{esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
             + (f'<meta name="description" content="{esc(desc)}"><meta property="og:description" content="{esc(desc)}">' if desc else "")
-            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{POLISH}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}{PTR}</body></html>')
+            + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{POLISH}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}{PTR}{NOTE_JS}</body></html>')
 
 
 def card(cfg, t, href, big=False):
@@ -768,6 +802,7 @@ def inject_nav(cfg, html_page, tm, t):
         html_page = html_page.replace("</body>", push_js(cfg) + "</body>", 1)
     html_page = add_disclaimer(cfg, html_page)
     html_page = re.sub(r"<!--ptr-->.*?<!--/ptr-->", "", html_page, flags=re.S).replace("</body>", PTR + "</body>", 1)
+    html_page = re.sub(r"<!--crn-->.*?<!--/crn-->", "", html_page, flags=re.S).replace("</body>", NOTE_JS + "</body>", 1)
     html_page = add_i18n(html_page)
     html_page = re.sub(r"<!--app-head-->.*?<!--/app-head-->", "", html_page, flags=re.S)
     ttl = " · ".join(x for x in (tm["name"], t.get("short"), t.get("division")) if x)

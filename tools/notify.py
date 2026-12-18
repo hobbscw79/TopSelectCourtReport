@@ -15,7 +15,7 @@ build() in clubsite.py calls detect_* while it builds and writes data/outbox.jso
 delivers the outbox (needs the ONESIGNAL_API_KEY secret; without it, it only logs = dry run) and logs to data/notify_log.json.
 The first run on a new state file only records what it sees, so nothing old is announced.
 """
-import datetime, json, os, re, sys, urllib.request
+import base64, datetime, json, os, re, sys, urllib.parse, urllib.request
 
 
 _DAY = {"Mon": "lun", "Tue": "mar", "Wed": "mié", "Thu": "jue", "Fri": "vie", "Sat": "sáb", "Sun": "dom"}
@@ -160,6 +160,23 @@ class Alerts:
 
 
 # ------------------------------------------------------------------ delivery
+def open_url(cfg, n, when=None):
+    """Where tapping the alert goes: always a page of this site (so it opens in the home-screen app), carrying
+    the alert in ?crn=... so the page shows it in a pop-up. An outside link (ticket sales) becomes the pop-up's button."""
+    base = (cfg.get("site_url") or "").rstrip("/") + "/"
+    url, act = n.get("url") or base, ""
+    if base and not url.startswith(base):
+        act, url = url, base
+    note = {"k": n.get("kind", ""), "t": n.get("title", ""), "b": n.get("body", ""), "be": n.get("body_es", ""),
+            "s": when or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if act:
+        note["a"] = act
+    code = base64.urlsafe_b64encode(json.dumps(note, ensure_ascii=False, separators=(",", ":")).encode()).decode().rstrip("=")
+    page, _, frag = url.partition("#")
+    page += ("&" if "?" in page else "?") + "crn=" + code
+    return page + ("#" + frag if frag else "")
+
+
 def send(cfg):
     d = os.path.join(cfg["_dir"], "data")
     ob = os.path.join(d, "outbox.json"); lg = os.path.join(d, "notify_log.json")
@@ -183,7 +200,7 @@ def send(cfg):
                 filters.append({"field": "tag", "key": slug, "relation": "=", "value": "1"})
             who = {"include_subscription_ids": n["subscriptions"]} if n.get("subscriptions") else {"filters": filters}
             body = {"app_id": app, "target_channel": "push", **who, "headings": {"en": n["title"], "es": n["title"]}, "contents": {"en": n["body"], **({"es": n["body_es"]} if n.get("body_es") else {})},
-                    "url": n["url"], "priority": 10, "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
+                    "url": open_url(cfg, n, n.get("send_after")), "priority": 10, "web_push_topic": re.sub(r"[^A-Za-z0-9_-]", "-", n["id"])[:60], "ttl": 6 * 3600}
             if n.get("send_after"):
                 body["send_after"] = n["send_after"]; body["ttl"] = 18 * 3600
             req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(body).encode(),
