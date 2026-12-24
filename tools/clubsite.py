@@ -205,7 +205,7 @@ def model(cfg):
                     "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
                     "tickets": m.get("tickets") or "", "tickets_host": "" if m.get("tickets") else (m.get("website") or ""),
                     "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
-                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked"), "next": m.get("next"), "watch": m.get("watch") or ""})
+                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked"), "next": m.get("next"), "watch": m.get("watch") or "", "replays": [r for r in (m.get("replays") or []) if str(r.get("url", "")).startswith("https://")]})
     out = []
     for name, ts in teams.items():
         ts.sort(key=lambda t: (t["start"], t["name"]))
@@ -542,6 +542,18 @@ def page(cfg, title, prefix, body, desc="", extra_head="", tm=None):
             + f'{app_head(cfg, prefix, tm)}{FONTS}<style>{css(cfg)}</style>{extra_head}{POLISH}{I18N_HEAD}</head><body>\n{body}\n{disclaimer(cfg)}<!--stats-->{analytics(cfg)}<!--/stats-->{push_js(cfg)}{PTR}{NOTE_JS}</body></html>')
 
 
+def replays_html(t):
+    """Completed matches with a recording on the streaming site, newest first (from the AES check)."""
+    rs = t.get("replays") or []
+    if not rs:
+        return ""
+    li = "".join(f'<li><span>{esc(r.get("label") or "Match")}</span><a class="watchb" href="{esc(r["url"])}" target="_blank" rel="noopener">&#9654; Watch</a></li>'
+                 for r in reversed(rs))
+    return (f'<section class="c" id="replays"><h2>Watch past matches</h2><ul class="rpl">{li}</ul>'
+            '<p class="note">Recordings are on the streaming site and may need its subscription.</p></section>'
+            '<style>.rpl li{align-items:center;gap:12px}.rpl li span{font-weight:600}.rpl a.watchb{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#E5484D;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}</style>')
+
+
 def card(cfg, t, href, big=False):
     st = status(cfg, t)
     badge = {"live": '<span class="b live">Live now</span>', "upcoming": '<span class="b up">Upcoming</span>', "past": ""}[st]
@@ -564,6 +576,8 @@ def card(cfg, t, href, big=False):
         mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
     if st == "live" and t.get("watch"):
         mp = f'<a class="watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener">&#9654; Watch live</a>' + mp
+    if t.get("replays") and not (st == "live" and t.get("watch")):
+        mp = f'<a class="watchb" href="{esc(href)}#replays">&#9654; Replays ({len(t["replays"])})</a>' + mp
     if st != "past" and t.get("tickets"):
         mp += f'<a class="tixb" href="{esc(t["tickets"])}">🎟 Buy tickets</a>'
     elif st != "past" and t.get("tickets_host"):
@@ -894,6 +908,7 @@ dl{{margin:0}}.r{{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(
 .btn.big{{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:14px;font-size:17px}}.p{{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut)}}.c .btn{{display:inline-flex;align-items:center;min-height:44px}}#cd{{display:inline-block;margin-top:8px}}</style>
 <main><div class="cols even"><div>
 <section class="c pendbox"><h2>{head}</h2><p>{msg}</p>{ext}</section>
+{replays_html(t)}
 {"<section class=c><h2>What's posted</h2><ul>" + steps + "</ul></section>" if steps else ""}
 </div><div>
 <section class="c"><h2>Details</h2><dl>{info}</dl>{note}<p class="acts">{btns}</p></section>
