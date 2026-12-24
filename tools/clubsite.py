@@ -493,6 +493,36 @@ NOTE_JS = ("<!--crn--><script>(function(){var q=new URLSearchParams(location.sea
            ".crnb .crna+button{margin-top:8px}</style><!--/crn-->")
 
 
+# Map buttons open the phone's own map app: Android hands the address to the default maps app (geo:),
+# iPhone/iPad asks once (Apple Maps, Google Maps or Waze) and remembers; computers keep Google Maps on the web.
+MAP_JS = ("<script>(function(){var ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);"
+          "if(!and&&!ios)return;var es=/^es\\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');"
+          "var A={apple:['Apple Maps',function(q){return 'https://maps.apple.com/?q='+q}],google:['Google Maps',function(q){return 'https://www.google.com/maps/search/?api=1&query='+q}],"
+          "waze:['Waze',function(q){return 'https://waze.com/ul?q='+q+'&navigate=yes'}]};"
+          "function get(){try{return localStorage.getItem('crMap')}catch(e){}}function put(v){try{v?localStorage.setItem('crMap',v):localStorage.removeItem('crMap')}catch(e){}}"
+          "function q(a){var m=/[?&]query=([^&#]*)/.exec(a.getAttribute('href')||'');return m?m[1]:''}"
+          "function sheet(qq){var o=document.createElement('div');o.id='crmap';var cur=get();"
+          "o.innerHTML='<div class=\"crmb\"><h2>'+(es?'Abrir con':'Open in')+'</h2>'+Object.keys(A).map(function(k){return '<button type=\"button\" data-k=\"'+k+'\"'+(k===cur?' class=\"on\"':'')+'>'+A[k][0]+'</button>'}).join('')"
+          "+'<label><input type=\"checkbox\" checked> '+(es?'Recordar mi elección':'Remember my choice')+'</label><button type=\"button\" class=\"x\">'+(es?'Cancelar':'Cancel')+'</button></div>';"
+          "document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});"
+          "o.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===o||(b&&b.classList.contains('x'))){o.remove();return}"
+          "if(b&&b.dataset.k){if(o.querySelector('input').checked)put(b.dataset.k);o.remove();tag();if(qq)location.href=A[b.dataset.k][1](qq)}})}"
+          "function tag(){var k=get();[].forEach.call(document.querySelectorAll('.crmc'),function(x){x.remove()});if(!k||!A[k])return;"
+          "var a=document.querySelector('a[href*=\"google.com/maps/search\"]');if(!a)return;var c=document.createElement('button');c.type='button';c.className='crmc';"
+          "c.textContent=(es?'App de mapas: ':'Map app: ')+A[k][0]+' · '+(es?'cambiar':'change');a.insertAdjacentElement('afterend',c)}"
+          "document.addEventListener('click',function(e){var c=e.target.closest('.crmc');if(c){e.preventDefault();sheet('');return}"
+          "var a=e.target.closest('a[href*=\"google.com/maps/search\"]');if(!a)return;var qq=q(a);if(!qq)return;e.preventDefault();"
+          "if(and){location.href='geo:0,0?q='+qq;return}var k=get();if(k&&A[k])location.href=A[k][1](qq);else sheet(qq)},true);"
+          "if(ios)(document.readyState==='loading'?addEventListener('DOMContentLoaded',tag):tag())})()</script>"
+          "<style>#crmap{position:fixed;inset:0;z-index:81;background:rgba(5,10,18,.62);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}#crmap.on{opacity:1}"
+          ".crmb{width:100%;max-width:520px;background:var(--card,#16263D);border-top:3px solid var(--gold,#F2C14E);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:var(--ink,#EEF2F7)}"
+          ".crmb h2{font-size:19px;margin:0 0 12px}.crmb button{display:block;width:100%;margin-top:8px;padding:13px;border-radius:12px;font:700 16px Inter,system-ui,sans-serif;background:transparent;color:var(--ink,#EEF2F7);border:1px solid var(--line,#2A3F5C);cursor:pointer}"
+          ".crmb button.on{border-color:var(--gold,#F2C14E);color:var(--gold,#F2C14E)}.crmb label{display:flex;align-items:center;gap:8px;margin:14px 2px 4px;color:var(--mut,#9FB0C6);font-size:14px}.crmb label input{width:18px;height:18px;accent-color:var(--gold,#F2C14E)}"
+          ".crmb button.x{border:0;color:var(--mut,#9FB0C6)}"
+          ".crmc{display:block;margin:6px 0 0;padding:0;background:none;border:0;color:var(--mut,#9FB0C6);font:500 12px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;position:relative;z-index:1}</style>")
+NOTE_JS = NOTE_JS.replace("<!--/crn-->", MAP_JS + "<!--/crn-->")
+
+
 def add_i18n(html_page):
     """Spanish when the phone is set to Spanish (tools/i18n.js); safe to call again on a page that has it."""
     html_page = re.sub(r"<!--i18n-->.*?<!--/i18n-->", "", html_page, flags=re.S)
