@@ -295,7 +295,7 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
 .nextm{display:block;margin-bottom:4px;color:var(--ink);font-weight:700;font-size:16px}.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
-.acts a.watchb,a.btn.watchb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;background:#E5484D!important;color:#fff!important;font-weight:700;text-decoration:none!important;border:0!important;white-space:nowrap}a.btn.big.watchb{display:flex;margin-bottom:10px}.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
+a.watchb.minew{display:flex;justify-content:center;align-items:center;min-height:44px;margin:8px 0 14px;border-radius:12px;background:#E5484D;color:#fff;font-weight:700;text-decoration:none}.acts a.watchb,a.btn.watchb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;background:#E5484D!important;color:#fff!important;font-weight:700;text-decoration:none!important;border:0!important;white-space:nowrap}a.btn.big.watchb{display:flex;margin-bottom:10px}.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
@@ -632,7 +632,7 @@ def club_hub(cfg, teams):
         nxt = next((t for t in tm["tournaments"] if t["end"] >= di), None)
         live = nxt and status(cfg, nxt) == "live"
         summary[tm["slug"]] = {"n": tm["short"], "a": app_name(cfg, tm), "s": (("Live now: " if live else "Next: ") + nice(nxt["name"])) if nxt else "Season complete",
-                               "d": dates(nxt) if nxt else ""}
+                               "d": dates(nxt) if nxt else "", "w": (nxt.get("watch") or "") if live else ""}
         tm["_next"] = summary[tm["slug"]]["s"]; tm["_nextd"] = summary[tm["slug"]]["d"]; tm["_live"] = live
     agesec = "".join(f'<div class="age"><h3>{a}U</h3><div class="chips">'
                      + "".join(f'<a class="chip{" live" if tm["_live"] else ""}" data-t="{esc(tm["slug"])}" href="teams/{esc(tm["slug"])}/"><b>{esc(tm["short"])}</b><small class="nx">{esc(tm["_next"])}</small><small class="nd">{esc(tm["_nextd"])}</small></a>' for tm in lst)
@@ -653,7 +653,7 @@ def club_hub(cfg, teams):
 const my=myGet().filter(x=>S[x]);
 if(my.length){{const L=document.getElementById('minel');document.getElementById('mineh').textContent=my.length>1?'My teams':'My team';
 my.forEach(m=>{{const a=document.createElement('a');a.className='mine-card';a.href='teams/'+m+'/';a.innerHTML='<div><b></b><small class="nx"></small><small class="nd"></small></div><span class="go" aria-hidden="true">&#8250;</span>';
-a.querySelector('b').textContent=S[m].n;a.querySelector('.nx').textContent=S[m].s;a.querySelector('.nd').textContent=S[m].d;L.appendChild(a);document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}});
+a.querySelector('b').textContent=S[m].n;a.querySelector('.nx').textContent=S[m].s;a.querySelector('.nd').textContent=S[m].d;L.appendChild(a);if(S[m].w){{const w=document.createElement('a');w.className='watchb minew';w.href=S[m].w;w.target='_blank';w.rel='noopener';w.textContent='\u25B6 Watch '+S[m].n+' live';L.appendChild(w)}}document.querySelectorAll('.chip[data-t="'+m+'"]').forEach(x=>x.classList.add('mine'))}});
 document.getElementById('mine').hidden=false;document.getElementById('pickhint').hidden=true;
 const im=document.getElementById('instmsg'),ios=(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 if(my.length===1){{const m=my[0],tp='teams/'+m+'/';document.getElementById('man').href=tp+'manifest.webmanifest';document.getElementById('ati').href=tp+'icons/icon-180.png';document.getElementById('amt').content=S[m].a;
