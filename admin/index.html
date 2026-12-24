@@ -68,7 +68,7 @@ const fmt=n=>n===null?'—':n.toLocaleString();
 async function visitors(){
  const t=today(),wk=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
  const items=[['Visits today','TOTAL','?start='+t],['Visits, last 7 days','TOTAL','?start='+wk],['Visits, all time','TOTAL',''],['New devices (since Dec 16)','event/new-device',''],
-  ['Home-screen app opens','event/app-open',''],['My teams taps','event/my-teams-tap',''],['Ticket taps','event/tickets',''],['AES link taps','event/aes-link',''],
+  ['Home-screen app opens','event/app-open',''],['My teams taps','event/my-teams-tap',''],['Ticket taps','event/tickets',''],['AES link taps','event/aes-link',''],['Watch live taps','event/watch-live',''],
   ['Directions taps','event/directions',''],['Bracket opens','event/bracket-open',''],['Install taps','event/install-tap',''],['My team card taps','event/my-team-card','']];
  const v=await Promise.all(items.map(i=>gcount(i[1],i[2])));
  $('vis').innerHTML=items.map((i,k)=>`<div class="tile"><b>${fmt(v[k])}</b><small>${i[0]}</small></div>`).join('');
@@ -182,7 +182,7 @@ const INFO={
 'event/app-open':['Home-screen app opens','Times someone opened the site from the icon on their home screen (once per sitting). A sign families treat it as an app.'],
 'event/my-teams-tap':['My teams taps','Taps on the ☆ star that adds or removes a team from My teams.'],
 'event/tickets':['Ticket taps','Taps on a spectator ticket button or link.'],
-'event/aes-link':['AES link taps','Taps that open an AES tournament page (for events not run on OTTO).'],
+'event/aes-link':['AES link taps','Taps that open an AES tournament page (for events not run on OTTO).'],'event/watch-live':['Watch live taps','Taps on a Watch live button for a match stream.'],
 'event/directions':['Directions taps','Taps on a map or directions link to a venue.'],
 'event/bracket-open':['Bracket opens','Times the full pool and bracket view was opened.'],
 'event/install-tap':['Install taps','Taps on the Install button (Android and desktop Chrome). iPhone installs happen through the Share menu and are not counted here.'],
