@@ -205,7 +205,7 @@ def model(cfg):
                     "city": m.get("city") or "", "state": m.get("state") or "", "website": m.get("website") or "",
                     "tickets": m.get("tickets") or "", "tickets_host": "" if m.get("tickets") else (m.get("website") or ""),
                     "ext_url": m.get("link") or "", "ext_name": m.get("system") or "AES", "slug": slugify(f'{m.get("short") or m["name"]}-{m["start"]}'),
-                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked"), "next": m.get("next")})
+                    "result": m.get("result"), "record": m.get("record"), "checked": m.get("checked"), "next": m.get("next"), "watch": m.get("watch") or ""})
     out = []
     for name, ts in teams.items():
         ts.sort(key=lambda t: (t["start"], t["name"]))
@@ -295,7 +295,7 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
 .nextm{display:block;margin-bottom:4px;color:var(--ink);font-weight:700;font-size:16px}.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
-.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
+.acts a.watchb,a.btn.watchb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;background:#E5484D!important;color:#fff!important;font-weight:700;text-decoration:none!important;border:0!important;white-space:nowrap}a.btn.big.watchb{display:flex;margin-bottom:10px}.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
@@ -329,7 +329,7 @@ def analytics(cfg):
             "addEventListener('load',function(){if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;try{if(sessionStorage.getItem('appOpen'))return;sessionStorage.setItem('appOpen','1')}catch(e){}setTimeout(function(){ev('app-open')},1500)});"
             "addEventListener('load',function(){setTimeout(function(){var g=window.goatcounter;if(!(g&&g.count))return;try{if(localStorage.getItem('tsFirstSeen'))return;localStorage.setItem('tsFirstSeen',String(Date.now()))}catch(e){return}ev('new-device')},2000)});"
             "document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',c=a.className||'',id=a.id||'';"
-            "if(/tixb/.test(c)||a.closest('.tix'))ev('tickets');else if(/google\\.com\\/maps/.test(h))ev('directions');else if(/advancedeventsystems/.test(h))ev('aes-link');"
+            "if(/tixb/.test(c)||a.closest('.tix'))ev('tickets');else if(/watchb/.test(c))ev('watch-live');else if(/google\\.com\\/maps/.test(h))ev('directions');else if(/advancedeventsystems/.test(h))ev('aes-link');"
             "else if(/bview/.test(c))ev('bracket-open');else if(id==='star')ev('my-teams-tap');else if(id==='instbtn')ev('install-tap');else if(/mine-card/.test(c))ev('my-team-card')},true)})();</script>")
 
 
@@ -562,6 +562,8 @@ def card(cfg, t, href, big=False):
     mp = f'<a href="{esc(maps(t))}">Map</a>' if where and "TBD" not in where else ""
     if t.get("ext_url"):
         mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
+    if st == "live" and t.get("watch"):
+        mp = f'<a class="watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener">&#9654; Watch live</a>' + mp
     if st != "past" and t.get("tickets"):
         mp += f'<a class="tixb" href="{esc(t["tickets"])}">🎟 Buy tickets</a>'
     elif st != "past" and t.get("tickets_host"):
@@ -877,7 +879,8 @@ def pending_page(cfg, tm, t):
         head = f'Schedule & results on {t["ext_name"]}'
         msg = (f'This tournament runs on {t["ext_name"]}, a different tournament system. Pools, courts, match times and live results are on its site; '
                f'tap the button below. This page always links to it.')
-        ext = f'<a class="btn big" href="{esc(t["ext_url"])}">{"Results" if st == "past" else "Schedule & results"} on {esc(t["ext_name"])} &#8599;</a>'
+        ext = (f'<a class="btn big watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener">&#9654; Watch this match live</a>' if st == "live" and t.get("watch") else "")
+        ext += f'<a class="btn big" href="{esc(t["ext_url"])}">{"Results" if st == "past" else "Schedule & results"} on {esc(t["ext_name"])} &#8599;</a>'
     elif st == "past":
         head, msg = "No results here", "This tournament's results weren't available from the tournament site."
     else:
@@ -1329,7 +1332,7 @@ const INFO={
 'event/app-open':['Home-screen app opens','Times someone opened the site from the icon on their home screen (once per sitting). A sign families treat it as an app.'],
 'event/my-teams-tap':['My teams taps','Taps on the ☆ star that adds or removes a team from My teams.'],
 'event/tickets':['Ticket taps','Taps on a spectator ticket button or link.'],
-'event/aes-link':['AES link taps','Taps that open an AES tournament page (for events not run on OTTO).'],
+'event/aes-link':['AES link taps','Taps that open an AES tournament page (for events not run on OTTO).'],'event/watch-live':['Watch live taps','Taps on a Watch live button for a match stream.'],
 'event/directions':['Directions taps','Taps on a map or directions link to a venue.'],
 'event/bracket-open':['Bracket opens','Times the full pool and bracket view was opened.'],
 'event/install-tap':['Install taps','Taps on the Install button (Android and desktop Chrome). iPhone installs happen through the Share menu and are not counted here.'],
@@ -1419,7 +1422,7 @@ const fmt=n=>n===null?'—':n.toLocaleString();
 async function visitors(){
  const t=today(),wk=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
  const items=[['Visits today','TOTAL','?start='+t],['Visits, last 7 days','TOTAL','?start='+wk],['Visits, all time','TOTAL',''],['New devices (since Dec 16)','event/new-device',''],
-  ['Home-screen app opens','event/app-open',''],['My teams taps','event/my-teams-tap',''],['Ticket taps','event/tickets',''],['AES link taps','event/aes-link',''],
+  ['Home-screen app opens','event/app-open',''],['My teams taps','event/my-teams-tap',''],['Ticket taps','event/tickets',''],['AES link taps','event/aes-link',''],['Watch live taps','event/watch-live',''],
   ['Directions taps','event/directions',''],['Bracket opens','event/bracket-open',''],['Install taps','event/install-tap',''],['My team card taps','event/my-team-card','']];
  const v=await Promise.all(items.map(i=>gcount(i[1],i[2])));
  $('vis').innerHTML=items.map((i,k)=>`<div class="tile"><b>${fmt(v[k])}</b><small>${i[0]}</small></div>`).join('');
