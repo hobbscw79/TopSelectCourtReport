@@ -1417,9 +1417,9 @@ table{width:100%%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;
 <div class="ptr" id="ptr" aria-live="polite"><span><i></i><b id="ptrt">Pull to refresh</b></span></div>
 <header><div><div><h1>Court Report admin</h1><p id="upd">Loading…</p></div><button id="rf">Refresh</button></div></header>
 <main>
-<section class="wide"><h2>Visitors</h2><div class="tiles" id="vis"></div><p class="note" id="visnote"></p></section>
 <section><h2>Site health</h2><div id="health"></div></section>
 <section><h2>Connections</h2><div id="conn"></div></section>
+<section class="wide"><h2>Visitors</h2><div class="tiles" id="vis"></div><p class="note" id="visnote"></p></section>
 <section><h2>OTTO tournaments ahead</h2><div id="otto"></div></section>
 <section><h2>AES tournaments ahead</h2><div id="aes"></div></section>
 <section class="wide"><h2>Views by team</h2><div id="teams"><p class="note">Loading…</p></div></section>
