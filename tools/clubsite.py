@@ -295,7 +295,7 @@ section{margin-top:24px}h2{font-size:22px;margin-bottom:10px}.empty{color:var(--
 .b{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#0E1A2B}.live{background:var(--live)}.up{background:#8FB8E8}.gold{background:var(--gold)}.done{background:#C9D3DF}.pend{background:var(--line);color:var(--mut)}
 .res{margin:10px 0 0;color:var(--mut)}.acts{margin:12px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.acts a{min-height:44px;display:inline-flex;align-items:center}
 .nextm{display:block;margin-bottom:4px;color:var(--ink);font-weight:700;font-size:16px}.note{margin:6px 0 0;color:var(--mut);font-size:13px;font-style:italic}.acts a.tixb{padding:0 14px;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none;background:rgba(242,193,78,.08)}
-a.watchb.minew{display:flex;justify-content:center;align-items:center;min-height:44px;margin:8px 0 14px;border-radius:12px;background:#E5484D;color:#fff;font-weight:700;text-decoration:none}.acts a.watchb,a.btn.watchb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;background:#E5484D!important;color:#fff!important;font-weight:700;text-decoration:none!important;border:0!important;white-space:nowrap}a.btn.big.watchb{display:flex;margin-bottom:10px}.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
+a.watchb.minew{display:flex;justify-content:center;align-items:center;min-height:44px;margin:8px 0 14px;border-radius:12px;background:#E5484D;color:#fff;font-weight:700;text-decoration:none}.acts a.btn.watchb,a.btn.watchb{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#E5484D!important;background-image:none!important;color:#fff!important;border:0!important;white-space:nowrap;box-shadow:0 6px 16px rgba(229,72,77,.22)}.watchb i.pl{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;flex:none}a.btn.big.watchb{display:flex;margin-bottom:10px}.tix-soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed #5B6F8C;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
 .btn{background:var(--gold);color:#0E1A2B!important;font-weight:700;text-decoration:none;padding:0 16px;border-radius:10px}
 select{width:100%;min-height:48px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}select:focus,a:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
 .pick{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pick label{display:block;font-weight:600;margin-bottom:8px}
@@ -575,9 +575,9 @@ def card(cfg, t, href, big=False):
     if t.get("ext_url"):
         mp += f'<a href="{esc(t["ext_url"])}">Results on {esc(t["ext_name"])}</a>'
     if st == "live" and t.get("watch"):
-        mp = f'<a class="watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener">&#9654; Watch live</a>' + mp
+        mp = f'<a class="btn watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener"><i class="pl" aria-hidden="true"></i>Watch live</a>' + mp
     if t.get("replays") and not (st == "live" and t.get("watch")):
-        mp = f'<a class="watchb" href="{esc(href)}#replays">&#9654; Replays ({len(t["replays"])})</a>' + mp
+        mp = f'<a class="btn watchb" href="{esc(href)}#replays"><i class="pl" aria-hidden="true"></i>Replays ({len(t["replays"])})</a>' + mp
     if st != "past" and t.get("tickets"):
         mp += f'<a class="tixb" href="{esc(t["tickets"])}">🎟 Buy tickets</a>'
     elif st != "past" and t.get("tickets_host"):
@@ -893,7 +893,7 @@ def pending_page(cfg, tm, t):
         head = f'Schedule & results on {t["ext_name"]}'
         msg = (f'This tournament runs on {t["ext_name"]}, a different tournament system. Pools, courts, match times and live results are on its site; '
                f'tap the button below. This page always links to it.')
-        ext = (f'<a class="btn big watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener">&#9654; Watch this match live</a>' if st == "live" and t.get("watch") else "")
+        ext = (f'<a class="btn big watchb" href="{esc(t["watch"])}" target="_blank" rel="noopener"><i class="pl" aria-hidden="true"></i>Watch this match live</a>' if st == "live" and t.get("watch") else "")
         ext += f'<a class="btn big" href="{esc(t["ext_url"])}">{"Results" if st == "past" else "Schedule & results"} on {esc(t["ext_name"])} &#8599;</a>'
     elif st == "past":
         head, msg = "No results here", "This tournament's results weren't available from the tournament site."
