@@ -77,9 +77,9 @@
  },
  "live_now": false,
  "otto": {
-  "error": "",
+  "error": "HTTP Error 503: Service Temporarily Unavailable",
   "failed_fetches": [],
-  "ok": true,
+  "ok": false,
   "upcoming": [
    {
     "end": "2027-01-10",
